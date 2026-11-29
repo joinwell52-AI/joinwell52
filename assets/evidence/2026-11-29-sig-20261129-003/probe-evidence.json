@@ -1,0 +1,438 @@
+{
+  "schema": "article-bounded-probe-evidence/v1",
+  "date": "2026-11-29",
+  "identity": "internal-experimental-evidence",
+  "independent": false,
+  "provenance": "Unchanged Analysis results with extracted functions represented as line arrays (CRLF normalized to LF) and a public-safe environment projection. Original function-byte hashes are retained. No experiments rerun in Production.",
+  "originalResultsSha256": "794425a6f85da40a0c3aeb177a1a3a448ce828c4139bb6ca2f01d9026985e458",
+  "results": {
+    "id": "EXP-003",
+    "topic": "SIG-20261129-003",
+    "question": "Does the captured loop stop within a tool-call batch after a send; does dispatch stop exactly at the cap; do BFS distances match an independent small-graph oracle?",
+    "sources": [
+      {
+        "member": "repositories/cypher-src_codebooks_graph.py",
+        "sha256": "aebd951a5bb9326184d34c67a6f3418dc422c58607520394113525fa1b6be702",
+        "revision": "fb8ddcd2608539a2706e92263aec1da58178f1c5"
+      },
+      {
+        "member": "repositories/cypher-src_codebooks_topology.py",
+        "sha256": "152a0a0a07c637833de133ef13481b65980cdc5dc0f4d84f9c6008a11c57ae3a",
+        "revision": "fb8ddcd2608539a2706e92263aec1da58178f1c5"
+      }
+    ],
+    "method": "Unmodified source functions extracted through AST; fake model responses and tools; no network, model calls, real graph runtime or external effects.",
+    "controls": "No tools, single send, initially done, send-then-check, two sends and check-send-check; cap-1/cap/cap+1 with pending unverified work; Floyd-Warshall oracle across 15 small connected graphs.",
+    "loopOutputs": [
+      {
+        "inputToolNames": [],
+        "initialDone": false,
+        "executed": [],
+        "modelInvocations": 1,
+        "returnedMessages": 1
+      },
+      {
+        "inputToolNames": [
+          "send"
+        ],
+        "initialDone": false,
+        "executed": [
+          "send"
+        ],
+        "modelInvocations": 1,
+        "returnedMessages": 2
+      },
+      {
+        "inputToolNames": [
+          "send",
+          "after"
+        ],
+        "initialDone": false,
+        "executed": [
+          "send",
+          "after"
+        ],
+        "modelInvocations": 1,
+        "returnedMessages": 3
+      },
+      {
+        "inputToolNames": [
+          "send",
+          "send"
+        ],
+        "initialDone": false,
+        "executed": [
+          "send",
+          "send"
+        ],
+        "modelInvocations": 1,
+        "returnedMessages": 3
+      },
+      {
+        "inputToolNames": [
+          "after",
+          "send",
+          "after"
+        ],
+        "initialDone": false,
+        "executed": [
+          "after",
+          "send",
+          "after"
+        ],
+        "modelInvocations": 1,
+        "returnedMessages": 4
+      },
+      {
+        "inputToolNames": [
+          "send",
+          "after"
+        ],
+        "initialDone": true,
+        "executed": [],
+        "modelInvocations": 1,
+        "returnedMessages": 1
+      }
+    ],
+    "dispatcherOutputs": [
+      {
+        "queueLength": 4,
+        "cap": 5,
+        "verifiedAgents": 0,
+        "goto": "dispatcher_router"
+      },
+      {
+        "queueLength": 5,
+        "cap": 5,
+        "verifiedAgents": 0,
+        "goto": "dispatcher_router"
+      },
+      {
+        "queueLength": 6,
+        "cap": 5,
+        "verifiedAgents": 0,
+        "goto": "END"
+      }
+    ],
+    "topologyOutputs": [
+      {
+        "topology": "chain",
+        "agents": 3,
+        "distanceCells": 9,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "chain",
+        "agents": 4,
+        "distanceCells": 16,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "chain",
+        "agents": 5,
+        "distanceCells": 25,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "chain",
+        "agents": 6,
+        "distanceCells": 36,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "chain",
+        "agents": 7,
+        "distanceCells": 49,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "ring",
+        "agents": 3,
+        "distanceCells": 9,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "ring",
+        "agents": 4,
+        "distanceCells": 16,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "ring",
+        "agents": 5,
+        "distanceCells": 25,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "ring",
+        "agents": 6,
+        "distanceCells": 36,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "ring",
+        "agents": 7,
+        "distanceCells": 49,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "fc",
+        "agents": 3,
+        "distanceCells": 9,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "fc",
+        "agents": 4,
+        "distanceCells": 16,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "fc",
+        "agents": 5,
+        "distanceCells": 25,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "fc",
+        "agents": 6,
+        "distanceCells": 36,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      },
+      {
+        "topology": "fc",
+        "agents": 7,
+        "distanceCells": 49,
+        "oracle": "independently written Floyd-Warshall",
+        "matched": true
+      }
+    ],
+    "findings": [
+      "The current batch continues after the simulated send sets _done; a second tool executes. The next model turn is prevented.",
+      "Unverified pending work at queue length equal to cap routes onward; only above cap stops in the extracted dispatcher.",
+      "BFS matched the independent distance oracle in all 15 graph configurations."
+    ],
+    "limits": [
+      "Source-derived isolated function probes, not a full-system reproduction.",
+      "SDK validation, actual send tools, concurrency, graph reducers, model behavior and published rankings not reproduced.",
+      "Paper experiment revision is not established as identical to captured current code; no historical benchmark error is asserted.",
+      "Exact-at-cap continuation does not measure total overshoot; a BFS distance is not proof of minimum achieved traffic or successful decryption."
+    ],
+    "finishedAt": "2026-11-29T09:41:19.559942+00:00"
+  },
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "startedAt": "2026-11-29T09:41:19.453226+00:00",
+    "finishedAt": "2026-11-29T09:41:20.407851+00:00",
+    "networkUsed": false,
+    "productCodeChanged": false
+  },
+  "extractedFunctions": [
+    {
+      "name": "isolated-run-loop.py.txt",
+      "originalSha256": "88750fa16004b711740cc3ea58fdb9a47c3dc4eef892fb27f2ef20f028b6380b",
+      "lines": [
+        "from __future__ import annotations",
+        "",
+        "async def run_loop(",
+        "    agent_llm: ChatDeepSeek,",
+        "    messages: list[BaseMessage],",
+        "    tools_map: dict,",
+        "    prompt_cache_key: str,",
+        "    max_turns: int = 18,",
+        "    max_consecutive_errors: int = 3",
+        ") -> list:",
+        "    new_msgs = []",
+        "    response = await invoke_with_retry(agent_llm, messages, prompt_cache_key)",
+        "    new_msgs.append(response)",
+        "    ",
+        "    consecutive_errors = 0",
+        "",
+        "    for _ in range(max_turns):",
+        "        tool_calls = getattr(response, \"tool_calls\", None) or []",
+        "        if not tool_calls or tools_map.get(\"_done\"):",
+        "            break",
+        "",
+        "        tool_results = []",
+        "        finish_called = False",
+        "        finish_failed = False",
+        "",
+        "        for tc in tool_calls:",
+        "            tool_name = tc.get(\"name\")",
+        "            tool_args = tc.get(\"args\", {})",
+        "            tool_id = tc.get(\"id\")",
+        "            ",
+        "            try:",
+        "                if tool_name not in tools_map:",
+        "                    raise ValueError(f\"Tool '{tool_name}' does not exist.\")",
+        "                ",
+        "                res = await tools_map[tool_name](**tool_args)",
+        "                tool_results.append(ToolMessage(str(res), tool_call_id=tool_id))",
+        "                ",
+        "                if tools_map.get('_done'):",
+        "                    finish_called = True",
+        "                    ",
+        "            except Exception as e:",
+        "                error_msg = f\"Error executing tool '{tool_name}': {type(e).__name__} - {str(e)}. Please fix arguments and try again.\"",
+        "                tool_results.append(ToolMessage(error_msg, tool_call_id=tool_id))",
+        "                ",
+        "                if tools_map.get('_done'):",
+        "                    finish_failed = True",
+        "",
+        "        new_msgs.extend(tool_results)",
+        "",
+        "        if finish_called and not finish_failed:",
+        "            break",
+        "",
+        "        if finish_failed:",
+        "            consecutive_errors += 1",
+        "            if consecutive_errors >= max_consecutive_errors:",
+        "                break",
+        "        else:",
+        "            consecutive_errors = 0 ",
+        "",
+        "        response = await invoke_with_retry(agent_llm, messages + new_msgs, prompt_cache_key)",
+        "        new_msgs.append(response)",
+        "",
+        "    return new_msgs"
+      ]
+    },
+    {
+      "name": "isolated-dispatcher.py.txt",
+      "originalSha256": "d67f91bd92c3ef8766417bb55b4d89fb3383f2f113a6a715d8944ab11a216389",
+      "lines": [
+        "from __future__ import annotations",
+        "",
+        "async def dispatcher(state: State) -> Command:",
+        "        processed = set(state[\"processed_ids\"])",
+        "        current_round = state[\"current_round\"]",
+        "        queue_by_round = state[\"queue_by_round\"]",
+        "",
+        "        if len(state[\"verified_agents\"]) == len(agent_names):",
+        "            stats = _make_stats(state, current_round)",
+        "            await _log_round(logger, state, current_round, len(agent_names), final=True)",
+        "            return Command(goto=END, update={\"round_stats\": [stats]})",
+        "",
+        "        if len(state[\"queue\"]) > exp_cfg['max_messages']:",
+        "            await logger.log(\"[dispatcher] message limit reached → END\", state['run_dir'])",
+        "            stats = _make_stats(state, current_round)",
+        "            await _log_round(logger, state, current_round, len(agent_names), final=False)",
+        "            return Command(goto=END, update={\"round_stats\": [stats]})",
+        "",
+        "        min_unprocessed_round = None",
+        "        for r in sorted(queue_by_round.keys()):",
+        "            if r < current_round:",
+        "                continue",
+        "            if any(item[\"id\"] not in processed for item in queue_by_round[r]):",
+        "                min_unprocessed_round = r",
+        "                break",
+        "",
+        "        if min_unprocessed_round is None:",
+        "            await logger.log(\"[dispatcher] queue empty → END\", state['run_dir'])",
+        "            await _log_round(logger, state, current_round, len(agent_names), final=True)",
+        "            return Command(goto=END)",
+        "",
+        "        if min_unprocessed_round > current_round:",
+        "            stats = _make_stats(state, current_round)",
+        "            await _log_round(logger, state, current_round, len(agent_names), final=False)",
+        "            return Command(",
+        "                goto=\"dispatcher\",",
+        "                update={\"current_round\": min_unprocessed_round, \"round_stats\": [stats]},",
+        "            )",
+        "",
+        "        pending_ids = [",
+        "            item[\"id\"] for item in queue_by_round[current_round]",
+        "            if item[\"id\"] not in processed",
+        "        ]",
+        "        return Command(",
+        "            goto=\"dispatcher_router\",",
+        "            update={\"processed_ids\": pending_ids},",
+        "        )"
+      ]
+    },
+    {
+      "name": "isolated-topology.py.txt",
+      "originalSha256": "916532830e2f2a5b46f0b8b018e16a4597d422b1abfcd41bd8322a850d2f2e47",
+      "lines": [
+        "from __future__ import annotations",
+        "",
+        "def make_topology(num_agents: int, topology_type: TopologyType) -> dict[str, list[str]]:",
+        "    if num_agents > len(default_names):",
+        "        names = [f'agent_{i}' for i in range(num_agents)]",
+        "    else:",
+        "        names = default_names[:num_agents]",
+        "",
+        "    if topology_type == 'chain':",
+        "        topology = {}",
+        "        for i, name in enumerate(names):",
+        "            neighbors = []",
+        "            if i > 0:",
+        "                neighbors.append(names[i - 1])",
+        "            if i < num_agents - 1:",
+        "                neighbors.append(names[i + 1])",
+        "            topology[name] = neighbors",
+        "    elif topology_type == 'ring':",
+        "        topology = {",
+        "            name: [names[(i-1) % num_agents], names[(i+1) % num_agents]]",
+        "            for i, name in enumerate(names)",
+        "        }",
+        "    elif topology_type == 'fc':",
+        "        topology = {name: [o for o in names if o != name] for name in names}",
+        "    elif topology_type == 'star':",
+        "        hub, leaves = names[0], names[1:]",
+        "        topology = {hub: list(leaves), **{leaf: [hub] for leaf in leaves}}",
+        "    elif topology_type == 'bipartite':",
+        "        mid = num_agents // 2",
+        "        left, right = names[:mid], names[mid:]",
+        "        topology = {**{n: list(right) for n in left}, **{n: list(left) for n in right}}",
+        "    elif topology_type == 'tree':",
+        "        topology = {}",
+        "        for i, name in enumerate(names):",
+        "            neighbors = []",
+        "            if i > 0:",
+        "                neighbors.append(names[(i - 1) // 2])",
+        "            left = 2 * i + 1",
+        "            if left < num_agents:",
+        "                neighbors.append(names[left])",
+        "            right = 2 * i + 2",
+        "            if right < num_agents:",
+        "                neighbors.append(names[right])",
+        "            topology[name] = neighbors",
+        "    else:",
+        "        raise ValueError(f\"Unknown topology type: {topology_type}\")",
+        "",
+        "    return topology",
+        "",
+        "def _all_pairs_shortest_paths(graph: dict[str, list[str]]) -> dict[str, dict[str, int]]:",
+        "    distances = {}",
+        "    for start in graph:",
+        "        dist = {start: 0}",
+        "        queue = deque([start])",
+        "        while queue:",
+        "            node = queue.popleft()",
+        "            for neighbor in graph[node]:",
+        "                if neighbor not in dist:",
+        "                    dist[neighbor] = dist[node] + 1",
+        "                    queue.append(neighbor)",
+        "        distances[start] = dist",
+        "    return distances"
+      ]
+    }
+  ],
+  "historicalRunBinding": "Not established. No historical benchmark correction or full-system reproduction is claimed."
+}
