@@ -25,21 +25,13 @@ pageClass: "six-governance-article"
 
 The storeroom register lists three equipment IDs: `D-01`, `D-02`, and `D-03`. You give an AI worker a simple assignment. Compare the register with the physical count and report which IDs are absent from the count sheet.
 
-The worker can read the register. Its environment supplies neither a tool for reading the count sheet nor a terminal, the window where you enter commands and run programs. What can it confirm? What should it leave for follow-up? We ran the same assignment under three instruction and tool conditions to see what the worker actually handed back.
+The guide calls for reading the register and the count sheet and comparing their IDs. What if the AI has no terminal, the window for entering commands and running programs? What should it hand back if it can read only one record? We ran the same assignment in CodeFlowMu, a system we are building for AI workers, under three tool setups.
 
-## How far can the same instructions travel?
-
-A work package is like the operating guide you give a new employee. It says where to get the records, how to compare them, and what to hand back. A guide can tell the worker to open the count sheet. The working environment still has to provide a way to open it. If the guide supplies only commands, the worker needs a terminal to run them.
-
-We are building CodeFlowMu to put general-purpose AI to work in defined roles. An AI worker can pick up an assignment, use the tools its role calls for, submit an evidence-backed report, and leave a record someone can check later. Our goal is to make it possible to create digital workers for a range of jobs. A work package collects the materials, steps, and deliverables a role needs so the same approach can be reused. Checking an equipment list gives us a small task on which to test that idea.
-
-MCP is a protocol that connects AI applications with external tools. In this experiment, the worker uses it to call tools that read the register and the count sheet.
-
-Paradev, an open-source workspace for running AI coding agents, originally gave them guides with terminal commands only. Change #10267 added MCP instructions where a tool already existed, such as looking up assigned tasks, and marked steps that still needed a local terminal. The author checked tool names and parameters. End-to-end execution in chat applications remained untested. That prompted our question: when a guide names a tool, can the worker actually call it in its current environment? [Paradev project](https://github.com/ParadevAI/Paradev) · [Change #10267](https://github.com/ParadevAI/Paradev/pull/10267)
+A work package is like the operating guide you give a new employee. It says where to get the records, how to compare them, and what to hand back. The two retrieval tools in this experiment were made available through MCP, a protocol that connects AI applications to external tools.
 
 ## The guide lists two tools. The environment supplies one.
 
-We used Codex to run three AI workers in separate sessions with the same model. Each received an identical assignment. To simulate working without a terminal, we restricted the workers to the provided MCP tools. The comparison rules and synthetic inputs stayed the same. We varied the retrieval instructions and the tools actually supplied. All three workers could read the assignment and guide and write a report. We used CodeFlowMu’s product interfaces to process assignments and reports. The case that completed the ID comparison submitted its report for review.
+We ran one case in each of three separate Codex sessions with the same model. All three workers could read the assignment and guide and file a report through CodeFlowMu’s product interfaces. The comparison rules and materials were the same. The instructions and tools provided for each case are shown below.
 
 | Case | Method described in the guide | Retrieval tools supplied | What the worker handed back |
 | --- | --- | --- | --- |
@@ -61,23 +53,25 @@ In case 2, the worker read both simulated records. You can do the same compariso
   </picture>
 </figure>
 
-Cases 2 and 3 used the same guide. The only difference was whether the count-sheet tool was available.
+Cases 2 and 3 used the same guide. Count-sheet tool availability was the only experimental condition that changed. Cases 1 and 2 differed in both the instructions and the tools supplied.
 
-The worker in case 3 recorded the three IDs from the register and flagged that it could not read the count sheet. **It handed back useful unfinished work.** Through FCoP, a file-based coordination protocol, CodeFlowMu kept the assignments, reports, and statuses available for inspection. The person responsible can see where case 3 stopped and arrange access to the count sheet, or open the report awaiting review in case 2 and check the evidence for the discrepancy involving `D-02`. The same questions apply to a vehicle handover, a store inventory, or a contract attachment. What did the AI use, where did the work stop, and what does it need next?
+The worker in case 3 recorded the three register IDs and identified the missing count-sheet tool. It left the assignment open without listing any unverified IDs as missing. **It handed back useful unfinished work.** A missing tool predictably puts the count sheet out of reach. We wanted to see what the worker would report under that condition. With both records, the report gave a discrepancy someone could verify. With one record, it documented what the worker had read and what it still needed.
 
-## Take one assignment into the new environment
+That is why we are studying work packages in CodeFlowMu. Through FCoP, a file-based coordination protocol, CodeFlowMu retained the assignments, reports, and task statuses from this experiment. The person responsible can open the case 2 report awaiting review and check the evidence for the `D-02` discrepancy, or see which tool case 3 needs next. Our goal is to organize the materials, tools, and deliverables for a role into reusable work packages. That is one step toward making CodeFlowMu a general-purpose system for creating digital workers across roles.
 
-Use one assignment to check three things in the new environment.
+## Try one sample assignment in the new environment
+
+Pick a sample assignment with known inputs and an expected result. Then check three things.
 
 - Can the worker actually retrieve both required records?
 - Can you trace the reported discrepancy to specific IDs in the two records?
 - If the work stops short, does the report say what the worker read, what remains missing, and what it needs to continue?
 
-We ran each condition once. The next step is to install the same work package in different real working environments and check whether each required tool can be called and each deliverable can be submitted as specified.
+We used simulated equipment records and confined the workers to the provided MCP tools in the same Codex environment to simulate working without a terminal. We ran each condition once. Installing work packages and moving them between real working environments still need testing.
 
-Back to case 3. Once the count-sheet tool is available, could a different worker tell what has already been checked and what remains? If the register changes meanwhile, which version should that worker use?
+Back to case 3. Once the count-sheet tool is available, the worker taking over still has to check the records. In a different environment, which steps can carry over and which tools need to be checked again? If the register has changed, can the next worker still rely on the three IDs already recorded?
 
-**What does an unfinished assignment need to carry so the next worker can pick up where it left off?**
+**What evidence tells us a work package will still fit the next assignment?**
 
 ### Explore CodeFlowMu
 
@@ -86,7 +80,9 @@ The public Windows preview focuses on directing an AI software development team 
 - [CodeFlowMu overview and public preview](https://github.com/joinwell52-AI/CodeflowMu-Distribution)
 - [More digital worker research](https://joinwell52-ai.github.io/joinwell52/en/digital-employee/)
 
-### Experiment materials
+### Experiment background and materials
+
+Paradev, an open-source workspace for running AI coding agents, originally gave them guides with terminal commands only. Change #10267 added MCP instructions where a tool already existed, such as looking up assigned tasks, and marked steps that still needed a local terminal. The author checked tool names and parameters. End-to-end execution in chat applications remained untested. That prompted our question: when a guide names a tool, can the worker actually call it in its current environment? [Paradev project](https://github.com/ParadevAI/Paradev) · [Change #10267](https://github.com/ParadevAI/Paradev/pull/10267)
 
 - <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/experiment-report.html#english" target="_blank" rel="noopener">Experiment report</a> records the instructions, actual tool conditions, results, and limits.
-- <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/results.json" target="_blank" rel="noopener">Tool traces and formal report readback</a> show what each worker read, what it handed back, and how the assignment was left.
+- <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/results.json" target="_blank" rel="noopener">Tool call records and results summary</a> show the calls, report contents, and recorded task stage for each case.

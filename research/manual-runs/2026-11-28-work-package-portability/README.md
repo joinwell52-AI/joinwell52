@@ -26,12 +26,12 @@ CodeFlowMu `0d2d4e742ef2f3cb48e3ce09cc47f0c03053dc5f`、FCoP 4.0.5。三个独�
 
 每组运行一次。已完成工具条件对照，尚未测试实体盘点、真实工作包安装和跨宿主迁移。下一步可在两个真实宿主安装同一份工作包，逐项验收必需接口和最终报告。
 
-[实际工具轨迹与报告回读](../../../docs/public/assets/work-package-portability-20261128/results.json)
+[工具调用记录与结果汇总](../../../docs/public/assets/work-package-portability-20261128/results.json)
 
 ## English summary
 
 Three independent Codex sessions using the same model (gpt-6.1-sol) compared a synthetic equipment register (D-01, D-02, D-03) with a count sheet (D-01, D-03). We restricted the workers to the provided MCP tools to simulate working without a terminal. The Codex event records showed no shell calls. All three sessions could read the assignment and guide and file a report through the test interface. The first guide supplied command-line instructions, with neither data retrieval tool available. The second supplied both MCP data retrieval tools and reported D-02 absent from the count sheet. The third used the same MCP guide but received only the register tool, so it filed a blocker naming the unavailable count-sheet tool. The worker that completed the ID comparison submitted its report for review. The other two tasks stayed open.
 
-The assignments and reports used CodeFlowMu's product interfaces at commit `0d2d4e742ef2f3cb48e3ce09cc47f0c03053dc5f` and FCoP 4.0.5. The equipment data and tool availability were simulated, with one run in each condition. The finding is a difference between two records. Physical verification and installation across real hosts were outside the experiment. [Recorded calls and report readback](../../../docs/public/assets/work-package-portability-20261128/results.json)
+The assignments and reports used CodeFlowMu's product interfaces at commit `0d2d4e742ef2f3cb48e3ce09cc47f0c03053dc5f` and FCoP 4.0.5. The equipment data and tool availability were simulated, with one run in each condition. The finding is a difference between two records. Physical verification and installation across real hosts were outside the experiment. [Tool call records and results summary](../../../docs/public/assets/work-package-portability-20261128/results.json)
 
 [中文官网文章](https://joinwell52-ai.github.io/joinwell52/zh/research/2026-11-28-work-package-portability) · [English article](https://joinwell52-ai.github.io/joinwell52/en/research/2026-11-28-work-package-portability)
