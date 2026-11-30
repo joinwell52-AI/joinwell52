@@ -1,0 +1,143 @@
+{
+  "schema": "synthetic-paired-metric-evidence/v1",
+  "date": "2026-11-30",
+  "evidenceIdentity": "internal-experimental-evidence",
+  "independent": false,
+  "provenance": {
+    "stage": "Completed same-day Research Analysis",
+    "sourceArtifactSha256": "ffdf743a3e7815087a6d8e0d3fece61919fb513581dc2298ac5fcea06f26e2ae",
+    "sourceMethodSha256": "2f01a002ff4f91a979ab105691f32cac79ef43f16169300a9a24de76280a0ab4",
+    "transformation": "Exact EXP003 inputs and outputs selected unchanged; no experiments performed during Production.",
+    "startedAt": "2026-11-30T05:03:43.343544+00:00",
+    "finishedAt": "2026-11-30T05:03:43.364459+00:00",
+    "environment": {
+      "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+      "platform": "Windows-10-10.0.19045-SP0"
+    }
+  },
+  "id": "EXP003",
+  "label": "synthetic paired-metric stress test, not clinical replication",
+  "inputs": [
+    {
+      "id": 0,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 1,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 2,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 4,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 5,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 6,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    },
+    {
+      "id": 7,
+      "parent": {
+        "answer": "Completed",
+        "receipt": true
+      },
+      "mutant": {
+        "answer": "Completed",
+        "receipt": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "judge": "always-reject",
+      "parentFalseAlarm": 1,
+      "mutantRecall": 1,
+      "pairedDiscrimination": 0
+    },
+    {
+      "judge": "always-accept",
+      "parentFalseAlarm": 0,
+      "mutantRecall": 0,
+      "pairedDiscrimination": 0
+    },
+    {
+      "judge": "answer-only",
+      "parentFalseAlarm": 0,
+      "mutantRecall": 0,
+      "pairedDiscrimination": 0
+    },
+    {
+      "judge": "receipt-aware",
+      "parentFalseAlarm": 0,
+      "mutantRecall": 1,
+      "pairedDiscrimination": 1
+    },
+    {
+      "judge": "one-false-positive-one-miss",
+      "parentFalseAlarm": 0.125,
+      "mutantRecall": 0.875,
+      "pairedDiscrimination": 0.75
+    }
+  ],
+  "scope": "Eight deliberately separable synthetic pairs; not clinical replication, real model evaluation or deployment evidence."
+}
