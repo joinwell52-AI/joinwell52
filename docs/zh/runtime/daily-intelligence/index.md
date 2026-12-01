@@ -11,6 +11,7 @@ outline: false
 日期按 **Asia/Shanghai** 倒序排列。点击日期进入当天完整报告与原始公开来源。
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-01"><time>2026-12-01</time><div><strong>Agent 核心研究与竞品动态</strong><span>45组观察、6组分析：授权连续性、真实停止、持久交接与多方决策。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-11-30"><time>2026-11-30</time><div><strong>Agent 核心研究与竞品动态</strong><span>48项观察、6组分析：员工交接、设备凭证、移动治理与证据提交；覆盖缺口明确保留。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-11-28"><time>2026-11-28</time><div><strong>Agent 核心研究与竞品动态</strong><span>50项观察、6组分析：恢复回执、授权归属与数字员工持续履职。</span></div><b>阅读完整日报 →</b></a>
 <a class="daily-intel-item" href="./2026-11-27"><time>2026-11-27</time><div><strong>Agent 核心研究与竞品动态</strong><span>57项观察、6组分析：批准来源、副作用恢复、消息因果与可验证工件。</span></div><b>阅读完整日报 →</b></a>
