@@ -29,7 +29,7 @@ The guide calls for reading the register and the count sheet and comparing their
 
 A work package is like the operating guide you give a new employee. It says where to get the records, how to compare them, and what to hand back. The two retrieval tools in this experiment were made available through MCP, a protocol that connects AI applications to external tools.
 
-## The guide lists two tools. The environment supplies one.
+## One assignment, three tool setups
 
 We ran one case in each of three separate Codex sessions with the same model. All three workers could read the assignment and guide and file a report through CodeFlowMu’s product interfaces. The comparison rules and materials were the same. The instructions and tools provided for each case are shown below.
 
@@ -55,7 +55,7 @@ In case 2, the worker read both simulated records. You can do the same compariso
 
 Cases 2 and 3 used the same guide. Count-sheet tool availability was the only experimental condition that changed. Cases 1 and 2 differed in both the instructions and the tools supplied.
 
-The worker in case 3 recorded the three register IDs and identified the missing count-sheet tool. It left the assignment open without listing any unverified IDs as missing. **It handed back useful unfinished work.** A missing tool predictably puts the count sheet out of reach. We wanted to see what the worker would report under that condition. With both records, the report gave a discrepancy someone could verify. With one record, it documented what the worker had read and what it still needed.
+The worker in case 3 recorded the three register IDs and identified the missing count-sheet tool. It left the assignment open without listing any unverified IDs as missing. **It handed back useful unfinished work.** We wanted to see how the AI accounted for its work with complete or incomplete records. In case 2, it reported a discrepancy that someone could verify. In case 3, it kept the IDs it had read and explained what it still needed to finish the check.
 
 That is why we are studying work packages in CodeFlowMu. Through FCoP, a file-based coordination protocol, CodeFlowMu retained the assignments, reports, and task statuses from this experiment. The person responsible can open the case 2 report awaiting review and check the evidence for the `D-02` discrepancy, or see which tool case 3 needs next. Our goal is to organize the materials, tools, and deliverables for a role into reusable work packages. That is one step toward making CodeFlowMu a general-purpose system for creating digital workers across roles.
 
@@ -73,16 +73,11 @@ Back to case 3. Once the count-sheet tool is available, the worker taking over s
 
 **What evidence tells us a work package will still fit the next assignment?**
 
-### Explore CodeFlowMu
-
-The public Windows preview focuses on directing an AI software development team from a phone. This test explores how work packages might extend the same approach to other roles. The distribution repository describes the features and setup available in the public preview.
-
-- [CodeFlowMu overview and public preview](https://github.com/joinwell52-AI/CodeflowMu-Distribution)
-- [More digital worker research](https://joinwell52-ai.github.io/joinwell52/en/digital-employee/)
-
 ### Experiment background and materials
 
 Paradev, an open-source workspace for running AI coding agents, originally gave them guides with terminal commands only. Change #10267 added MCP instructions where a tool already existed, such as looking up assigned tasks, and marked steps that still needed a local terminal. The author checked tool names and parameters. End-to-end execution in chat applications remained untested. That prompted our question: when a guide names a tool, can the worker actually call it in its current environment? [Paradev project](https://github.com/ParadevAI/Paradev) · [Change #10267](https://github.com/ParadevAI/Paradev/pull/10267)
 
 - <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/experiment-report.html#english" target="_blank" rel="noopener">Experiment report</a> records the instructions, actual tool conditions, results, and limits.
 - <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/results.json" target="_blank" rel="noopener">Tool call records and results summary</a> show the calls, report contents, and recorded task stage for each case.
+
+Research repository: [joinwell52-AI/joinwell52](https://github.com/joinwell52-AI/joinwell52)

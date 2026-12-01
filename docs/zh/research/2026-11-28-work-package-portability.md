@@ -29,7 +29,7 @@ pageClass: "six-governance-article"
 
 岗位工作包就像给新员工的操作手册。它说明去哪取资料、怎样核对、最后交回什么。实验里的两种取数工具通过 MCP 提供，MCP 是连接 AI 应用与外部工具的协议。
 
-## 手册写了两个工具，环境只提供了一个
+## 同一张工单，三种工具条件
 
 我们用同一个模型在三个独立的 Codex 会话里各跑了一案。三案都能读取工单和岗位说明，也都能通过 CodeFlowMu 的实际产品接口交回报告。核对规则和材料相同，操作说明和实际提供的工具见下表。
 
@@ -55,7 +55,7 @@ pageClass: "six-governance-article"
 
 第二案和第三案拿到同一份手册，唯一变化的实验条件是盘点表读取工具是否可用。第一案与第二案同时改变了说明和取数工具。
 
-第三案把台账中的三个编号写进报告，并指出还缺盘点表的读取工具。它留下了可跟进的任务，没有把未核验的编号列为缺项。**它交回了一份有用的未完成工作。** 缺工具会读不到表，这一点可以预料。我们想检验的是，AI 在这种情况下会怎样交代自己的工作。材料齐全时，报告提供了可复核的差异。材料不足时，报告留下了已读内容和继续核对所需的条件。
+第三案把台账中的三个编号写进报告，并指出还缺盘点表的读取工具。它留下了可跟进的任务，没有把未核验的编号列为缺项。 **它交回了一份有用的未完成工作。** 这次实验关注的是，AI 在材料齐全或不足时，怎样交代自己的工作。第二案提供了可复核的编号差异；第三案保留了已经读到的内容，并说明继续核对还缺什么。
 
 这是我们在 CodeFlowMu 中研究岗位工作包的原因。通过基于文件的协作协议 FCoP，CodeFlowMu 保存了本次实验的工单、报告和任务状态。负责人可以打开第二案的待审报告，核对 `D-02` 的差异，也可以从第三案看出下一步要接入什么工具。我们希望把岗位所需的材料、工具和交付要求整理成可复用的工作包，让通用 AI 按不同岗位工作。这是 CodeFlowMu 向「通用数字员工生成机」发展的一个具体方向。
 
@@ -73,16 +73,11 @@ pageClass: "six-governance-article"
 
 **我们凭什么判断，一份岗位工作包到了下一次执行仍然适用？**
 
-### 了解 CodeFlowMu
-
-CodeFlowMu 的 Windows 公开预览版聚焦用手机指挥 AI 开发团队。本文从开发任务向其他岗位延伸，用测试环境探索怎样复用岗位工作包。公开版的功能与安装范围以发行说明为准。
-
-- [CodeFlowMu 中文介绍与公开预览版](https://github.com/joinwell52-AI/CodeflowMu-Distribution/blob/main/README.zh-CN.md)
-- [更多数字员工观察与实测](https://joinwell52-ai.github.io/joinwell52/zh/digital-employee/)
-
 ### 实验缘起与附件
 
 开源 AI 编程工作台 Paradev 的操作指南原先只写终端命令。#10267 给有对应工具的步骤补上 MCP 调用方法，例如怎样查询分配给自己的任务，并标明哪些步骤仍需在本机用终端运行。作者核对了工具名称和参数，聊天应用中的完整执行仍待验证。这引出我们的实验问题：手册列出了工具，数字员工所在的环境真的能调用吗？[Paradev 项目](https://github.com/ParadevAI/Paradev) · [改动 #10267](https://github.com/ParadevAI/Paradev/pull/10267)
 
 - <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/experiment-report.html" target="_blank" rel="noopener">实验报告</a> 记录操作说明、实际工具条件、结果和限制。
 - <a href="https://joinwell52-ai.github.io/joinwell52/assets/work-package-portability-20261128/results.json" target="_blank" rel="noopener">工具调用记录与结果汇总</a> 可查看三案调用了哪些工具、报告写了什么，以及记录的任务阶段。
+
+研究仓库：[joinwell52-AI/joinwell52](https://github.com/joinwell52-AI/joinwell52)
