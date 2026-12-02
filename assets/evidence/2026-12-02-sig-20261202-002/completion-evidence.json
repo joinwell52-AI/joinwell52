@@ -1,0 +1,448 @@
+{
+  "schema": "article-function-experiment/v1",
+  "date": "2026-12-02",
+  "evidenceIdentity": "internal-experimental-evidence",
+  "experimentId": "EXP-002",
+  "originalMeasurementDate": "2026-12-02",
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "sourcePin": {
+    "url": "https://raw.githubusercontent.com/lanshi17/BTAE/d67f9295/src/epe/governance/gates.py",
+    "checkedAt": "2026-12-02T03:04:27.146Z",
+    "textSha256": "d86347adee811b02bc063e710271b143f49e1807be4d01d0c0ed194f2777adf7",
+    "functions": [
+      "finalize_gate"
+    ],
+    "version": "d67f929557426a9575d2c5860b83e0ab385d3411"
+  },
+  "method": "AST extraction of unmodified upstream function bodies from hash-verified same-run Reading. Imported diagnostics, SDK verdict/session and side effect replaced by explicitly defined doubles. No upstream SDK loaded.",
+  "task": {
+    "id": "TASK-PROBE",
+    "changeset": "CS-PROBE"
+  },
+  "requiredChecks": [
+    {
+      "id": "unit",
+      "command": [
+        "python",
+        "-m",
+        "pytest"
+      ],
+      "version": "1",
+      "kind": "test",
+      "result_parser": "pytest"
+    }
+  ],
+  "cases": [
+    {
+      "case": "valid-control",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "passed",
+      "actual": "passed",
+      "diagnostics": []
+    },
+    {
+      "case": "empty",
+      "input": [],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-EVIDENCE"
+      ]
+    },
+    {
+      "case": "stale",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "stale",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-TEST"
+      ]
+    },
+    {
+      "case": "invalid",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "invalid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-TEST"
+      ]
+    },
+    {
+      "case": "failed",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "failed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-TEST"
+      ]
+    },
+    {
+      "case": "wrong-task",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "OTHER",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-EVIDENCE"
+      ]
+    },
+    {
+      "case": "wrong-command",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "echo",
+            "ok"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-EVIDENCE"
+      ]
+    },
+    {
+      "case": "missing-time",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": null,
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-EVIDENCE-ORDER"
+      ]
+    },
+    {
+      "case": "naive-time",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-EVIDENCE-ORDER"
+      ]
+    },
+    {
+      "case": "newer-stale",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        },
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T04:00:00Z",
+          "validity": "stale",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-TEST"
+      ]
+    },
+    {
+      "case": "tied-failure",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        },
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "failed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-TEST"
+      ]
+    },
+    {
+      "case": "newer-valid",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T02:00:00Z",
+          "validity": "valid",
+          "result": "failed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        },
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "passed",
+      "actual": "passed",
+      "diagnostics": []
+    },
+    {
+      "case": "missing-protocol",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {}
+        }
+      ],
+      "expected": "blocked",
+      "actual": "blocked",
+      "diagnostics": [
+        "EPE-GATE-TEST"
+      ]
+    },
+    {
+      "case": "caller-asserted-valid",
+      "input": [
+        {
+          "checker": "unit",
+          "command": [
+            "python",
+            "-m",
+            "pytest"
+          ],
+          "checker_version": "1",
+          "task_id": "TASK-PROBE",
+          "changeset_id": "CS-PROBE",
+          "finished_at": "2026-12-02T03:00:00Z",
+          "validity": "valid",
+          "result": "passed",
+          "provenance": {
+            "test_protocol": "pytest-junit-v1"
+          }
+        }
+      ],
+      "expected": "passed",
+      "actual": "passed",
+      "diagnostics": []
+    }
+  ],
+  "limits": [
+    "No evidence_validity runner, hashes, manifest recomputation, test execution, caller authentication or host isolation exercised.",
+    "caller-asserted-valid deliberately has no artifact hashes; acceptance demonstrates the isolated gate trust boundary, not a reachable production bypass.",
+    "No replication of the paper 620-trial experiment, ATMS, risk floors or MAST labeling."
+  ],
+  "reuse": "Exact same-day Analysis results, selected for this article without rerunning or adding measurements."
+}
