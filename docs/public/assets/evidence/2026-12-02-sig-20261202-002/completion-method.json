@@ -1,0 +1,26 @@
+{
+  "schema": "article-experiment-method/v1",
+  "date": "2026-12-02",
+  "experimentId": "EXP-002",
+  "sourcePin": {
+    "url": "https://raw.githubusercontent.com/lanshi17/BTAE/d67f9295/src/epe/governance/gates.py",
+    "checkedAt": "2026-12-02T03:04:27.146Z",
+    "textSha256": "d86347adee811b02bc063e710271b143f49e1807be4d01d0c0ed194f2777adf7",
+    "functions": [
+      "finalize_gate"
+    ],
+    "version": "d67f929557426a9575d2c5860b83e0ab385d3411"
+  },
+  "sourceTextSha256": "d86347adee811b02bc063e710271b143f49e1807be4d01d0c0ed194f2777adf7",
+  "extraction": "Python AST extraction of original finalize_gate body; postponed annotations avoid importing upstream SDK types.",
+  "substitutions": [
+    "Diagnostic retains only code; Severity.ERROR is a string.",
+    "Task is a namespace with id TASK-PROBE and changeset CS-PROBE.",
+    "Three prerequisite booleans passed as true.",
+    "Synthetic verification dictionaries; no runner or artifact producer invoked."
+  ],
+  "commandDescription": "The Analysis probe invoked the extracted function fourteen times with one required pytest/JUnit check. The pytest command in the records was never executed.",
+  "assertions": "Every expected passed/blocked outcome matched the actual return; raw case inputs and diagnostic codes are retained in completion-evidence.json.",
+  "nonIndependence": "Internal source-derived probe; not an independent replication, full-system efficacy evaluation, reachable bypass or host-isolation test.",
+  "reproduction": "The public evidence contains every input, original pinned source URL and substitutions; it does not distribute the full project or claim end-to-end reproducibility."
+}
