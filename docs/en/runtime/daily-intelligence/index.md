@@ -11,6 +11,7 @@ This archive preserves the public daily reports for **Agent Research & Competito
 Dates are sorted newest first in **Asia/Shanghai** time.
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-02"><time>2026-12-02</time><div><strong>Agent Research and Competitor Intelligence</strong><span>51 observations, 6 analyses: queue handoff, approval upgrades, durable workers and governance boundaries.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-01"><time>2026-12-01</time><div><strong>Agent Research and Competitor Intelligence</strong><span>45 grouped observations, 6 analyses: authority continuity, real stops, durable handoffs and multiparty decisions.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-11-30"><time>2026-11-30</time><div><strong>Agent Research and Competitor Intelligence</strong><span>48 observations, 6 analyses: employee handoffs, device secrets, mobile governance and durable evidence; explicit coverage gaps.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-11-28"><time>2026-11-28</time><div><strong>Agent Research & Competitor Intelligence</strong><span>50 observations, 6 analyses: recovery receipts, authority and continuous work.</span></div><b>Read the full report →</b></a>
