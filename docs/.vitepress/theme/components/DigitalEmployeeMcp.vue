@@ -11,8 +11,8 @@ const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
 <template>
   <section id="mcp-tools" class="mcp-tools" aria-labelledby="mcp-tools-title">
     <header>
-      <h3 id="mcp-tools-title">{{ zh ? '数字员工的三个 MCP 工具' : 'Three MCP tools for digital employees' }}</h3>
-      <p>{{ zh ? '按需组合任务边界核验、扫码登录与人工核对。三个工具均可独立接入。' : 'Combine task boundary checks, QR sign-in, and human review as needed. Each tool can be installed independently.' }}</p>
+      <h3 id="mcp-tools-title">{{ zh ? '数字员工的四个 MCP 工具' : 'Four MCP tools for digital employees' }}</h3>
+      <p>{{ zh ? '按需接入任务边界核验、扫码登录、人工核对和微信协作。' : 'Connect tools for task boundary checks, QR sign-in, human review, and collaboration in WeChat.' }}</p>
     </header>
 
     <div class="mcp-grid">
@@ -58,9 +58,18 @@ const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
           <a href="https://joinwell52-ai.github.io/AQR-D/" target="_blank" rel="noopener">{{ zh ? '演示视频' : 'Demo video' }}</a>
         </div>
       </article>
+
+      <article class="mcp-card">
+        <h4>{{ zh ? '微信桥' : 'Weixin Bridge' }} <span>· WXBR</span></h4>
+        <p>{{ zh ? '通用 MCP，把普通微信接到 Codex、Cursor CLI 和其他兼容的 AI 宿主。也可续聊已授权的 CodeFlowMu 任务，收发文字、附件和页面链接。' : 'A general-purpose MCP for connecting personal WeChat to Codex, Cursor CLI, and other compatible AI hosts. It also supports authorized CodeFlowMu task chats, with texts, files, and page links.' }}</p>
+        <div class="mcp-links">
+          <a :href="zh ? 'https://github.com/joinwell52-AI/weixin-bridge' : 'https://github.com/joinwell52-AI/weixin-bridge/blob/main/README.en.md'">{{ zh ? '项目与安装' : 'Project & setup' }}</a>
+          <a href="https://www.npmjs.com/package/weixin-bridge-mcp">weixin-bridge-mcp</a>
+        </div>
+      </article>
     </div>
 
-    <p class="mcp-example"><strong>{{ zh ? '示例 · 车辆资料登记' : 'Example · Vehicle records' }}</strong> {{ zh ? '宿主先用 BoundaryXP 核对任务允许做什么。若受支持的业务网站需要扫码，调用 AQR 登录。需要人核对识别结果时，用即页生成可编辑的表单，再把确认后的字段读回当前任务。' : 'The host uses BoundaryXP to check what the task permits. If a supported site requires QR sign-in, the host calls AQR. When a person needs to review extracted fields, the host uses Instant Page to generate an editable form and reads the confirmed values back into the task.' }}</p>
+    <p class="mcp-example"><strong>{{ zh ? '示例 · 车辆资料登记' : 'Example · Vehicle records' }}</strong> {{ zh ? '用户通过微信桥发来登记请求。宿主用 BoundaryXP 核验范围，需要时用 AQR 扫码登录。要核对资料时，用即页生成可编辑表单，由微信桥发回原会话，宿主再读取确认后的字段。' : 'A registration request arrives through Weixin Bridge. The host checks the task scope with BoundaryXP and uses AQR when the site requires a supported QR sign-in. For human review, the host generates an editable form with Instant Page, sends it back through Weixin Bridge, and reads the confirmed values.' }}</p>
   </section>
 </template>
 
@@ -68,7 +77,7 @@ const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
 .mcp-tools { margin-top: clamp(40px, 6vw, 76px); color: var(--rc-ink); scroll-margin-top: 84px; }
 .mcp-tools header h3 { margin: 0; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; }
 .mcp-tools p { margin: 8px 0 0; color: var(--rc-muted); font-size: 15px; line-height: 1.65; }
-.mcp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.mcp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
 .mcp-card { min-width: 0; padding: clamp(16px, 2.5vw, 28px); background: var(--rc-paper); border: 1px solid var(--rc-line); border-radius: 18px; }
 .mcp-card h4 { margin: 0; font-size: 20px; line-height: 1.25; }
 .mcp-card h4 span { color: var(--rc-muted); font-size: 14px; }

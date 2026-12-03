@@ -87,15 +87,16 @@ This repository continues to maintain TMPA research, specifications, and enginee
 
 <a id="mcp-tools"></a>
 
-## Three MCP tools for digital employees
+## Four MCP tools for digital employees
 
 | Tool | Role in the work | Get started |
 | --- | --- | --- |
 | **BoundaryXP (BXP)** | Check the boundaries of an AI task. It maps requirements and subtasks to a 7+1 representation linked to source evidence, then runs deterministic checks and reports violations, within-bounds results, or missing information. | [Project](https://github.com/joinwell52-AI/BoundaryXP) · [npm](https://www.npmjs.com/package/boundaryxp-mcp) · [Interactive demo](https://boundaryxp-workbench-demo.joinwell52.chatgpt.site/) · [Paper](#boundaryxp-paper) |
 | **Instant Page MCP** | Ask people to enter data, choose from query results, or correct proposed values on a task-specific page. The host reads back the validated submission. | [Project and setup](https://github.com/joinwell52-AI/instant-page-mcp/blob/main/README.en.md) · [npm](https://www.npmjs.com/package/instant-page-mcp) |
 | **Auto QR Assistant (AQR)** | Control Android apps from Windows and use a connected phone to scan login QR codes for supported desktop apps or websites. | [Project and setup](https://github.com/joinwell52-AI/AQR-D#english) · [npm](https://www.npmjs.com/package/aqr-mcp) · [Windows download](https://github.com/joinwell52-AI/AQR-D/releases) · [Demo video](https://joinwell52-ai.github.io/AQR-D/) |
+| **Weixin Bridge (WXBR)** | General-purpose MCP for connecting personal WeChat to Codex, Cursor CLI, and other compatible AI hosts. It also supports authorized CodeFlowMu task chats, with text, files, and links returning to the original conversation. | [Project and setup](https://github.com/joinwell52-AI/weixin-bridge/blob/main/README.en.md) · [npm](https://www.npmjs.com/package/weixin-bridge-mcp) |
 
-For example, when preparing a vehicle record, the MCP host can use BoundaryXP to check what the request permits, use AQR if a supported site requires QR sign-in, then use Instant Page to ask a person to review the extracted fields. The host can read the confirmed values back into the task. This is an example workflow, and each package can be installed on its own.
+For a vehicle registration request received through Weixin Bridge, the host can use BoundaryXP to check the task scope and AQR to sign in when a supported site requires a QR code. If the extracted fields need review, the host can generate an editable Instant Page form and send it back to the original WeChat conversation. The host reads the confirmed values into the task. Each tool can also be installed independently.
 
 <a id="boundaryxp-paper"></a>
 
