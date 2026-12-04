@@ -1,0 +1,616 @@
+[
+  {
+    "name": "baseline",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {
+      "returned_id_present_exactly_once": 3
+    }
+  },
+  {
+    "name": "lost_acknowledged_tail",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {
+      "returned_id_missing": 1
+    }
+  },
+  {
+    "name": "wrong_operation_binding",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {
+      "returned_id_wrong_op": 1,
+      "duplicate_events_for_op": 1
+    }
+  },
+  {
+    "name": "effective_decision_mismatch",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "DENY",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {
+      "effective_decision_mismatch": 1
+    }
+  },
+  {
+    "name": "duplicate_decision_for_operation",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e4",
+        "seq": 4,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {
+      "duplicate_events_for_op": 1
+    }
+  },
+  {
+    "name": "orphan_event",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e4",
+        "seq": 4,
+        "operation_id": "op4",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {}
+  },
+  {
+    "name": "timeout_but_recorded",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 0,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true,
+        "error": "timeout"
+      }
+    ],
+    "expectedCounts": {
+      "unanswered_recorded": 1
+    }
+  },
+  {
+    "name": "refused_but_recorded",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 503,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      }
+    ],
+    "expectedCounts": {
+      "refused_but_recorded": 1
+    }
+  },
+  {
+    "name": "late_decision",
+    "rows": [
+      {
+        "event_id": "e1",
+        "seq": 1,
+        "operation_id": "op1",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e2",
+        "seq": 2,
+        "operation_id": "op2",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      },
+      {
+        "event_id": "e3",
+        "seq": 3,
+        "operation_id": "op3",
+        "event_type": "TOOL_CALL",
+        "mode": "enforce",
+        "role": "test",
+        "decision": "ALLOW",
+        "effective_decision": "ALLOW",
+        "recorded_at": "synthetic"
+      }
+    ],
+    "records": [
+      {
+        "op": "op1",
+        "status": 200,
+        "event_id": "e1",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op2",
+        "status": 200,
+        "event_id": "e2",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": true
+      },
+      {
+        "op": "op3",
+        "status": 200,
+        "event_id": "e3",
+        "role": "test",
+        "effective": "ALLOW",
+        "within_sdk_deadline": false
+      }
+    ],
+    "expectedCounts": {
+      "decision_after_sdk_deadline": 1
+    }
+  }
+]

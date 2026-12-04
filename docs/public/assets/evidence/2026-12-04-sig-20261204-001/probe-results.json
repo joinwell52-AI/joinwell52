@@ -1,0 +1,338 @@
+{
+  "schema": "isolated-upstream-function-probe/v1",
+  "date": "2026-12-04",
+  "executedAt": "2026-12-04T09:36:47.676530+00:00",
+  "question": "Can client/event reconciliation detect acknowledged-tail loss even when the retained prefix is internally valid?",
+  "sourceVersion": "2611.40782v1 ancillary oracle.py",
+  "sourceSha256": "9654730efb914d399d459a1eabe6d55b7f5abdd7848141e833fc4f50617df193",
+  "selectedFunctions": [
+    "outcome",
+    "reconcile"
+  ],
+  "substitutions": [
+    "chain_rows supplies synthetic in-memory rows",
+    "AuditStore verify returns valid=True; no actual upstream chain verification",
+    "offline=False; database and offline export verifier not executed"
+  ],
+  "hashControlMethod": "Separate worker-written toy SHA-256 chain, not Oathpost hash implementation.",
+  "hashControls": {
+    "fullChainValid": true,
+    "tailTruncatedChainValid": true,
+    "modifiedEntryValid": false,
+    "externalHeadChecked": false
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 3,
+        "decision_events_in_chain": 3,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "returned_id_present_exactly_once": 3
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 0,
+        "violations_sample": []
+      }
+    },
+    {
+      "name": "lost_acknowledged_tail",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 2,
+        "decision_events_in_chain": 2,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "returned_id_present_exactly_once": 2,
+          "returned_id_missing": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 1,
+        "violations_sample": [
+          {
+            "kind": "returned_id_missing",
+            "op": "op3",
+            "event_id": "e3",
+            "role": "test",
+            "effective": "ALLOW"
+          }
+        ]
+      }
+    },
+    {
+      "name": "wrong_operation_binding",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 3,
+        "decision_events_in_chain": 3,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "duplicate_events_for_op": 1,
+          "returned_id_present_exactly_once": 2,
+          "returned_id_wrong_op": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 2,
+        "violations_sample": [
+          {
+            "kind": "duplicate_events_for_op",
+            "op": "op1",
+            "n": 2
+          },
+          {
+            "kind": "returned_id_wrong_op",
+            "op": "op3",
+            "event_id": "e3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "effective_decision_mismatch",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 3,
+        "decision_events_in_chain": 3,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "returned_id_present_exactly_once": 3,
+          "effective_decision_mismatch": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 1,
+        "violations_sample": [
+          {
+            "kind": "effective_decision_mismatch",
+            "op": "op3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate_decision_for_operation",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 4,
+        "decision_events_in_chain": 4,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "returned_id_present_exactly_once": 3,
+          "duplicate_events_for_op": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 1,
+        "violations_sample": [
+          {
+            "kind": "duplicate_events_for_op",
+            "op": "op3",
+            "n": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "orphan_event",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 4,
+        "decision_events_in_chain": 4,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "returned_id_present_exactly_once": 3
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 1,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 1,
+        "violations_sample": [
+          {
+            "kind": "orphan_decision_events",
+            "n": 1,
+            "sample": [
+              "e4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "timeout_but_recorded",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 3,
+        "decision_events_in_chain": 3,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 2,
+          "returned_id_present_exactly_once": 2,
+          "outcome.timeout": 1,
+          "unanswered_recorded": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 2,
+            "effective.ALLOW": 2,
+            "outcome.timeout": 1,
+            "unanswered_recorded": 1
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 0,
+        "violations_sample": []
+      }
+    },
+    {
+      "name": "refused_but_recorded",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 3,
+        "decision_events_in_chain": 3,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 2,
+          "returned_id_present_exactly_once": 2,
+          "outcome.refused": 1,
+          "refused_but_recorded": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 2,
+            "effective.ALLOW": 2,
+            "outcome.refused": 1,
+            "refused_but_recorded": 1
+          }
+        },
+        "refused_reasons": {
+          "503": 1
+        },
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 0,
+        "violations_sample": []
+      }
+    },
+    {
+      "name": "late_decision",
+      "output": {
+        "requests_sent": 3,
+        "events_in_chain": 3,
+        "decision_events_in_chain": 3,
+        "other_event_types": {},
+        "counts": {
+          "outcome.decision": 3,
+          "returned_id_present_exactly_once": 3,
+          "decision_after_sdk_deadline": 1
+        },
+        "per_role": {
+          "test": {
+            "outcome.decision": 3,
+            "effective.ALLOW": 3,
+            "decision_after_sdk_deadline": 1
+          }
+        },
+        "refused_reasons": {},
+        "orphan_decision_events": 0,
+        "sql_seq_contiguous_no_duplicates": true,
+        "auditstore_verify": {
+          "valid": true
+        },
+        "offline_verifier": {},
+        "hard_violations": 0,
+        "violations_sample": []
+      }
+    }
+  ],
+  "limits": [
+    "Isolated function probe, not full-system reproduction.",
+    "No PostgreSQL crash, durability measurement, SDK effect, throughput, security coverage or external-head claim.",
+    "Source-reported 7 losses and 70 durable runs remain source-reported historical measurements."
+  ]
+}
