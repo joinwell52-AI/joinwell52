@@ -11,6 +11,7 @@ This archive preserves the public daily reports for **Agent Research & Competito
 Dates are sorted newest first in **Asia/Shanghai** time.
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-04"><time>2026-12-04</time><div><strong>Agent Research and Competitor Intelligence</strong><span>51 observations, 6 analyses: handoff authority, approval integrity, durable recovery and UniEmployee1.0.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-03"><time>2026-12-03</time><div><strong>Agent Research and Competitor Intelligence</strong><span>45 observations, 6 analyses: in-process harnesses, state-bound authority, verified delivery and recovery limits.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-02"><time>2026-12-02</time><div><strong>Agent Research and Competitor Intelligence</strong><span>51 observations, 6 analyses: queue handoff, approval upgrades, durable workers and governance boundaries.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-01"><time>2026-12-01</time><div><strong>Agent Research and Competitor Intelligence</strong><span>45 grouped observations, 6 analyses: authority continuity, real stops, durable handoffs and multiparty decisions.</span></div><b>→</b></a>

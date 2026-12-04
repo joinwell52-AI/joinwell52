@@ -11,6 +11,7 @@ outline: false
 日期按 **Asia/Shanghai** 倒序排列。点击日期进入当天完整报告与原始公开来源。
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-04"><time>2026-12-04</time><div><strong>Agent 核心研究与竞品动态</strong><span>51组观察、6组分析：交接历史与授权、审批完整性、持久恢复及UniEmployee1.0。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-03"><time>2026-12-03</time><div><strong>Agent 核心研究与竞品动态</strong><span>45组观察、6组分析：进程内 harness、状态验权、可验证交付与恢复边界。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-02"><time>2026-12-02</time><div><strong>Agent 核心研究与竞品动态</strong><span>51组观察、6组分析：队列交接、审批升级、持久员工恢复与治理边界。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-01"><time>2026-12-01</time><div><strong>Agent 核心研究与竞品动态</strong><span>45组观察、6组分析：授权连续性、真实停止、持久交接与多方决策。</span></div><b>→</b></a>
