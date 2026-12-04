@@ -1,0 +1,31 @@
+{
+  "schema": "article-experiment-evidence/v1",
+  "date": "2026-12-04",
+  "itemId": "SIG-20261204-001",
+  "files": [
+    {
+      "file": "probe-fixtures.json",
+      "sha256": "e4a908ef368e3d947f6a8907acc0d75d4e5d8698fcc1746331bc810276c80ba2"
+    },
+    {
+      "file": "probe-results.json",
+      "sha256": "eccb9859d6709f6a0e207b6305edf7511ccdd415ba1573de77588cfb98fa61f9"
+    },
+    {
+      "file": "archive-consistency.json",
+      "sha256": "e2a953a5d193329e1bcfa7476b9bf30b85ffbabb744683a40cc270c0e7618ccb"
+    }
+  ],
+  "origin": "Completed same-date research analysis; copied without modification. No new experiment in Production.",
+  "sourceVersion": "arXiv 2611.40782v1 ancillary oracle.py",
+  "sourceSha256": "9654730efb914d399d459a1eabe6d55b7f5abdd7848141e833fc4f50617df193",
+  "classification": "internal-experimental-evidence",
+  "independent": false,
+  "substitutions": [
+    "chain_rows supplies synthetic in-memory rows",
+    "AuditStore verify returns valid=True; no actual upstream chain verification",
+    "offline=False; database and offline export verifier not executed"
+  ],
+  "hashControlMethod": "Separate worker-written toy SHA-256 chain, not Oathpost hash implementation.",
+  "archiveBoundary": "New checker execution on historical measurements; no new database faults and no actual chain rehash."
+}
