@@ -4,19 +4,19 @@
   "schedulerVersion": "6.0",
   "startDate": "2026-10-27",
   "snapshotDate": "2026-12-07",
-  "publishedAt": "2026-12-07T05:00:02.621Z",
+  "publishedAt": "2026-12-07T09:00:02.262Z",
   "timezone": "Asia/Shanghai",
   "label": "Public Snapshot",
   "notice": "Not a live control plane",
   "dailyPublicStatuses": {
     "discovery": "Completed",
     "queue": "Completed",
-    "reading": "Failed",
-    "analysis": "Blocked",
+    "reading": "Waiting",
+    "analysis": "Waiting",
     "production": "Waiting",
     "publication": "Waiting",
-    "program": "Failed",
-    "deadline-check": "Waiting"
+    "program": "Waiting",
+    "deadline-check": "Completed"
   },
   "latestPublishedOutputs": [],
   "lastPublicSync": null,
@@ -221,16 +221,16 @@
       "todayDaily": {
         "runtimeFamily": "daily",
         "date": "2026-12-07",
-        "status": "Blocked",
+        "status": "Waiting",
         "taskStatus": {
           "discovery": "Completed",
           "queue": "Completed",
-          "reading": "Failed",
-          "analysis": "Blocked",
+          "reading": "Waiting",
+          "analysis": "Waiting",
           "production": "Waiting",
           "publication": "Waiting",
-          "program": "Failed",
-          "deadline-check": "Waiting"
+          "program": "Waiting",
+          "deadline-check": "Completed"
         },
         "results": {
           "discovery": {
@@ -292,13 +292,13 @@
           },
           "reading": {
             "task": "reading",
-            "status": "Failed",
+            "status": "Waiting",
             "input": "按已验证的本地任务依赖执行。",
             "input_zh": "按已验证的本地任务依赖执行。",
-            "workResult": "深度阅读: Failed",
-            "workResult_zh": "深度阅读：本地执行或验证未通过，未计作完成。",
-            "output": "本地执行或验证未通过，未计作完成。",
-            "output_zh": "本地执行或验证未通过，未计作完成。",
+            "workResult": "深度阅读: Waiting",
+            "workResult_zh": "深度阅读：等待计划时间或前置阶段完成。",
+            "output": "等待计划时间或前置阶段完成。",
+            "output_zh": "等待计划时间或前置阶段完成。",
             "next": "Follow the local schedule.",
             "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
             "metrics": [
@@ -310,7 +310,7 @@
               {
                 "label": "actual-end",
                 "label_zh": "实际结束",
-                "value": "11:04:53"
+                "value": "—"
               }
             ],
             "artifacts": [],
@@ -318,13 +318,13 @@
           },
           "program": {
             "task": "program",
-            "status": "Failed",
+            "status": "Waiting",
             "input": "按已验证的本地任务依赖执行。",
             "input_zh": "按已验证的本地任务依赖执行。",
-            "workResult": "长期项目研究: Failed",
-            "workResult_zh": "长期项目研究：本地执行或验证未通过，未计作完成。",
-            "output": "本地执行或验证未通过，未计作完成。",
-            "output_zh": "本地执行或验证未通过，未计作完成。",
+            "workResult": "长期项目研究: Waiting",
+            "workResult_zh": "长期项目研究：等待计划时间或前置阶段完成。",
+            "output": "等待计划时间或前置阶段完成。",
+            "output_zh": "等待计划时间或前置阶段完成。",
             "next": "Follow the local schedule.",
             "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
             "metrics": [
@@ -336,7 +336,33 @@
               {
                 "label": "actual-end",
                 "label_zh": "实际结束",
-                "value": "12:05:37"
+                "value": "—"
+              }
+            ],
+            "artifacts": [],
+            "evidence": []
+          },
+          "deadline-check": {
+            "task": "deadline-check",
+            "status": "Completed",
+            "input": "按已验证的本地任务依赖执行。",
+            "input_zh": "按已验证的本地任务依赖执行。",
+            "workResult": "超时检查与恢复: Completed",
+            "workResult_zh": "超时检查与恢复：本地结果已通过验证。",
+            "output": "本地结果已通过验证。",
+            "output_zh": "本地结果已通过验证。",
+            "next": "Follow the local schedule.",
+            "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+            "metrics": [
+              {
+                "label": "actual-start",
+                "label_zh": "实际开始",
+                "value": "17:00:02"
+              },
+              {
+                "label": "actual-end",
+                "label_zh": "实际结束",
+                "value": "17:00:02"
               }
             ],
             "artifacts": [],
@@ -351,16 +377,16 @@
         "daily": {
           "runtimeFamily": "daily",
           "date": "2026-12-07",
-          "status": "Blocked",
+          "status": "Waiting",
           "taskStatus": {
             "discovery": "Completed",
             "queue": "Completed",
-            "reading": "Failed",
-            "analysis": "Blocked",
+            "reading": "Waiting",
+            "analysis": "Waiting",
             "production": "Waiting",
             "publication": "Waiting",
-            "program": "Failed",
-            "deadline-check": "Waiting"
+            "program": "Waiting",
+            "deadline-check": "Completed"
           },
           "results": {
             "discovery": {
@@ -422,13 +448,13 @@
             },
             "reading": {
               "task": "reading",
-              "status": "Failed",
+              "status": "Waiting",
               "input": "按已验证的本地任务依赖执行。",
               "input_zh": "按已验证的本地任务依赖执行。",
-              "workResult": "深度阅读: Failed",
-              "workResult_zh": "深度阅读：本地执行或验证未通过，未计作完成。",
-              "output": "本地执行或验证未通过，未计作完成。",
-              "output_zh": "本地执行或验证未通过，未计作完成。",
+              "workResult": "深度阅读: Waiting",
+              "workResult_zh": "深度阅读：等待计划时间或前置阶段完成。",
+              "output": "等待计划时间或前置阶段完成。",
+              "output_zh": "等待计划时间或前置阶段完成。",
               "next": "Follow the local schedule.",
               "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
               "metrics": [
@@ -440,7 +466,7 @@
                 {
                   "label": "actual-end",
                   "label_zh": "实际结束",
-                  "value": "11:04:53"
+                  "value": "—"
                 }
               ],
               "artifacts": [],
@@ -448,13 +474,13 @@
             },
             "program": {
               "task": "program",
-              "status": "Failed",
+              "status": "Waiting",
               "input": "按已验证的本地任务依赖执行。",
               "input_zh": "按已验证的本地任务依赖执行。",
-              "workResult": "长期项目研究: Failed",
-              "workResult_zh": "长期项目研究：本地执行或验证未通过，未计作完成。",
-              "output": "本地执行或验证未通过，未计作完成。",
-              "output_zh": "本地执行或验证未通过，未计作完成。",
+              "workResult": "长期项目研究: Waiting",
+              "workResult_zh": "长期项目研究：等待计划时间或前置阶段完成。",
+              "output": "等待计划时间或前置阶段完成。",
+              "output_zh": "等待计划时间或前置阶段完成。",
               "next": "Follow the local schedule.",
               "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
               "metrics": [
@@ -466,7 +492,33 @@
                 {
                   "label": "actual-end",
                   "label_zh": "实际结束",
-                  "value": "12:05:37"
+                  "value": "—"
+                }
+              ],
+              "artifacts": [],
+              "evidence": []
+            },
+            "deadline-check": {
+              "task": "deadline-check",
+              "status": "Completed",
+              "input": "按已验证的本地任务依赖执行。",
+              "input_zh": "按已验证的本地任务依赖执行。",
+              "workResult": "超时检查与恢复: Completed",
+              "workResult_zh": "超时检查与恢复：本地结果已通过验证。",
+              "output": "本地结果已通过验证。",
+              "output_zh": "本地结果已通过验证。",
+              "next": "Follow the local schedule.",
+              "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+              "metrics": [
+                {
+                  "label": "actual-start",
+                  "label_zh": "实际开始",
+                  "value": "17:00:02"
+                },
+                {
+                  "label": "actual-end",
+                  "label_zh": "实际结束",
+                  "value": "17:00:02"
                 }
               ],
               "artifacts": [],
@@ -483,16 +535,16 @@
           {
             "runtimeFamily": "daily",
             "date": "2026-12-07",
-            "status": "Blocked",
+            "status": "Waiting",
             "taskStatus": {
               "discovery": "Completed",
               "queue": "Completed",
-              "reading": "Failed",
-              "analysis": "Blocked",
+              "reading": "Waiting",
+              "analysis": "Waiting",
               "production": "Waiting",
               "publication": "Waiting",
-              "program": "Failed",
-              "deadline-check": "Waiting"
+              "program": "Waiting",
+              "deadline-check": "Completed"
             },
             "results": {
               "discovery": {
@@ -554,13 +606,13 @@
               },
               "reading": {
                 "task": "reading",
-                "status": "Failed",
+                "status": "Waiting",
                 "input": "按已验证的本地任务依赖执行。",
                 "input_zh": "按已验证的本地任务依赖执行。",
-                "workResult": "深度阅读: Failed",
-                "workResult_zh": "深度阅读：本地执行或验证未通过，未计作完成。",
-                "output": "本地执行或验证未通过，未计作完成。",
-                "output_zh": "本地执行或验证未通过，未计作完成。",
+                "workResult": "深度阅读: Waiting",
+                "workResult_zh": "深度阅读：等待计划时间或前置阶段完成。",
+                "output": "等待计划时间或前置阶段完成。",
+                "output_zh": "等待计划时间或前置阶段完成。",
                 "next": "Follow the local schedule.",
                 "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
                 "metrics": [
@@ -572,7 +624,7 @@
                   {
                     "label": "actual-end",
                     "label_zh": "实际结束",
-                    "value": "11:04:53"
+                    "value": "—"
                   }
                 ],
                 "artifacts": [],
@@ -580,13 +632,13 @@
               },
               "program": {
                 "task": "program",
-                "status": "Failed",
+                "status": "Waiting",
                 "input": "按已验证的本地任务依赖执行。",
                 "input_zh": "按已验证的本地任务依赖执行。",
-                "workResult": "长期项目研究: Failed",
-                "workResult_zh": "长期项目研究：本地执行或验证未通过，未计作完成。",
-                "output": "本地执行或验证未通过，未计作完成。",
-                "output_zh": "本地执行或验证未通过，未计作完成。",
+                "workResult": "长期项目研究: Waiting",
+                "workResult_zh": "长期项目研究：等待计划时间或前置阶段完成。",
+                "output": "等待计划时间或前置阶段完成。",
+                "output_zh": "等待计划时间或前置阶段完成。",
                 "next": "Follow the local schedule.",
                 "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
                 "metrics": [
@@ -598,7 +650,33 @@
                   {
                     "label": "actual-end",
                     "label_zh": "实际结束",
-                    "value": "12:05:37"
+                    "value": "—"
+                  }
+                ],
+                "artifacts": [],
+                "evidence": []
+              },
+              "deadline-check": {
+                "task": "deadline-check",
+                "status": "Completed",
+                "input": "按已验证的本地任务依赖执行。",
+                "input_zh": "按已验证的本地任务依赖执行。",
+                "workResult": "超时检查与恢复: Completed",
+                "workResult_zh": "超时检查与恢复：本地结果已通过验证。",
+                "output": "本地结果已通过验证。",
+                "output_zh": "本地结果已通过验证。",
+                "next": "Follow the local schedule.",
+                "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+                "metrics": [
+                  {
+                    "label": "actual-start",
+                    "label_zh": "实际开始",
+                    "value": "17:00:02"
+                  },
+                  {
+                    "label": "actual-end",
+                    "label_zh": "实际结束",
+                    "value": "17:00:02"
                   }
                 ],
                 "artifacts": [],
