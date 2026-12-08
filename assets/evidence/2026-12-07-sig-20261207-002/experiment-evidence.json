@@ -1,0 +1,100 @@
+{
+  "schema": "article-experiment-output-extract/v1",
+  "date": "2026-12-07",
+  "itemId": "SIG-20261207-002",
+  "evidenceIdentity": "internal-experimental-evidence",
+  "independent": false,
+  "executedAt": "2026-12-07T09:24:07.765801+00:00",
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "question": "Under documented whole-node re-entry, does moving a write after approval prevent a post-commit retry from duplicating it?",
+  "kind": "source-derived isolated documentation-function probe",
+  "sourceVersion": "2026-12-07 captured documentation bytes; no repository commit inferred",
+  "source": {
+    "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "sha256": "3ddcffb447c5248618cbc29e5a3c6deef17aed78b98dcc15c2f796904e48637e"
+  },
+  "method": "Verbatim bodies of documentation blocks 25,26,28; stub interrupt raises Pause then returns a supplied decision. In-memory DB inserts/upserts; injected failure occurs after the insert. Re-entry is explicitly driven by the harness, not a LangGraph scheduler.",
+  "inputs": {
+    "user_id": "u-1"
+  },
+  "controls": [
+    "idempotent upsert before pause",
+    "False approval",
+    "deduplicating write after approval"
+  ],
+  "outputs": [
+    {
+      "case": "before-create",
+      "docBlock": 28,
+      "decision": true,
+      "events": [
+        "paused"
+      ],
+      "logsAtPause": 1,
+      "logsAfterResume": 2,
+      "usersAfterResume": {}
+    },
+    {
+      "case": "before-upsert-control",
+      "docBlock": 25,
+      "decision": true,
+      "events": [
+        "paused"
+      ],
+      "logsAtPause": 0,
+      "logsAfterResume": 0,
+      "usersAfterResume": {
+        "u-1": "pending_approval"
+      }
+    },
+    {
+      "case": "after-reject-control",
+      "docBlock": 26,
+      "decision": false,
+      "events": [
+        "paused"
+      ],
+      "logsAtPause": 0,
+      "logsAfterResume": 0,
+      "usersAfterResume": {}
+    },
+    {
+      "case": "after-commit-retry",
+      "docBlock": 26,
+      "decision": true,
+      "events": [
+        "paused",
+        "injected-lost-ack"
+      ],
+      "logsAtPause": 0,
+      "logsAfterResume": 2,
+      "usersAfterResume": {}
+    },
+    {
+      "case": "after-commit-dedup-control",
+      "docBlock": 26,
+      "decision": true,
+      "events": [
+        "paused",
+        "injected-lost-ack"
+      ],
+      "logsAtPause": 0,
+      "logsAfterResume": 1,
+      "usersAfterResume": {}
+    }
+  ],
+  "finding": "Under modeled re-entry, pre-pause create duplicates and post-approval create duplicates after lost acknowledgement. Rejection prevents that guarded call; upsert/dedup controls retain one logical effect.",
+  "limitations": [
+    "langgraph package absent: actual runtime execution not attempted beyond dependency check",
+    "No authenticated approver, durable checkpointer, expiry, argument binding, concurrency or external delivery tested",
+    "Fixed synthetic time and DB are fixtures, not empirical production data",
+    "The experiment tests example function behavior under a documented replay assumption; it does not verify that assumption in the runtime"
+  ],
+  "actualDependencyProbe": {
+    "langgraphInstalled": false
+  },
+  "disclosure": "Output extract of an already executed internal experiment. This is not a new run, full product reproduction or independently validated result."
+}
