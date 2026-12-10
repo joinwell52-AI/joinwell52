@@ -4,13 +4,13 @@
   "schedulerVersion": "6.0",
   "startDate": "2026-10-27",
   "snapshotDate": "2026-12-10",
-  "publishedAt": "2026-12-10T07:00:02.106Z",
+  "publishedAt": "2026-12-10T07:49:09.922Z",
   "timezone": "Asia/Shanghai",
   "label": "Public Snapshot",
   "notice": "Not a live control plane",
   "dailyPublicStatuses": {
-    "discovery": "Failed",
-    "queue": "Blocked",
+    "discovery": "Completed",
+    "queue": "Completed",
     "reading": "Blocked",
     "analysis": "Blocked",
     "production": "Blocked",
@@ -197,8 +197,8 @@
         "date": "2026-12-10",
         "status": "Blocked",
         "taskStatus": {
-          "discovery": "Failed",
-          "queue": "Blocked",
+          "discovery": "Completed",
+          "queue": "Completed",
           "reading": "Blocked",
           "analysis": "Blocked",
           "production": "Blocked",
@@ -208,30 +208,56 @@
         "results": {
           "discovery": {
             "task": "discovery",
-            "status": "Failed",
+            "status": "Completed",
             "input": "按已验证的本地任务依赖执行。",
             "input_zh": "按已验证的本地任务依赖执行。",
-            "workResult": "信息发现: Failed",
-            "workResult_zh": "信息发现：本地执行或验证未通过，未计作完成。",
-            "output": "本地执行或验证未通过，未计作完成。",
-            "output_zh": "本地执行或验证未通过，未计作完成。",
+            "workResult": "信息发现: Completed",
+            "workResult_zh": "信息发现：本地结果已通过验证。",
+            "output": "本地结果已通过验证。",
+            "output_zh": "本地结果已通过验证。",
             "next": "Follow the local schedule.",
             "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
             "metrics": [
               {
                 "label": "actual-start",
                 "label_zh": "实际开始",
-                "value": "09:00:02"
+                "value": "15:31:34"
               },
               {
                 "label": "actual-end",
                 "label_zh": "实际结束",
-                "value": "09:00:07"
+                "value": "15:45:00"
               },
               {
                 "label": "signals",
                 "label_zh": "研究线索",
-                "value": "0"
+                "value": "4"
+              }
+            ],
+            "artifacts": [],
+            "evidence": []
+          },
+          "queue": {
+            "task": "queue",
+            "status": "Completed",
+            "input": "按已验证的本地任务依赖执行。",
+            "input_zh": "按已验证的本地任务依赖执行。",
+            "workResult": "分类选题: Completed",
+            "workResult_zh": "分类选题：本地结果已通过验证。",
+            "output": "本地结果已通过验证。",
+            "output_zh": "本地结果已通过验证。",
+            "next": "Follow the local schedule.",
+            "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+            "metrics": [
+              {
+                "label": "actual-start",
+                "label_zh": "实际开始",
+                "value": "15:45:00"
+              },
+              {
+                "label": "actual-end",
+                "label_zh": "实际结束",
+                "value": "15:49:09"
               }
             ],
             "artifacts": [],
@@ -248,8 +274,8 @@
           "date": "2026-12-10",
           "status": "Blocked",
           "taskStatus": {
-            "discovery": "Failed",
-            "queue": "Blocked",
+            "discovery": "Completed",
+            "queue": "Completed",
             "reading": "Blocked",
             "analysis": "Blocked",
             "production": "Blocked",
@@ -259,30 +285,56 @@
           "results": {
             "discovery": {
               "task": "discovery",
-              "status": "Failed",
+              "status": "Completed",
               "input": "按已验证的本地任务依赖执行。",
               "input_zh": "按已验证的本地任务依赖执行。",
-              "workResult": "信息发现: Failed",
-              "workResult_zh": "信息发现：本地执行或验证未通过，未计作完成。",
-              "output": "本地执行或验证未通过，未计作完成。",
-              "output_zh": "本地执行或验证未通过，未计作完成。",
+              "workResult": "信息发现: Completed",
+              "workResult_zh": "信息发现：本地结果已通过验证。",
+              "output": "本地结果已通过验证。",
+              "output_zh": "本地结果已通过验证。",
               "next": "Follow the local schedule.",
               "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
               "metrics": [
                 {
                   "label": "actual-start",
                   "label_zh": "实际开始",
-                  "value": "09:00:02"
+                  "value": "15:31:34"
                 },
                 {
                   "label": "actual-end",
                   "label_zh": "实际结束",
-                  "value": "09:00:07"
+                  "value": "15:45:00"
                 },
                 {
                   "label": "signals",
                   "label_zh": "研究线索",
-                  "value": "0"
+                  "value": "4"
+                }
+              ],
+              "artifacts": [],
+              "evidence": []
+            },
+            "queue": {
+              "task": "queue",
+              "status": "Completed",
+              "input": "按已验证的本地任务依赖执行。",
+              "input_zh": "按已验证的本地任务依赖执行。",
+              "workResult": "分类选题: Completed",
+              "workResult_zh": "分类选题：本地结果已通过验证。",
+              "output": "本地结果已通过验证。",
+              "output_zh": "本地结果已通过验证。",
+              "next": "Follow the local schedule.",
+              "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+              "metrics": [
+                {
+                  "label": "actual-start",
+                  "label_zh": "实际开始",
+                  "value": "15:45:00"
+                },
+                {
+                  "label": "actual-end",
+                  "label_zh": "实际结束",
+                  "value": "15:49:09"
                 }
               ],
               "artifacts": [],
@@ -301,8 +353,8 @@
             "date": "2026-12-10",
             "status": "Blocked",
             "taskStatus": {
-              "discovery": "Failed",
-              "queue": "Blocked",
+              "discovery": "Completed",
+              "queue": "Completed",
               "reading": "Blocked",
               "analysis": "Blocked",
               "production": "Blocked",
@@ -312,30 +364,56 @@
             "results": {
               "discovery": {
                 "task": "discovery",
-                "status": "Failed",
+                "status": "Completed",
                 "input": "按已验证的本地任务依赖执行。",
                 "input_zh": "按已验证的本地任务依赖执行。",
-                "workResult": "信息发现: Failed",
-                "workResult_zh": "信息发现：本地执行或验证未通过，未计作完成。",
-                "output": "本地执行或验证未通过，未计作完成。",
-                "output_zh": "本地执行或验证未通过，未计作完成。",
+                "workResult": "信息发现: Completed",
+                "workResult_zh": "信息发现：本地结果已通过验证。",
+                "output": "本地结果已通过验证。",
+                "output_zh": "本地结果已通过验证。",
                 "next": "Follow the local schedule.",
                 "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
                 "metrics": [
                   {
                     "label": "actual-start",
                     "label_zh": "实际开始",
-                    "value": "09:00:02"
+                    "value": "15:31:34"
                   },
                   {
                     "label": "actual-end",
                     "label_zh": "实际结束",
-                    "value": "09:00:07"
+                    "value": "15:45:00"
                   },
                   {
                     "label": "signals",
                     "label_zh": "研究线索",
-                    "value": "0"
+                    "value": "4"
+                  }
+                ],
+                "artifacts": [],
+                "evidence": []
+              },
+              "queue": {
+                "task": "queue",
+                "status": "Completed",
+                "input": "按已验证的本地任务依赖执行。",
+                "input_zh": "按已验证的本地任务依赖执行。",
+                "workResult": "分类选题: Completed",
+                "workResult_zh": "分类选题：本地结果已通过验证。",
+                "output": "本地结果已通过验证。",
+                "output_zh": "本地结果已通过验证。",
+                "next": "Follow the local schedule.",
+                "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+                "metrics": [
+                  {
+                    "label": "actual-start",
+                    "label_zh": "实际开始",
+                    "value": "15:45:00"
+                  },
+                  {
+                    "label": "actual-end",
+                    "label_zh": "实际结束",
+                    "value": "15:49:09"
                   }
                 ],
                 "artifacts": [],
@@ -10437,46 +10515,46 @@
     "intelligence": {
       "currentRun": {
         "date": "2026-12-10",
-        "status": "Failed",
+        "status": "Completed",
         "columns": [
           {
             "id": "digital-employee",
             "label": "数字员工",
             "label_zh": "数字员工",
-            "decision": "Waiting",
-            "signals": 0,
-            "candidates": 0,
-            "selectedItemId": "",
-            "selectedTitle": "",
-            "selectedTitle_zh": "",
-            "reason": "该栏目尚未形成经过验证的选题。",
-            "reason_zh": "该栏目尚未形成经过验证的选题。"
+            "decision": "Selected",
+            "signals": 1,
+            "candidates": 1,
+            "selectedItemId": "SIG-20261210-002",
+            "selectedTitle": "把程序合规与表面任务成功分开评测",
+            "selectedTitle_zh": "把程序合规与表面任务成功分开评测",
+            "reason": "本地分类选题已验证。",
+            "reason_zh": "本地分类选题已验证。"
           },
           {
             "id": "industry-architecture",
             "label": "行业架构",
             "label_zh": "行业架构",
-            "decision": "Waiting",
-            "signals": 0,
-            "candidates": 0,
-            "selectedItemId": "",
-            "selectedTitle": "",
-            "selectedTitle_zh": "",
-            "reason": "该栏目尚未形成经过验证的选题。",
-            "reason_zh": "该栏目尚未形成经过验证的选题。"
+            "decision": "Selected",
+            "signals": 2,
+            "candidates": 1,
+            "selectedItemId": "SIG-20261210-001",
+            "selectedTitle": "在协议、策略与执行边界把授权绑定到具体动作",
+            "selectedTitle_zh": "在协议、策略与执行边界把授权绑定到具体动作",
+            "reason": "本地分类选题已验证。",
+            "reason_zh": "本地分类选题已验证。"
           },
           {
             "id": "open-source-engineering",
             "label": "开源工程",
             "label_zh": "开源工程",
-            "decision": "Waiting",
-            "signals": 0,
-            "candidates": 0,
-            "selectedItemId": "",
-            "selectedTitle": "",
-            "selectedTitle_zh": "",
-            "reason": "该栏目尚未形成经过验证的选题。",
-            "reason_zh": "该栏目尚未形成经过验证的选题。"
+            "decision": "Selected",
+            "signals": 1,
+            "candidates": 1,
+            "selectedItemId": "SIG-20261210-004",
+            "selectedTitle": "在人类反馈恢复执行时保持控制与证据连续性",
+            "selectedTitle_zh": "在人类反馈恢复执行时保持控制与证据连续性",
+            "reason": "本地分类选题已验证。",
+            "reason_zh": "本地分类选题已验证。"
           }
         ]
       },
@@ -10488,43 +10566,212 @@
               "id": "digital-employee",
               "label": "数字员工",
               "label_zh": "数字员工",
-              "decision": "Waiting",
-              "signals": 0,
-              "candidates": 0,
-              "selectedItemId": "",
-              "selectedTitle": "",
-              "selectedTitle_zh": "",
-              "reason": "该栏目尚未形成经过验证的选题。",
-              "reason_zh": "该栏目尚未形成经过验证的选题。"
+              "decision": "Selected",
+              "signals": 1,
+              "candidates": 1,
+              "selectedItemId": "SIG-20261210-002",
+              "selectedTitle": "把程序合规与表面任务成功分开评测",
+              "selectedTitle_zh": "把程序合规与表面任务成功分开评测",
+              "reason": "本地分类选题已验证。",
+              "reason_zh": "本地分类选题已验证。"
             },
             {
               "id": "industry-architecture",
               "label": "行业架构",
               "label_zh": "行业架构",
-              "decision": "Waiting",
-              "signals": 0,
-              "candidates": 0,
-              "selectedItemId": "",
-              "selectedTitle": "",
-              "selectedTitle_zh": "",
-              "reason": "该栏目尚未形成经过验证的选题。",
-              "reason_zh": "该栏目尚未形成经过验证的选题。"
+              "decision": "Selected",
+              "signals": 2,
+              "candidates": 1,
+              "selectedItemId": "SIG-20261210-001",
+              "selectedTitle": "在协议、策略与执行边界把授权绑定到具体动作",
+              "selectedTitle_zh": "在协议、策略与执行边界把授权绑定到具体动作",
+              "reason": "本地分类选题已验证。",
+              "reason_zh": "本地分类选题已验证。"
             },
             {
               "id": "open-source-engineering",
               "label": "开源工程",
               "label_zh": "开源工程",
-              "decision": "Waiting",
-              "signals": 0,
-              "candidates": 0,
-              "selectedItemId": "",
-              "selectedTitle": "",
-              "selectedTitle_zh": "",
-              "reason": "该栏目尚未形成经过验证的选题。",
-              "reason_zh": "该栏目尚未形成经过验证的选题。"
+              "decision": "Selected",
+              "signals": 1,
+              "candidates": 1,
+              "selectedItemId": "SIG-20261210-004",
+              "selectedTitle": "在人类反馈恢复执行时保持控制与证据连续性",
+              "selectedTitle_zh": "在人类反馈恢复执行时保持控制与证据连续性",
+              "reason": "本地分类选题已验证。",
+              "reason_zh": "本地分类选题已验证。"
             }
           ]
         }
+      }
+    },
+    "radar": {
+      "today": "2026-12-10",
+      "timezone": "Asia/Shanghai",
+      "registryVersion": "1.0",
+      "effectiveDate": "2026-12-10",
+      "registryPath": "research/intelligence/SOURCES.json",
+      "currentRun": {
+        "date": "2026-12-10",
+        "status": "Completed",
+        "reason": "Resolved all 83 formal objects: 68 checked and 15 inaccessible or without substantive extraction; separately inspected two approved samples in each of three theme families. Retained four problem-deduplicated signals and zero pure change triggers, using 7-day, expanded 30-day and relevant prior-art windows. Source limits and reproduction gaps are preserved. Stopped before topic selection, Deep Reading or publication.",
+        "reason_zh": "已完成 83 个正式对象的逐项覆盖记录：68 个已检查、15 个不可达或未取得实质证据；另完成三类各两个主题样本检查。按研究问题去重保留 4 条信号，纯变更触发信号为 0。研究采用近 7 天、扩展 30 天及相关先前工作窗口。来源限制与复现缺口已保存；未进入选题、深读或发布。",
+        "pipelines": [
+          {
+            "id": "ai-platform",
+            "label": "AI platform",
+            "label_zh": "AI 平台变更情报发现",
+            "status": "Completed",
+            "due": 12,
+            "checked": 12,
+            "inaccessible": [],
+            "failed": [],
+            "signals": 1,
+            "candidates": 0,
+            "selected": 0,
+            "rejected": 0,
+            "coveragePercent": 100,
+            "reason": "Verified object-level access receipts; inaccessible objects are not checked.",
+            "reason_zh": "按已验证的对象级访问回执统计，访问受限不计为已检查。"
+          },
+          {
+            "id": "github-engineering",
+            "label": "GitHub engineering",
+            "label_zh": "GitHub 工程情报发现",
+            "status": "Completed",
+            "due": 62,
+            "checked": 50,
+            "inaccessible": [
+              {
+                "source": "github-engineering:yzhao062/anomaly-detection-resources",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-2",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-3",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-4",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-5",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-6",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-7",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-8",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-9",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-10",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-11",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "github-engineering-Inaccessible-12",
+                "reason": "来源访问受限；未计作已检查。"
+              }
+            ],
+            "failed": [],
+            "signals": 1,
+            "candidates": 0,
+            "selected": 0,
+            "rejected": 0,
+            "coveragePercent": 81,
+            "reason": "Verified object-level access receipts; inaccessible objects are not checked.",
+            "reason_zh": "按已验证的对象级访问回执统计，访问受限不计为已检查。"
+          },
+          {
+            "id": "published-research",
+            "label": "Published research",
+            "label_zh": "论文与研究成果情报发现",
+            "status": "Completed",
+            "due": 9,
+            "checked": 6,
+            "inaccessible": [
+              {
+                "source": "published-research:jss",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "published-research:openai-research",
+                "reason": "来源访问受限；未计作已检查。"
+              },
+              {
+                "source": "published-research:google-deepmind",
+                "reason": "来源访问受限；未计作已检查。"
+              }
+            ],
+            "failed": [],
+            "signals": 2,
+            "candidates": 0,
+            "selected": 0,
+            "rejected": 0,
+            "coveragePercent": 67,
+            "reason": "Verified object-level access receipts; inaccessible objects are not checked.",
+            "reason_zh": "按已验证的对象级访问回执统计，访问受限不计为已检查。"
+          }
+        ],
+        "columns": [
+          {
+            "id": "digital-employee",
+            "label": "数字员工",
+            "label_zh": "数字员工",
+            "decision": "Selected",
+            "signals": 1,
+            "candidates": 1,
+            "selectedItemId": "SIG-20261210-002",
+            "selectedTitle": "把程序合规与表面任务成功分开评测",
+            "selectedTitle_zh": "把程序合规与表面任务成功分开评测",
+            "reason": "本地分类选题已验证。",
+            "reason_zh": "本地分类选题已验证。"
+          },
+          {
+            "id": "industry-architecture",
+            "label": "行业架构",
+            "label_zh": "行业架构",
+            "decision": "Selected",
+            "signals": 2,
+            "candidates": 1,
+            "selectedItemId": "SIG-20261210-001",
+            "selectedTitle": "在协议、策略与执行边界把授权绑定到具体动作",
+            "selectedTitle_zh": "在协议、策略与执行边界把授权绑定到具体动作",
+            "reason": "本地分类选题已验证。",
+            "reason_zh": "本地分类选题已验证。"
+          },
+          {
+            "id": "open-source-engineering",
+            "label": "开源工程",
+            "label_zh": "开源工程",
+            "decision": "Selected",
+            "signals": 1,
+            "candidates": 1,
+            "selectedItemId": "SIG-20261210-004",
+            "selectedTitle": "在人类反馈恢复执行时保持控制与证据连续性",
+            "selectedTitle_zh": "在人类反馈恢复执行时保持控制与证据连续性",
+            "reason": "本地分类选题已验证。",
+            "reason_zh": "本地分类选题已验证。"
+          }
+        ]
       }
     },
     "p2": {
