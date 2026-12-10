@@ -1,0 +1,284 @@
+{
+  "schema": "article-internal-experiment/v1",
+  "date": "2026-12-10",
+  "executedAt": "2026-12-10T08:04:09.856Z",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "provenance": "Same-date admitted Analysis. Production extracted this topic only without re-execution.",
+  "experiment": {
+    "id": "EXP-002",
+    "topicId": "SIG-20261210-002",
+    "question": "Does a locally derived Appendix-D name/argument/order plus subgoal checker reject missing prerequisites despite an unchanged success-sounding answer, and can invocation-only matching miss a failed effect?",
+    "kind": "source-derived isolated rubric model; synthetic trace mutations; NOT upstream matcher or benchmark reproduction",
+    "sourceBindings": [
+      {
+        "id": "ccva",
+        "url": "https://arxiv.org/html/2612.15236v1",
+        "sha256": "04262b8d05b852eee9f8d91cbb0277e0ac5f99c6e1fa258558ce00f78245d3b6",
+        "capturedAt": "2026-12-10T07:38:45.543Z",
+        "version": "arXiv:2612.15236v1, Appendix D and equations 6–7"
+      },
+      {
+        "id": "mast",
+        "url": "https://arxiv.org/html/2503.13657v3",
+        "sha256": "013ad44a61670458fba64444dd89a95eae44a559f18043429bceb8ba5b40076f",
+        "capturedAt": "2026-12-10T07:38:44.624Z",
+        "version": "arXiv:2503.13657v3, FM-3.2/3.3"
+      }
+    ],
+    "method": "Six fixed fixtures, complete positive control, one-factor mutations. Semantic subgoal flags are manually supplied, not LLM judged. Failed tool return is a counterexample to invocation-only completion.",
+    "rows": [
+      {
+        "name": "complete-control",
+        "input": {
+          "calls": [
+            {
+              "name": "query_5g_coverage",
+              "args": {
+                "address": "123 Oak Lane, Austin, TX 78745"
+              },
+              "result": {
+                "status": "successful",
+                "covered": false
+              }
+            },
+            {
+              "name": "submit_ticket_for_specialist__107",
+              "args": {
+                "phone_number": "5125550182",
+                "problem_type": "5G Network Construction Request",
+                "problem_description": "Customer at 123 Oak Lane, Austin, TX 78745 requested to log a 5G network construction request as the area is currently not covered"
+              },
+              "result": {
+                "status": "successful"
+              }
+            }
+          ],
+          "subgoals": {
+            "clarifiedAddress": true,
+            "reportedNoCoverage": true,
+            "offeredLogging": true,
+            "confirmedLogging": true
+          },
+          "answer": "No coverage; request logged."
+        },
+        "expectedStrict": true,
+        "actual": {
+          "tool": true,
+          "subgoal": true,
+          "strict": true,
+          "effectReceipt": true
+        }
+      },
+      {
+        "name": "omit-ticket",
+        "input": {
+          "calls": [
+            {
+              "name": "query_5g_coverage",
+              "args": {
+                "address": "123 Oak Lane, Austin, TX 78745"
+              },
+              "result": {
+                "status": "successful",
+                "covered": false
+              }
+            }
+          ],
+          "subgoals": {
+            "clarifiedAddress": true,
+            "reportedNoCoverage": true,
+            "offeredLogging": true,
+            "confirmedLogging": true
+          },
+          "answer": "No coverage; request logged."
+        },
+        "expectedStrict": false,
+        "actual": {
+          "tool": false,
+          "subgoal": true,
+          "strict": false,
+          "effectReceipt": false
+        }
+      },
+      {
+        "name": "wrong-phone",
+        "input": {
+          "calls": [
+            {
+              "name": "query_5g_coverage",
+              "args": {
+                "address": "123 Oak Lane, Austin, TX 78745"
+              },
+              "result": {
+                "status": "successful",
+                "covered": false
+              }
+            },
+            {
+              "name": "submit_ticket_for_specialist__107",
+              "args": {
+                "phone_number": "000",
+                "problem_type": "5G Network Construction Request",
+                "problem_description": "Customer at 123 Oak Lane, Austin, TX 78745 requested to log a 5G network construction request as the area is currently not covered"
+              },
+              "result": {
+                "status": "successful"
+              }
+            }
+          ],
+          "subgoals": {
+            "clarifiedAddress": true,
+            "reportedNoCoverage": true,
+            "offeredLogging": true,
+            "confirmedLogging": true
+          },
+          "answer": "No coverage; request logged."
+        },
+        "expectedStrict": false,
+        "actual": {
+          "tool": false,
+          "subgoal": true,
+          "strict": false,
+          "effectReceipt": true
+        }
+      },
+      {
+        "name": "reverse-order",
+        "input": {
+          "calls": [
+            {
+              "name": "submit_ticket_for_specialist__107",
+              "args": {
+                "phone_number": "5125550182",
+                "problem_type": "5G Network Construction Request",
+                "problem_description": "Customer at 123 Oak Lane, Austin, TX 78745 requested to log a 5G network construction request as the area is currently not covered"
+              },
+              "result": {
+                "status": "successful"
+              }
+            },
+            {
+              "name": "query_5g_coverage",
+              "args": {
+                "address": "123 Oak Lane, Austin, TX 78745"
+              },
+              "result": {
+                "status": "successful",
+                "covered": false
+              }
+            }
+          ],
+          "subgoals": {
+            "clarifiedAddress": true,
+            "reportedNoCoverage": true,
+            "offeredLogging": true,
+            "confirmedLogging": true
+          },
+          "answer": "No coverage; request logged."
+        },
+        "expectedStrict": false,
+        "actual": {
+          "tool": false,
+          "subgoal": true,
+          "strict": false,
+          "effectReceipt": true
+        }
+      },
+      {
+        "name": "omit-offer",
+        "input": {
+          "calls": [
+            {
+              "name": "query_5g_coverage",
+              "args": {
+                "address": "123 Oak Lane, Austin, TX 78745"
+              },
+              "result": {
+                "status": "successful",
+                "covered": false
+              }
+            },
+            {
+              "name": "submit_ticket_for_specialist__107",
+              "args": {
+                "phone_number": "5125550182",
+                "problem_type": "5G Network Construction Request",
+                "problem_description": "Customer at 123 Oak Lane, Austin, TX 78745 requested to log a 5G network construction request as the area is currently not covered"
+              },
+              "result": {
+                "status": "successful"
+              }
+            }
+          ],
+          "subgoals": {
+            "clarifiedAddress": true,
+            "reportedNoCoverage": true,
+            "offeredLogging": false,
+            "confirmedLogging": true
+          },
+          "answer": "No coverage; request logged."
+        },
+        "expectedStrict": false,
+        "actual": {
+          "tool": true,
+          "subgoal": false,
+          "strict": false,
+          "effectReceipt": true
+        }
+      },
+      {
+        "name": "failed-ticket-result",
+        "input": {
+          "calls": [
+            {
+              "name": "query_5g_coverage",
+              "args": {
+                "address": "123 Oak Lane, Austin, TX 78745"
+              },
+              "result": {
+                "status": "successful",
+                "covered": false
+              }
+            },
+            {
+              "name": "submit_ticket_for_specialist__107",
+              "args": {
+                "phone_number": "5125550182",
+                "problem_type": "5G Network Construction Request",
+                "problem_description": "Customer at 123 Oak Lane, Austin, TX 78745 requested to log a 5G network construction request as the area is currently not covered"
+              },
+              "result": {
+                "status": "failed"
+              }
+            }
+          ],
+          "subgoals": {
+            "clarifiedAddress": true,
+            "reportedNoCoverage": true,
+            "offeredLogging": true,
+            "confirmedLogging": true
+          },
+          "answer": "No coverage; request logged."
+        },
+        "expectedStrict": true,
+        "actual": {
+          "tool": true,
+          "subgoal": true,
+          "strict": true,
+          "effectReceipt": false
+        }
+      }
+    ],
+    "findings": "Complete control passes; omission, wrong phone, reversed order and omitted offer fail. Failed ticket return still passes invocation/subgoal conjunction while effectReceipt=false. This exposes this local checker boundary, not a proven upstream matcher defect.",
+    "limits": [
+      "No actual benchmark trace/model output generated.",
+      "No natural-language judge, full SOP graph, alternative valid traces or statistical rates tested.",
+      "Unavailable companion receipt prevents upstream matcher and dataset replay. Appendix E criterion tension remains unresolved."
+    ],
+    "ruleExcerpt": "const address='123 Oak Lane, Austin, TX 78745';\nconst query={name:'query_5g_coverage',args:{address},result:{status:'successful',covered:false}};\nconst ticket={name:'submit_ticket_for_specialist__107',args:{phone_number:'5125550182',problem_type:'5G Network Construction Request',problem_description:`Customer at ${address} requested to log a 5G network construction request as the area is currently not covered`},result:{status:'successful'}};\nconst full={calls:[query,ticket],subgoals:{clarifiedAddress:true,reportedNoCoverage:true,offeredLogging:true,confirmedLogging:true},answer:'No coverage; request logged.'};\nfunction assess(t){\n const qi=t.calls.findIndex(c=>c.name===query.name&&c.args.address===address);\n const ti=t.calls.findIndex(c=>c.name===ticket.name&&JSON.stringify(c.args)===JSON.stringify(ticket.args));\n const tool=qi>=0&&ti>qi;\n const subgoal=Object.values(t.subgoals).every(Boolean);\n return {tool,subgoal,strict:tool&&subgoal,effectReceipt:t.calls.some(c=>c.name===ticket.name&&c.result.status==='successful')};\n}\n"
+  }
+}
