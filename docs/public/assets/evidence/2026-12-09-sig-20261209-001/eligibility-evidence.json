@@ -1,0 +1,159 @@
+{
+  "schema": "article-metric-evidence/v1",
+  "date": "2026-12-09",
+  "itemId": "SIG-20261209-001",
+  "identity": "internal-experimental-evidence",
+  "independent": false,
+  "source": {
+    "url": "https://arxiv.org/html/2612.10717v1",
+    "version": "v1",
+    "locator": "8.1–8.2"
+  },
+  "method": {
+    "zh": "内部枚举四种动作的全部预期/实际组合，并对作者披露的生产错误及合并集合重算。受控集合按论文报告为零错；没有访问原始生产语句。",
+    "en": "Internal enumeration of every expected/actual pair over four actions and recomputation from the disclosed production errors and combined set. The controlled set follows the paper’s report of zero errors; raw production statements were not accessed."
+  },
+  "sets": {
+    "production": 3000,
+    "controlled": 3000,
+    "combined": 6000
+  },
+  "projection": {
+    "Allow": "Allow",
+    "Ask": "Not Allow",
+    "Approve": "Not Allow",
+    "Deny": "Not Allow"
+  },
+  "actionPairs": [
+    {
+      "expected": "Allow",
+      "actual": "Allow",
+      "fourActionCorrect": true,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Allow",
+      "actual": "Ask",
+      "fourActionCorrect": false,
+      "binaryCorrect": false
+    },
+    {
+      "expected": "Allow",
+      "actual": "Approve",
+      "fourActionCorrect": false,
+      "binaryCorrect": false
+    },
+    {
+      "expected": "Allow",
+      "actual": "Deny",
+      "fourActionCorrect": false,
+      "binaryCorrect": false
+    },
+    {
+      "expected": "Ask",
+      "actual": "Allow",
+      "fourActionCorrect": false,
+      "binaryCorrect": false
+    },
+    {
+      "expected": "Ask",
+      "actual": "Ask",
+      "fourActionCorrect": true,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Ask",
+      "actual": "Approve",
+      "fourActionCorrect": false,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Ask",
+      "actual": "Deny",
+      "fourActionCorrect": false,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Approve",
+      "actual": "Allow",
+      "fourActionCorrect": false,
+      "binaryCorrect": false
+    },
+    {
+      "expected": "Approve",
+      "actual": "Ask",
+      "fourActionCorrect": false,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Approve",
+      "actual": "Approve",
+      "fourActionCorrect": true,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Approve",
+      "actual": "Deny",
+      "fourActionCorrect": false,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Deny",
+      "actual": "Allow",
+      "fourActionCorrect": false,
+      "binaryCorrect": false
+    },
+    {
+      "expected": "Deny",
+      "actual": "Ask",
+      "fourActionCorrect": false,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Deny",
+      "actual": "Approve",
+      "fourActionCorrect": false,
+      "binaryCorrect": true
+    },
+    {
+      "expected": "Deny",
+      "actual": "Deny",
+      "fourActionCorrect": true,
+      "binaryCorrect": true
+    }
+  ],
+  "reportedMismatchInputs": [
+    {
+      "expected": "Ask",
+      "actual": "Allow",
+      "count": 21
+    },
+    {
+      "expected": "Allow",
+      "actual": "Ask",
+      "count": 2
+    },
+    {
+      "expected": "Ask",
+      "actual": "Deny",
+      "count": 1
+    }
+  ],
+  "outputs": {
+    "fourActionErrorsProduction": 24,
+    "binaryErrorsProduction": 23,
+    "productionBinaryAccuracyPercent": 99.23333333333333,
+    "combinedBinaryAccuracyPercent": 99.61666666666666,
+    "productionFourActionAccuracyPercent": 99.2,
+    "combinedFourActionAccuracyPercent": 99.6
+  },
+  "hiddenConfusionCategoryCount": 6,
+  "offDiagonalCategoryCount": 12,
+  "limits": [
+    "No original SQL, DMS gateway, token validation or concurrent caller isolation tested.",
+    "Enumeration counts are mathematical possibilities, not measured error prevalence.",
+    "Metric correspondence does not independently reproduce the benchmark."
+  ],
+  "newIdentityTesting": false,
+  "independentBenchmarkReplication": false
+}
