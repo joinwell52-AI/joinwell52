@@ -1,0 +1,149 @@
+{
+  "schema": "article-internal-experiment/v1",
+  "date": "2026-12-10",
+  "executedAt": "2026-12-10T08:04:09.856Z",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "provenance": "Same-date admitted Analysis; extracted this topic without re-executing a probe.",
+  "experiment": {
+    "id": "EXP-004",
+    "topicId": "SIG-20261210-004",
+    "question": "Does the documented hosted resume body explicitly carry all three notification routes, and can an ordinary JSON round-trip preserve different original and reviewed outputs?",
+    "kind": "actual documentation JSON extraction plus isolated serialization probe; NOT hosted request, CrewAI Flow execution or Pydantic reproduction",
+    "sourceBindings": [
+      {
+        "id": "crew-hosted",
+        "url": "https://docs.crewai.com/en/learn/human-in-the-loop",
+        "sha256": "f63c1b3b8a993fdbd3f16bea5278d3223e2a27bb9b0cfb560d05cc174d51b9e4",
+        "capturedAt": "2026-12-10T07:38:44.620Z",
+        "version": "2026-12-10 byte snapshot; no hosted implementation revision"
+      },
+      {
+        "id": "crew-flow",
+        "url": "https://docs.crewai.com/en/learn/human-feedback-in-flows",
+        "sha256": "21caf14ffb656d710846e5ea2ee38b2a22b8d6e38b2af2dbfa3383e3db489116",
+        "capturedAt": "2026-12-10T07:38:44.621Z",
+        "version": "documentation snapshot reports v1.15.51; not installed code"
+      },
+      {
+        "id": "a2a-spec",
+        "url": "https://a2a-protocol.org/latest/specification/",
+        "sha256": "7c8a62bbc9609070cc4672b402bce07ced5a1b6160b8b7aae2c7feb8c3206e97",
+        "capturedAt": "2026-12-10T07:39:10.789Z",
+        "version": "website 1.0.0 snapshot, mutable latest URL"
+      }
+    ],
+    "method": "Extract and JSON-parse the documented curl body. Delete one notification key at a time. Serialize constructed distinct original/reviewed fields using Node JSON; no webhooks sent.",
+    "payloads": [
+      {
+        "name": "documented-control",
+        "input": {
+          "execution_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+          "task_id": "research_task",
+          "human_feedback": "Great work! Please add more details.",
+          "is_approve": true,
+          "taskWebhookUrl": "https://your-server.com/webhooks/task",
+          "stepWebhookUrl": "https://your-server.com/webhooks/step",
+          "crewWebhookUrl": "https://your-server.com/webhooks/crew"
+        },
+        "present": [
+          "taskWebhookUrl",
+          "stepWebhookUrl",
+          "crewWebhookUrl"
+        ],
+        "missing": []
+      },
+      {
+        "name": "omit-taskWebhookUrl",
+        "input": {
+          "execution_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+          "task_id": "research_task",
+          "human_feedback": "Great work! Please add more details.",
+          "is_approve": true,
+          "stepWebhookUrl": "https://your-server.com/webhooks/step",
+          "crewWebhookUrl": "https://your-server.com/webhooks/crew"
+        },
+        "present": [
+          "stepWebhookUrl",
+          "crewWebhookUrl"
+        ],
+        "missing": [
+          "taskWebhookUrl"
+        ]
+      },
+      {
+        "name": "omit-stepWebhookUrl",
+        "input": {
+          "execution_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+          "task_id": "research_task",
+          "human_feedback": "Great work! Please add more details.",
+          "is_approve": true,
+          "taskWebhookUrl": "https://your-server.com/webhooks/task",
+          "crewWebhookUrl": "https://your-server.com/webhooks/crew"
+        },
+        "present": [
+          "taskWebhookUrl",
+          "crewWebhookUrl"
+        ],
+        "missing": [
+          "stepWebhookUrl"
+        ]
+      },
+      {
+        "name": "omit-crewWebhookUrl",
+        "input": {
+          "execution_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+          "task_id": "research_task",
+          "human_feedback": "Great work! Please add more details.",
+          "is_approve": true,
+          "taskWebhookUrl": "https://your-server.com/webhooks/task",
+          "stepWebhookUrl": "https://your-server.com/webhooks/step"
+        },
+        "present": [
+          "taskWebhookUrl",
+          "stepWebhookUrl"
+        ],
+        "missing": [
+          "crewWebhookUrl"
+        ]
+      }
+    ],
+    "roundTrip": {
+      "input": {
+        "state": {
+          "output": {
+            "text": "draft without citation"
+          }
+        },
+        "last_human_feedback": {
+          "output": {
+            "text": "reviewed draft with citation"
+          }
+        }
+      },
+      "actual": {
+        "state": {
+          "output": {
+            "text": "draft without citation"
+          }
+        },
+        "last_human_feedback": {
+          "output": {
+            "text": "reviewed draft with citation"
+          }
+        }
+      },
+      "outputsEqual": false
+    },
+    "findings": "Documented control contains all three routes; each deletion leaves one route absent. JSON round-trip retains original/reviewed value divergence. Actual notification continuity, replay handling and typed-model restoration remain untested.",
+    "limits": [
+      "No hosted credentials or endpoint invocation; no real delivery-loss measurement.",
+      "No admitted Flow implementation, no crash/restart or authenticated callback replay.",
+      "Plain-object JSON result is not a Pydantic type-conversion reproduction.",
+      "A2A comparator specifies client duties; does not establish CrewAI interoperability or exactly-once effects."
+    ]
+  }
+}
