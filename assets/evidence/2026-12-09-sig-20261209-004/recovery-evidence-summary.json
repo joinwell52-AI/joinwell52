@@ -1,0 +1,41 @@
+{
+  "schema": "article-bounded-evidence-summary/v1",
+  "date": "2026-12-09",
+  "itemId": "SIG-20261209-004",
+  "identity": "internal-experimental-evidence",
+  "independent": false,
+  "observation": {
+    "zh": "一个已完成的内部隔离字段谓词探针观察到：指定字段属于另一个对象时仍可能匹配。该结果仅定位谓词的对象范围。",
+    "en": "A completed internal isolated field-predicate probe observed a match when a required field belonged to another object. This locates the predicate’s object scope only."
+  },
+  "defensiveIllustration": {
+    "zh": "完全抽象的单元测试：目标对象甲缺少属性，无关的合成对象乙拥有该属性。检查应保留对象对应关系，不能只检查字段存在。",
+    "en": "Abstract unit-test shape: target object A lacks a property while unrelated synthetic object B has it. Preserve object correspondence rather than check only field presence."
+  },
+  "testShape": {
+    "positive": "Required property belongs to target object",
+    "negative": [
+      "Property absent",
+      "Wrong property value",
+      "Property belongs only to unrelated synthetic object"
+    ]
+  },
+  "limits": {
+    "zh": [
+      "没有执行完整目标检查器、网络测试床、交换机或机器人。",
+      "其他行为与非目标域条件可能拒绝原始夹具。",
+      "手工选择的夹具不能估计实际误判率。",
+      "不分发实现相关配置、匹配规则或复现方法；原始记录仅作本地溯源。"
+    ],
+    "en": [
+      "No complete goal checker, network testbed, switch or robot was executed.",
+      "Other behavioral and non-target checks may reject the original fixture.",
+      "Deliberately chosen fixtures cannot estimate a real false-positive rate.",
+      "Implementation-specific configurations, matching rules and reproduction methods are not distributed; originals remain local provenance."
+    ]
+  },
+  "proposedReview": {
+    "zh": "选取一个恢复验收路径，分别保留健康、配置、目标行为、非目标不变量与观测时点；对字段谓词加入错误对象负例。",
+    "en": "Select one recovery path, retain health, configuration, goal behavior, non-target invariants and observation time separately, and add wrong-object negatives to field predicates."
+  }
+}
