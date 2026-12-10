@@ -11,6 +11,7 @@ This archive preserves the public daily reports for **Agent Research & Competito
 Dates are sorted newest first in **Asia/Shanghai** time.
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-10"><time>2026-12-10</time><div><strong>Agent Research and Competitor Intelligence</strong><span>69 observations, 6 analyses: December 7–10 backfill; continuous authority, recovery, collaboration evidence and StaffDeck 1.0.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-07"><time>2026-12-07</time><div><strong>Agent Research and Competitor Intelligence</strong><span>50 observations, 6 analyses: multiplayer authority, approval dependencies, unknown outcomes and MCP Tasks; Dec4–7 backfill.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-04"><time>2026-12-04</time><div><strong>Agent Research and Competitor Intelligence</strong><span>51 observations, 6 analyses: handoff authority, approval integrity, durable recovery and UniEmployee1.0.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-03"><time>2026-12-03</time><div><strong>Agent Research and Competitor Intelligence</strong><span>45 observations, 6 analyses: in-process harnesses, state-bound authority, verified delivery and recovery limits.</span></div><b>→</b></a>
