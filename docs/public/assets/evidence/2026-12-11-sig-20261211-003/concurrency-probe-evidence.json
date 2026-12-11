@@ -1,0 +1,180 @@
+{
+  "schema": "article-experiment-summary/v1",
+  "date": "2026-12-11",
+  "itemId": "SIG-20261211-003",
+  "identity": "internal-experimental-evidence",
+  "independent": false,
+  "origin": {
+    "stage": "Completed same-run Analysis",
+    "experimentId": "EXP-3",
+    "sourceSha256": "7cd1f4468afb6d5d41b802727477e7e7612f2d29cf9067ffb932ac24b8d9084f"
+  },
+  "method": "source-derived-isolated-function-probe",
+  "environment": {
+    "langgraphInstalled": false,
+    "tmergeInstalled": false
+  },
+  "fullExampleAttempt": {
+    "status": "Failed",
+    "exception": "ModuleNotFoundError",
+    "message": "No module named 'tmerge'"
+  },
+  "cases": [
+    {
+      "case": "endpoint-definition",
+      "mode": "read",
+      "method": "GET",
+      "url": "https://example.test/a",
+      "accepted": true
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "read",
+      "method": "GET",
+      "url": "http://127.0.0.1/a",
+      "accepted": true
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "read",
+      "method": "GET",
+      "url": "http://example.test/a",
+      "accepted": false
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "read",
+      "method": "POST",
+      "url": "https://example.test/a",
+      "accepted": false
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "outbox",
+      "method": "POST",
+      "url": "https://example.test/a",
+      "accepted": true
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "barrier",
+      "method": "DELETE",
+      "url": "https://example.test/a",
+      "accepted": true
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "outbox",
+      "method": "GET",
+      "url": "https://example.test/a",
+      "accepted": false
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "read",
+      "method": "GET",
+      "url": "https://<userinfo>@example.test/a",
+      "accepted": false,
+      "redaction": "synthetic fixture userinfo redacted; no actual credential used"
+    },
+    {
+      "case": "endpoint-definition",
+      "mode": "read",
+      "method": "GET",
+      "url": "https://example.test/a#fragment",
+      "accepted": false
+    },
+    {
+      "case": "resolve-denied",
+      "mode": "read",
+      "name": "send"
+    },
+    {
+      "case": "resolve-denied",
+      "mode": "outbox",
+      "name": "unknown"
+    },
+    {
+      "case": "success",
+      "blocked": false,
+      "sendAttempts": 1,
+      "journalEvents": [
+        [
+          "recover",
+          "fixture-authority"
+        ],
+        [
+          "settle",
+          true,
+          {
+            "status": 200
+          }
+        ]
+      ]
+    },
+    {
+      "case": "endpoint-changed",
+      "blocked": true,
+      "sendAttempts": 0,
+      "journalEvents": [
+        [
+          "recover",
+          "fixture-authority"
+        ],
+        [
+          "settle",
+          false,
+          {
+            "reason": "PermissionError"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "ambiguous-send",
+      "blocked": true,
+      "sendAttempts": 1,
+      "journalEvents": [
+        [
+          "recover",
+          "fixture-authority"
+        ],
+        [
+          "settle",
+          false,
+          {
+            "reason": "TimeoutError"
+          }
+        ]
+      ]
+    },
+    {
+      "case": "not-sent",
+      "blocked": true,
+      "sendAttempts": 1,
+      "journalEvents": [
+        [
+          "recover",
+          "fixture-authority"
+        ],
+        [
+          "pending",
+          "fixture-key"
+        ]
+      ]
+    },
+    {
+      "case": "adapter-fork-isolation",
+      "owner": {
+        "count": 7
+      },
+      "privateBranch": {
+        "count": 0,
+        "summary": 0
+      },
+      "scope": "No coordinator invoked; this demonstrates why copying/disjoint writes alone cannot validate stale observations."
+    }
+  ],
+  "limitations": "Only exact admitted Endpoint, _resolve, drain and JsonWorkspace bodies executed. Decorators removed on drain for isolation; lease, send and journal are doubles. No actual network, locking, durable journal, replay coordinator or benchmark executed. Broker main snapshot pinned by SHA-256 only, not asserted equal to separately observed repository commit.",
+  "productionExecutedNewResearch": false
+}
