@@ -11,6 +11,7 @@ outline: false
 日期按 **Asia/Shanghai** 倒序排列。点击日期进入当天完整报告与原始公开来源。
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-11"><time>2026-12-11</time><div><strong>Agent 核心研究与竞品动态</strong><span>56组观察、6组分析：审批与凭证、停止与恢复、BDP协议对照、IM数字员工及orjson依赖事件。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-10"><time>2026-12-10</time><div><strong>Agent 核心研究与竞品动态</strong><span>69组观察、6组分析：补查12月7—10日；授权连续性、未知结果恢复、协作证据与StaffDeck 1.0。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-07"><time>2026-12-07</time><div><strong>Agent 核心研究与竞品动态</strong><span>50组观察、6组分析：多人身份、多重审批、未知结果恢复及MCP Tasks；补查12月4—7日。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-04"><time>2026-12-04</time><div><strong>Agent 核心研究与竞品动态</strong><span>51组观察、6组分析：交接历史与授权、审批完整性、持久恢复及UniEmployee1.0。</span></div><b>→</b></a>
