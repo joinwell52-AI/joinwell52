@@ -98,15 +98,7 @@ This repository continues to maintain TMPA research, specifications, and enginee
 
 For a vehicle registration request received through Weixin Bridge, the host can use BoundaryXP to check the task scope and AQR to sign in when a supported site requires a QR code. If the extracted fields need review, the host can generate an editable Instant Page form and send it back to the original WeChat conversation. The host reads the confirmed values into the task. Each tool can also be installed independently.
 
-<a id="boundaryxp-paper"></a>
-
-### BoundaryXP paper and research materials
-
-**BXP: A Method for AI Task Boundary Verification Using a 7+1 Relational Representation** — Wei Zhu, English v1.2 / Chinese r23 (preprint, 2026). The paper describes how to check whether a plan’s subtasks, individually or together, exceed the parent task’s boundary. The supplement covers 625 research cases, 3,219 task nodes and 3,469 calculation items.
-
-[English PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.en.pdf) · [中文 PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.zh-CN.pdf) · [DOI 10.5281/zenodo.24072738](https://doi.org/10.5281/zenodo.24072738) · [Research materials and checksums](https://github.com/joinwell52-AI/BoundaryXP/releases/tag/paper-v1.2-r23)
-
-## CodexMM Launcher for Windows
+### CodexMM Launcher for Windows
 
 CodexMM Launcher opens the installed Codex desktop app with a separate local profile. Its native model picker can load DeepSeek, Doubao (Volcano Engine Ark), Cursor Composer, and models available through a signed-in Antigravity CLI subscription.
 
@@ -115,6 +107,14 @@ We built CodexMM to keep chat history and queued messages in Codex while switchi
 On Windows x64, install the official Codex desktop app first, then run the CodexMM installer. Open **CodexMM → Edit .env** from the Start menu to enter credentials, then double-click **CodexMM** on the desktop.
 
 [Windows installer](https://github.com/joinwell52-AI/CodexMM/releases/latest/download/CodexMM-Launcher-Setup.exe) · [Source and setup guide](https://github.com/joinwell52-AI/CodexMM) · [简体中文](https://github.com/joinwell52-AI/CodexMM/blob/main/docs/guide.zh-CN.md)
+
+<a id="boundaryxp-paper"></a>
+
+### BoundaryXP paper and research materials
+
+**BXP: A Method for AI Task Boundary Verification Using a 7+1 Relational Representation** — Wei Zhu, English v1.2 / Chinese r23 (preprint, 2026). The paper describes how to check whether a plan’s subtasks, individually or together, exceed the parent task’s boundary. The supplement covers 625 research cases, 3,219 task nodes and 3,469 calculation items.
+
+[English PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.en.pdf) · [中文 PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.zh-CN.pdf) · [DOI 10.5281/zenodo.24072738](https://doi.org/10.5281/zenodo.24072738) · [Research materials and checksums](https://github.com/joinwell52-AI/BoundaryXP/releases/tag/paper-v1.2-r23)
 
 ## Choose your next step
 

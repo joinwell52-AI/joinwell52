@@ -6,6 +6,7 @@ const zh = computed(() => props.lang === 'zh')
 const bxp = 'https://github.com/joinwell52-AI/BoundaryXP'
 const paperRelease = `${bxp}/releases/tag/paper-v1.2-r23`
 const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
+const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
 </script>
 
 <template>
@@ -70,6 +71,17 @@ const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
     </div>
 
     <p class="mcp-example"><strong>{{ zh ? '示例 · 车辆资料登记' : 'Example · Vehicle records' }}</strong> {{ zh ? '用户通过微信桥发来登记请求。宿主用 BoundaryXP 核验范围，需要时用 AQR 扫码登录。要核对资料时，用即页生成可编辑表单，由微信桥发回原会话，宿主再读取确认后的字段。' : 'A registration request arrives through Weixin Bridge. The host checks the task scope with BoundaryXP and uses AQR when the site requires a supported QR sign-in. For human review, the host generates an editable form with Instant Page, sends it back through Weixin Bridge, and reads the confirmed values.' }}</p>
+
+    <article id="codexmm-launcher" class="mcp-card codexmm-companion" aria-labelledby="codexmm-title">
+      <h4 id="codexmm-title">{{ zh ? 'Codex多模型启动器' : 'CodexMM Launcher' }} <span>· {{ zh ? 'Windows 独立应用' : 'Windows desktop app' }}</span></h4>
+      <p>{{ zh ? '在原生 Codex 聊天面板中切换 DeepSeek、豆包、Cursor Composer 和 Antigravity 订阅模型，沿用同一条聊天的记录和消息队列（Queue）。' : 'Switch between DeepSeek, Doubao, Cursor Composer, and Antigravity subscription models in the native Codex panel while keeping the same chat history and message queue.' }}</p>
+      <p>{{ zh ? 'Codex 按聊天权限执行已配置的 MCP 工具调用。微信桥也可向同一条已登记的聊天投递消息。' : 'Codex runs configured MCP tool calls under the chat’s permissions. Weixin Bridge can deliver messages to the same registered chat.' }}</p>
+      <div class="mcp-links">
+        <a :href="`${codexmm}/releases/latest/download/CodexMM-Launcher-Setup.exe`">{{ zh ? '下载 Windows 安装包' : 'Download for Windows' }}</a>
+        <a :href="zh ? `${codexmm}/blob/main/docs/guide.zh-CN.md` : codexmm">{{ zh ? '安装说明' : 'Installation guide' }}</a>
+        <a :href="codexmm">{{ zh ? '开源仓库' : 'Source code' }}</a>
+      </div>
+    </article>
   </section>
 </template>
 
@@ -89,6 +101,7 @@ const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
 .mcp-links a { color: var(--rc-signal); font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .mcp-tools .mcp-example { margin-top: 16px; }
 .mcp-example strong { display: block; }
+.codexmm-companion { margin-top: 16px; scroll-margin-top: 84px; }
 
 @media (max-width: 699px) {
   .mcp-grid, .mcp-feature { grid-template-columns: minmax(0, 1fr); }

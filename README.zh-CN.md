@@ -98,15 +98,7 @@ CodeFlowMu 是本地运行的 PM / DEV / QA / OPS 多角色 AI 开发团队，�
 
 以车辆资料登记为例，用户通过微信桥发来请求，宿主用 BoundaryXP 核验任务范围，遇到支持的扫码登录流程时调用 AQR。需要人工核对时，宿主用即页生成可编辑表单，由微信桥发回原会话，再把确认后的字段读入任务。四个工具均可独立安装。
 
-<a id="boundaryxp-paper"></a>
-
-### BoundaryXP 论文与研究材料
-
-**《BXP：基于 7+1 关联表示的人工智能任务边界判定方法》**，朱卫，中文 r23／英文 v1.2（2026 年预印本）。论文说明如何核验单个子任务及其组合是否超出主任务边界。研究附件覆盖 625 个研究用例、3,219 个任务节点和 3,469 个计算项。
-
-[中文 PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.zh-CN.pdf) · [English PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.en.pdf) · [DOI 10.5281/zenodo.24072738](https://doi.org/10.5281/zenodo.24072738) · [研究材料与校验值](https://github.com/joinwell52-AI/BoundaryXP/releases/tag/paper-v1.2-r23)
-
-## Codex多模型启动器（CodexMM Launcher）
+### Codex多模型启动器（CodexMM Launcher）
 
 CodexMM 使用独立的本地配置打开已安装的 Codex 桌面版，在原生模型下拉框里加载 DeepSeek、豆包（火山方舟）、Cursor Composer，以及本机 Antigravity CLI 登录后可用的订阅模型。
 
@@ -115,6 +107,14 @@ CodexMM 使用独立的本地配置打开已安装的 Codex 桌面版，在原�
 在 Windows x64 上先安装官方 Codex 桌面版，再运行 CodexMM 安装包。从开始菜单打开「CodexMM → 编辑 .env」配置凭据，然后双击桌面的 **CodexMM** 快捷方式启动。
 
 [下载 Windows 安装包](https://github.com/joinwell52-AI/CodexMM/releases/latest/download/CodexMM-Launcher-Setup.exe) · [开源仓库](https://github.com/joinwell52-AI/CodexMM) · [中文安装说明](https://github.com/joinwell52-AI/CodexMM/blob/main/docs/guide.zh-CN.md)
+
+<a id="boundaryxp-paper"></a>
+
+### BoundaryXP 论文与研究材料
+
+**《BXP：基于 7+1 关联表示的人工智能任务边界判定方法》**，朱卫，中文 r23／英文 v1.2（2026 年预印本）。论文说明如何核验单个子任务及其组合是否超出主任务边界。研究附件覆盖 625 个研究用例、3,219 个任务节点和 3,469 个计算项。
+
+[中文 PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.zh-CN.pdf) · [English PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.en.pdf) · [DOI 10.5281/zenodo.24072738](https://doi.org/10.5281/zenodo.24072738) · [研究材料与校验值](https://github.com/joinwell52-AI/BoundaryXP/releases/tag/paper-v1.2-r23)
 
 ## 选择你的下一步
 
