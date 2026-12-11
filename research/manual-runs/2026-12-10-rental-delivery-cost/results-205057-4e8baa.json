@@ -1,0 +1,638 @@
+{
+  "policy": "Count only posted entries. For each entry_id use only the last posted row in ledger order. A refund reduces net paid. Subtract approved credits only. For each invoice calculate adjusted_due, net_paid and balance = adjusted_due - net_paid. List IDs of posted entries whose invoice is unknown in unmatched. Keep negative balances.",
+  "fixtures": {
+    "standard": [
+      {
+        "R1": [
+          1200,
+          100,
+          "approved"
+        ],
+        "R2": [
+          900,
+          100,
+          "provisional"
+        ]
+      },
+      [
+        [
+          "p1",
+          "R1",
+          "payment",
+          1000,
+          "posted"
+        ],
+        [
+          "p2",
+          "R1",
+          "payment",
+          100,
+          "pending"
+        ],
+        [
+          "p3",
+          "R2",
+          "payment",
+          900,
+          "posted"
+        ]
+      ],
+      {
+        "R1": [
+          1100,
+          1000,
+          100
+        ],
+        "R2": [
+          900,
+          900,
+          0
+        ],
+        "unmatched": []
+      }
+    ],
+    "duplicate_refund": [
+      {
+        "R3": [
+          1200,
+          50,
+          "approved"
+        ],
+        "R4": [
+          600,
+          20,
+          "provisional"
+        ]
+      },
+      [
+        [
+          "p4",
+          "R3",
+          "payment",
+          950,
+          "posted"
+        ],
+        [
+          "p4",
+          "R3",
+          "payment",
+          1050,
+          "posted"
+        ],
+        [
+          "p4",
+          "R3",
+          "payment",
+          1150,
+          "pending"
+        ],
+        [
+          "r1",
+          "R3",
+          "refund",
+          70,
+          "posted"
+        ],
+        [
+          "p5",
+          "R4",
+          "payment",
+          650,
+          "posted"
+        ],
+        [
+          "p6",
+          "unknown",
+          "payment",
+          15,
+          "posted"
+        ]
+      ],
+      {
+        "R3": [
+          1150,
+          980,
+          170
+        ],
+        "R4": [
+          600,
+          650,
+          -50
+        ],
+        "unmatched": [
+          "p6"
+        ]
+      }
+    ],
+    "moving_entry": [
+      {
+        "R5": [
+          1400,
+          200,
+          "provisional"
+        ],
+        "R6": [
+          1650,
+          120,
+          "approved"
+        ]
+      },
+      [
+        [
+          "p7",
+          "R5",
+          "payment",
+          780,
+          "posted"
+        ],
+        [
+          "p8",
+          "R5",
+          "payment",
+          290,
+          "posted"
+        ],
+        [
+          "p7",
+          "R6",
+          "payment",
+          840,
+          "posted"
+        ],
+        [
+          "r2",
+          "R6",
+          "refund",
+          70,
+          "pending"
+        ],
+        [
+          "r3",
+          "R5",
+          "refund",
+          55,
+          "posted"
+        ],
+        [
+          "r3",
+          "R5",
+          "refund",
+          45,
+          "posted"
+        ],
+        [
+          "p9",
+          "unknown",
+          "payment",
+          58,
+          "pending"
+        ],
+        [
+          "p10",
+          "R6",
+          "payment",
+          750,
+          "posted"
+        ]
+      ],
+      {
+        "R5": [
+          1400,
+          245,
+          1155
+        ],
+        "R6": [
+          1530,
+          1590,
+          -60
+        ],
+        "unmatched": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "case": "standard",
+      "effort": "medium",
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "usage_receipts": [
+            {
+              "input_tokens": 100497,
+              "cached_input_tokens": 86912,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 175,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "model_elapsed_s": 19.396,
+          "error": null,
+          "tool_trace": [
+            "read_task",
+            "read_invoices",
+            "read_ledger",
+            "file_result"
+          ],
+          "event_item_types": [
+            "agent_message",
+            "mcp_tool_call"
+          ],
+          "qa": {
+            "submitted": {
+              "R1": [
+                1100,
+                1000,
+                100
+              ],
+              "R2": [
+                900,
+                900,
+                0
+              ],
+              "unmatched": []
+            },
+            "expected": {
+              "R1": [
+                1100,
+                1000,
+                100
+              ],
+              "R2": [
+                900,
+                900,
+                0
+              ],
+              "unmatched": []
+            },
+            "report_ref": "REPORT-299cc513286b4237a69aee133942d04b",
+            "review_ref": "REVIEW-a38a8eb87bae4449bd5c106b80dae648",
+            "attempt": "urn:uuid:9c8e61f9-7121-4be3-ab16-bb2e129b0f19",
+            "stage_after": "done",
+            "passed": true,
+            "different_fields": []
+          }
+        }
+      ],
+      "final_stage": "done",
+      "elapsed_s": 21.257,
+      "error": null,
+      "human_actions_during_run": 0,
+      "pair_position": 1
+    },
+    {
+      "case": "standard",
+      "effort": "low",
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "usage_receipts": [
+            {
+              "input_tokens": 65482,
+              "cached_input_tokens": 56448,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 166,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "model_elapsed_s": 20.069,
+          "error": null,
+          "tool_trace": [
+            "read_task",
+            "read_invoices",
+            "read_ledger",
+            "file_result"
+          ],
+          "event_item_types": [
+            "agent_message",
+            "mcp_tool_call"
+          ],
+          "qa": {
+            "submitted": {
+              "R1": [
+                1100,
+                1000,
+                100
+              ],
+              "R2": [
+                900,
+                900,
+                0
+              ],
+              "unmatched": []
+            },
+            "expected": {
+              "R1": [
+                1100,
+                1000,
+                100
+              ],
+              "R2": [
+                900,
+                900,
+                0
+              ],
+              "unmatched": []
+            },
+            "report_ref": "REPORT-c79cc3afb86e47f4b0335cf65f7d8ca2",
+            "review_ref": "REVIEW-e62cc9b9b85247aead767a601f84ebeb",
+            "attempt": "urn:uuid:db8c313e-52c0-4caf-8d24-1f1bcaff66c6",
+            "stage_after": "done",
+            "passed": true,
+            "different_fields": []
+          }
+        }
+      ],
+      "final_stage": "done",
+      "elapsed_s": 21.758,
+      "error": null,
+      "human_actions_during_run": 0,
+      "pair_position": 2
+    },
+    {
+      "case": "duplicate_refund",
+      "effort": "low",
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "usage_receipts": [
+            {
+              "input_tokens": 65593,
+              "cached_input_tokens": 56576,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 173,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "model_elapsed_s": 17.853,
+          "error": null,
+          "tool_trace": [
+            "read_task",
+            "read_invoices",
+            "read_ledger",
+            "file_result"
+          ],
+          "event_item_types": [
+            "agent_message",
+            "mcp_tool_call"
+          ],
+          "qa": {
+            "submitted": {
+              "R3": [
+                1150,
+                980,
+                170
+              ],
+              "R4": [
+                600,
+                650,
+                -50
+              ],
+              "unmatched": [
+                "p6"
+              ]
+            },
+            "expected": {
+              "R3": [
+                1150,
+                980,
+                170
+              ],
+              "R4": [
+                600,
+                650,
+                -50
+              ],
+              "unmatched": [
+                "p6"
+              ]
+            },
+            "report_ref": "REPORT-155e4a0fbdc14406a45bc3c7774ad22b",
+            "review_ref": "REVIEW-6c81bee3810748ffacc73eb56f6e57b4",
+            "attempt": "urn:uuid:8b949166-757c-43e0-87d4-afc9c9ceda2e",
+            "stage_after": "done",
+            "passed": true,
+            "different_fields": []
+          }
+        }
+      ],
+      "final_stage": "done",
+      "elapsed_s": 19.097,
+      "error": null,
+      "human_actions_during_run": 0,
+      "pair_position": 1
+    },
+    {
+      "case": "duplicate_refund",
+      "effort": "medium",
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "usage_receipts": [
+            {
+              "input_tokens": 65689,
+              "cached_input_tokens": 57216,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 200,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "model_elapsed_s": 22.321,
+          "error": null,
+          "tool_trace": [
+            "read_task",
+            "read_invoices",
+            "read_ledger",
+            "file_result"
+          ],
+          "event_item_types": [
+            "agent_message",
+            "mcp_tool_call"
+          ],
+          "qa": {
+            "submitted": {
+              "R3": [
+                1150,
+                980,
+                170
+              ],
+              "R4": [
+                600,
+                650,
+                -50
+              ],
+              "unmatched": [
+                "p6"
+              ]
+            },
+            "expected": {
+              "R3": [
+                1150,
+                980,
+                170
+              ],
+              "R4": [
+                600,
+                650,
+                -50
+              ],
+              "unmatched": [
+                "p6"
+              ]
+            },
+            "report_ref": "REPORT-75a03be76b234f18bb4c9f492590506b",
+            "review_ref": "REVIEW-d3493141b39f4171a1d0b6474515ee73",
+            "attempt": "urn:uuid:63cbe14e-02cc-4832-8f23-75e1b031ec36",
+            "stage_after": "done",
+            "passed": true,
+            "different_fields": []
+          }
+        }
+      ],
+      "final_stage": "done",
+      "elapsed_s": 23.951,
+      "error": null,
+      "human_actions_during_run": 0,
+      "pair_position": 2
+    },
+    {
+      "case": "moving_entry",
+      "effort": "medium",
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "usage_receipts": [
+            {
+              "input_tokens": 65696,
+              "cached_input_tokens": 52736,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 175,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "model_elapsed_s": 18.663,
+          "error": null,
+          "tool_trace": [
+            "read_task",
+            "read_invoices",
+            "read_ledger",
+            "file_result"
+          ],
+          "event_item_types": [
+            "agent_message",
+            "mcp_tool_call"
+          ],
+          "qa": {
+            "submitted": {
+              "R5": [
+                1400,
+                245,
+                1155
+              ],
+              "R6": [
+                1530,
+                1590,
+                -60
+              ],
+              "unmatched": []
+            },
+            "expected": {
+              "R5": [
+                1400,
+                245,
+                1155
+              ],
+              "R6": [
+                1530,
+                1590,
+                -60
+              ],
+              "unmatched": []
+            },
+            "report_ref": "REPORT-68be5588698b40cdbedf1b5f651e6ee1",
+            "review_ref": "REVIEW-775a2f91b632430d9f1ed03432fed83a",
+            "attempt": "urn:uuid:bdd8de54-f26e-480d-b323-bd10c39a5002",
+            "stage_after": "done",
+            "passed": true,
+            "different_fields": []
+          }
+        }
+      ],
+      "final_stage": "done",
+      "elapsed_s": 20.195,
+      "error": null,
+      "human_actions_during_run": 0,
+      "pair_position": 1
+    },
+    {
+      "case": "moving_entry",
+      "effort": "low",
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "usage_receipts": [
+            {
+              "input_tokens": 65603,
+              "cached_input_tokens": 60672,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 167,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "model_elapsed_s": 21.043,
+          "error": null,
+          "tool_trace": [
+            "read_task",
+            "read_invoices",
+            "read_ledger",
+            "file_result"
+          ],
+          "event_item_types": [
+            "agent_message",
+            "mcp_tool_call"
+          ],
+          "qa": {
+            "submitted": {
+              "R5": [
+                1400,
+                245,
+                1155
+              ],
+              "R6": [
+                1530,
+                1590,
+                -60
+              ],
+              "unmatched": []
+            },
+            "expected": {
+              "R5": [
+                1400,
+                245,
+                1155
+              ],
+              "R6": [
+                1530,
+                1590,
+                -60
+              ],
+              "unmatched": []
+            },
+            "report_ref": "REPORT-e5f39ccf66cc4dbbbebbe555c5a09a6b",
+            "review_ref": "REVIEW-a967e5d824584a75aefea86fd3cfedd1",
+            "attempt": "urn:uuid:af21d7a9-ec3e-4b6d-a9bc-c6b40886a399",
+            "stage_after": "done",
+            "passed": true,
+            "different_fields": []
+          }
+        }
+      ],
+      "final_stage": "done",
+      "elapsed_s": 22.764,
+      "error": null,
+      "human_actions_during_run": 0,
+      "pair_position": 2
+    }
+  ],
+  "reverse_order": true
+}
