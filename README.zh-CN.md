@@ -106,6 +106,14 @@ CodeFlowMu 是本地运行的 PM / DEV / QA / OPS 多角色 AI 开发团队，�
 
 [中文 PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.zh-CN.pdf) · [English PDF](https://github.com/joinwell52-AI/BoundaryXP/releases/download/paper-v1.2-r23/BoundaryXP-manuscript.en.pdf) · [DOI 10.5281/zenodo.24072738](https://doi.org/10.5281/zenodo.24072738) · [研究材料与校验值](https://github.com/joinwell52-AI/BoundaryXP/releases/tag/paper-v1.2-r23)
 
+## Codex多模型启动器（CodexMM Launcher）
+
+CodexMM 使用独立的本地配置打开已安装的 Codex 桌面版，在原生模型下拉框里加载 DeepSeek、豆包（火山方舟）、Cursor Composer，以及本机 Antigravity CLI 登录后可用的订阅模型。需要从微信续聊时，可把对应的 CodexMM 聊天接入微信桥。
+
+在 Windows x64 上先安装官方 Codex 桌面版，再运行 CodexMM 安装包。从开始菜单打开「CodexMM → 编辑 .env」配置凭据，然后双击桌面的 **CodexMM** 快捷方式启动。
+
+[下载 Windows 安装包](https://github.com/joinwell52-AI/CodexMM/releases/latest/download/CodexMM-Launcher-Setup.exe) · [开源仓库](https://github.com/joinwell52-AI/CodexMM) · [中文安装说明](https://github.com/joinwell52-AI/CodexMM/blob/main/docs/guide.zh-CN.md)
+
 ## 选择你的下一步
 
 | 我想…… | 入口 |
