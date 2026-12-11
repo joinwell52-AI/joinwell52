@@ -1,0 +1,39 @@
+{
+  "schema": "article-experiment-summary/v1",
+  "date": "2026-12-11",
+  "itemId": "SIG-20261211-001",
+  "origin": {
+    "stage": "Completed same-run Analysis",
+    "experimentId": "EXP-1",
+    "sourceSha256": "7cd1f4468afb6d5d41b802727477e7e7612f2d29cf9067ffb932ac24b8d9084f"
+  },
+  "identity": "internal-experimental-evidence",
+  "independent": false,
+  "method": "Exact admitted example-function bodies executed with a scripted restart schedule and in-memory database double; no LangGraph installation or real approval system.",
+  "cases": [
+    {
+      "case": "pre-interrupt pause/resume",
+      "auditRows": 2
+    },
+    {
+      "case": "post-interrupt normal",
+      "approved": false,
+      "auditRows": 0
+    },
+    {
+      "case": "post-interrupt normal",
+      "approved": true,
+      "auditRows": 1
+    },
+    {
+      "case": "post-interrupt crash-after-write and retry",
+      "auditRows": 2
+    },
+    {
+      "case": "idempotent upsert pause/resume",
+      "userRows": 1
+    }
+  ],
+  "limitations": "Scripted restart schedule, in-memory database double and no installed LangGraph. Does not establish persistence, authorization binding, revocation atomicity or real external deduplication.",
+  "productionExecutedNewResearch": false
+}
