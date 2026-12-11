@@ -50,7 +50,7 @@ const paperPdf = `${bxp}/releases/download/paper-v1.2-r23/BoundaryXP-manuscript`
 
       <article class="mcp-card">
         <h4>{{ zh ? '自动扫码助手' : 'Auto QR Assistant' }} <span>· AQR</span></h4>
-        <p>{{ zh ? '在 Windows 上操作安卓 App，并通过已连接的手机为支持的网页或电脑客户端扫码登录。' : 'Control Android apps from Windows and use a connected phone to scan login QR codes for supported websites or desktop apps.' }}</p>
+        <p>{{ zh ? '在 Windows 上通过 USB 操作安卓、原生鸿蒙和 iPhone。兼容的安卓手机支持扫码登录电脑应用。' : 'Control Android, native HarmonyOS, and iPhone apps over USB on Windows. Compatible Android phones can scan PC sign-in codes.' }}</p>
         <div class="mcp-links">
           <a :href="zh ? 'https://github.com/joinwell52-AI/AQR-D#readme' : 'https://github.com/joinwell52-AI/AQR-D#english'">{{ zh ? '项目与安装' : 'Project & setup' }}</a>
           <a href="https://www.npmjs.com/package/aqr-mcp">aqr-mcp</a>

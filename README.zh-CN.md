@@ -93,7 +93,7 @@ CodeFlowMu 是本地运行的 PM / DEV / QA / OPS 多角色 AI 开发团队，�
 | --- | --- | --- |
 | **BoundaryXP（BXP）** | 核验 AI 任务边界。用 7+1 关联表示把任务要求和子任务连回原文证据，再由确定性核心核验，给出越界、未越界或信息不足的结果。 | [项目与安装](https://github.com/joinwell52-AI/BoundaryXP/blob/main/README.zh-CN.md) · [npm](https://www.npmjs.com/package/boundaryxp-mcp) · [交互演示](https://boundaryxp-workbench-demo.joinwell52.chatgpt.site/) · [论文](#boundaryxp-paper) |
 | **即页（Instant Page MCP）** | 为当前任务生成登记、查询选择或可编辑的核对页面。人提交后，宿主可读回经校验的结果。 | [项目与安装](https://github.com/joinwell52-AI/instant-page-mcp#readme) · [npm](https://www.npmjs.com/package/instant-page-mcp) |
-| **自动扫码助手（AQR）** | 在 Windows 上操作安卓 App，并通过已连接的手机为支持的网页或电脑客户端扫码登录。 | [项目与安装](https://github.com/joinwell52-AI/AQR-D#readme) · [npm](https://www.npmjs.com/package/aqr-mcp) · [Windows 下载](https://github.com/joinwell52-AI/AQR-D/releases) · [演示视频](https://joinwell52-ai.github.io/AQR-D/) |
+| **自动扫码助手（AQR）** | 在 Windows 上通过 USB 操作安卓、原生鸿蒙和 iPhone。兼容的安卓手机支持扫码登录电脑应用。 | [项目与安装](https://github.com/joinwell52-AI/AQR-D#readme) · [npm](https://www.npmjs.com/package/aqr-mcp) · [Windows 下载](https://github.com/joinwell52-AI/AQR-D/releases) · [演示视频](https://joinwell52-ai.github.io/AQR-D/) |
 | **微信桥（Weixin Bridge · WXBR）** | 通用 MCP，把普通微信接到 Codex、Cursor CLI 和其他兼容的 AI 宿主，也支持续聊已授权的 CodeFlowMu 任务。文字、附件和页面链接可回到原微信会话。 | [项目与安装](https://github.com/joinwell52-AI/weixin-bridge) · [npm](https://www.npmjs.com/package/weixin-bridge-mcp) |
 
 以车辆资料登记为例，用户通过微信桥发来请求，宿主用 BoundaryXP 核验任务范围，遇到支持的扫码登录流程时调用 AQR。需要人工核对时，宿主用即页生成可编辑表单，由微信桥发回原会话，再把确认后的字段读入任务。四个工具均可独立安装。
