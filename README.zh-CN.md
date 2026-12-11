@@ -108,7 +108,9 @@ CodeFlowMu 是本地运行的 PM / DEV / QA / OPS 多角色 AI 开发团队，�
 
 ## Codex多模型启动器（CodexMM Launcher）
 
-CodexMM 使用独立的本地配置打开已安装的 Codex 桌面版，在原生模型下拉框里加载 DeepSeek、豆包（火山方舟）、Cursor Composer，以及本机 Antigravity CLI 登录后可用的订阅模型。需要从微信续聊时，可把对应的 CodexMM 聊天接入微信桥。
+CodexMM 使用独立的本地配置打开已安装的 Codex 桌面版，在原生模型下拉框里加载 DeepSeek、豆包（火山方舟）、Cursor Composer，以及本机 Antigravity CLI 登录后可用的订阅模型。
+
+做 CodexMM 是为了让不同模型共用 Codex 面板的聊天记录和消息队列（Queue）。在电脑上追问，或让微信桥把消息投递到已登记的同一条 Codex 聊天，都可以沿用这条聊天。Codex 负责排队，并按聊天权限执行已配置的 MCP 工具调用。聊天里选中的模型负责回复。
 
 在 Windows x64 上先安装官方 Codex 桌面版，再运行 CodexMM 安装包。从开始菜单打开「CodexMM → 编辑 .env」配置凭据，然后双击桌面的 **CodexMM** 快捷方式启动。
 

@@ -108,7 +108,9 @@ For a vehicle registration request received through Weixin Bridge, the host can 
 
 ## CodexMM Launcher for Windows
 
-CodexMM Launcher opens the installed Codex desktop app with a separate local profile. Its native model picker can load DeepSeek, Doubao (Volcano Engine Ark), Cursor Composer, and models available through a signed-in Antigravity CLI subscription. A CodexMM chat can also be connected to Weixin Bridge.
+CodexMM Launcher opens the installed Codex desktop app with a separate local profile. Its native model picker can load DeepSeek, Doubao (Volcano Engine Ark), Cursor Composer, and models available through a signed-in Antigravity CLI subscription.
+
+We built CodexMM to keep chat history and queued messages in Codex while switching models. You can send a follow-up from the desktop or let Weixin Bridge deliver it to the same registered Codex chat. Codex handles the queue and executes configured MCP tool calls under the chat's permissions. The model selected in that chat generates the reply.
 
 On Windows x64, install the official Codex desktop app first, then run the CodexMM installer. Open **CodexMM → Edit .env** from the Start menu to enter credentials, then double-click **CodexMM** on the desktop.
 
