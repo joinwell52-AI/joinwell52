@@ -1,19 +1,19 @@
 {
   "schema": "latest-published-article/v1",
   "zh": {
-    "title": "任务已经就绪，读到的状态还有效吗？",
-    "date": "2026-12-11",
+    "title": "活性差值为零，任务仍可能全部失败",
+    "date": "2026-12-12",
     "column": "open-source-engineering",
     "category": "daily",
-    "summary": "任务依赖满足、共享状态观察仍有效和外部效果已结算，是不同责任。隔离函数探针支持有限机制观察，没有复现完整重放协调器。",
-    "url": "/zh/engineering/2026-12-11-sig-20261211-003"
+    "summary": "用合成计数反例说明：差值会丢失绝对失败水平，停止与接受也不能代替正确性；评估应保留两组原始计数和交付结果。",
+    "url": "/zh/engineering/2026-12-12-sig-20261212-003"
   },
   "en": {
-    "title": "The Operator Returned. Did the External Job Get Approved?",
-    "date": "2026-12-11",
-    "column": "digital-employee",
+    "title": "Zero Liveness Degradation Can Hide Universal Failure",
+    "date": "2026-12-12",
+    "column": "open-source-engineering",
     "category": "daily",
-    "summary": "A resume response can continue computation without establishing an external job’s current approval. Input validation, job identity, commit-time permission and write deduplication need separate checks.",
-    "url": "/en/digital-employee/2026-12-11-sig-20261211-001"
+    "summary": "Synthetic count counterexamples show why baseline-subtracted liveness, raw failure and correct delivery must remain separate in an evaluation.",
+    "url": "/en/engineering/2026-12-12-sig-20261212-003"
   }
 }
