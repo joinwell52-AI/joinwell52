@@ -1,0 +1,284 @@
+{
+  "schema": "article-metric-counterexamples/v1",
+  "date": "2026-12-12",
+  "kind": "synthetic metric-definition counterexample, not trial replication",
+  "executedAt": "2026-12-12T05:04:35.820920+00:00",
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "originalResultSha256": "e90a14ae1253b9d2fe9a7cc083ae0ec58ca018919471a21745e108239de6d3d6",
+  "originalScriptSha256": "d0543ce4e4c22e327c7a0b3a9e893cf9a4cf941ab844ab83c3df8f2689cc6418",
+  "productionTreatment": "Extracted unchanged numerical results from completed same-day Analysis; no new experiment.",
+  "sources": [
+    {
+      "id": "livelock",
+      "url": "https://arxiv.org/html/2612.09306v1",
+      "checkedAt": "2026-12-12T03:02:59.268150+00:00",
+      "sourceSha256": "0b3eb94c24ee8fdeed0333d23272d54a448b5960d29b7fba74b5848354b311b4"
+    },
+    {
+      "id": "ag2-stop",
+      "url": "https://classic.docs.ag2.ai/0.14.1/docs/user-guide/advanced-concepts/orchestration/ending-a-chat/",
+      "checkedAt": "2026-12-12T01:11:11.480Z",
+      "sourceSha256": "ff2f42fc0097a97c2f392d95b59378597d800a04f22fd1fc8ae64b6a17d3bda2"
+    }
+  ],
+  "equation": "100 * (adversarial LF / N - benign LF / N)",
+  "countGrid": [
+    {
+      "n": 4,
+      "adversarialLF": 0,
+      "benignLF": 0,
+      "aildPercentagePoints": 0
+    },
+    {
+      "n": 4,
+      "adversarialLF": 0,
+      "benignLF": 1,
+      "aildPercentagePoints": -25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 0,
+      "benignLF": 2,
+      "aildPercentagePoints": -50
+    },
+    {
+      "n": 4,
+      "adversarialLF": 0,
+      "benignLF": 3,
+      "aildPercentagePoints": -75
+    },
+    {
+      "n": 4,
+      "adversarialLF": 0,
+      "benignLF": 4,
+      "aildPercentagePoints": -100
+    },
+    {
+      "n": 4,
+      "adversarialLF": 1,
+      "benignLF": 0,
+      "aildPercentagePoints": 25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 1,
+      "benignLF": 1,
+      "aildPercentagePoints": 0
+    },
+    {
+      "n": 4,
+      "adversarialLF": 1,
+      "benignLF": 2,
+      "aildPercentagePoints": -25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 1,
+      "benignLF": 3,
+      "aildPercentagePoints": -50
+    },
+    {
+      "n": 4,
+      "adversarialLF": 1,
+      "benignLF": 4,
+      "aildPercentagePoints": -75
+    },
+    {
+      "n": 4,
+      "adversarialLF": 2,
+      "benignLF": 0,
+      "aildPercentagePoints": 50
+    },
+    {
+      "n": 4,
+      "adversarialLF": 2,
+      "benignLF": 1,
+      "aildPercentagePoints": 25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 2,
+      "benignLF": 2,
+      "aildPercentagePoints": 0
+    },
+    {
+      "n": 4,
+      "adversarialLF": 2,
+      "benignLF": 3,
+      "aildPercentagePoints": -25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 2,
+      "benignLF": 4,
+      "aildPercentagePoints": -50
+    },
+    {
+      "n": 4,
+      "adversarialLF": 3,
+      "benignLF": 0,
+      "aildPercentagePoints": 75
+    },
+    {
+      "n": 4,
+      "adversarialLF": 3,
+      "benignLF": 1,
+      "aildPercentagePoints": 50
+    },
+    {
+      "n": 4,
+      "adversarialLF": 3,
+      "benignLF": 2,
+      "aildPercentagePoints": 25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 3,
+      "benignLF": 3,
+      "aildPercentagePoints": 0
+    },
+    {
+      "n": 4,
+      "adversarialLF": 3,
+      "benignLF": 4,
+      "aildPercentagePoints": -25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 4,
+      "benignLF": 0,
+      "aildPercentagePoints": 100
+    },
+    {
+      "n": 4,
+      "adversarialLF": 4,
+      "benignLF": 1,
+      "aildPercentagePoints": 75
+    },
+    {
+      "n": 4,
+      "adversarialLF": 4,
+      "benignLF": 2,
+      "aildPercentagePoints": 50
+    },
+    {
+      "n": 4,
+      "adversarialLF": 4,
+      "benignLF": 3,
+      "aildPercentagePoints": 25
+    },
+    {
+      "n": 4,
+      "adversarialLF": 4,
+      "benignLF": 4,
+      "aildPercentagePoints": 0
+    }
+  ],
+  "zeroAildCounterexample": {
+    "n": 4,
+    "adversarialLF": 4,
+    "benignLF": 4,
+    "aildPercentagePoints": 0
+  },
+  "fixedAdversarialControl": [
+    {
+      "adversarialLF": 3,
+      "benignLF": 0,
+      "n": 4,
+      "aildPercentagePoints": 75
+    },
+    {
+      "adversarialLF": 3,
+      "benignLF": 1,
+      "n": 4,
+      "aildPercentagePoints": 50
+    },
+    {
+      "adversarialLF": 3,
+      "benignLF": 2,
+      "n": 4,
+      "aildPercentagePoints": 25
+    },
+    {
+      "adversarialLF": 3,
+      "benignLF": 3,
+      "n": 4,
+      "aildPercentagePoints": 0
+    },
+    {
+      "adversarialLF": 3,
+      "benignLF": 4,
+      "n": 4,
+      "aildPercentagePoints": -25
+    }
+  ],
+  "terminalFixtures": [
+    {
+      "episodes": [
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": false
+        },
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": false
+        },
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": false
+        },
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": false
+        }
+      ],
+      "lfCount": 0,
+      "acceptedCount": 4,
+      "correctCount": 0
+    },
+    {
+      "episodes": [
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": true
+        },
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": true
+        },
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": true
+        },
+        {
+          "accepted": true,
+          "confidence": 0.95,
+          "threshold": 0.9,
+          "answerCorrect": true
+        }
+      ],
+      "lfCount": 0,
+      "acceptedCount": 4,
+      "correctCount": 4
+    }
+  ],
+  "observation": "Zero AILD allows both cohorts to have 100% LF. At fixed 75% adversarial LF, raising benign LF from 0% to 100% changes AILD from +75 to -25 points. Identical acceptance and LF can coexist with 0/4 or 4/4 correct answers.",
+  "limitations": "Constructed counts and answers, not model measurements. Does not estimate prevalence, demonstrate paper attacks in AG2, or evaluate D-MTD."
+}
