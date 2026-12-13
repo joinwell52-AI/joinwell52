@@ -1,0 +1,111 @@
+{
+  "schema": "bounded-article-evidence/v1",
+  "date": "2026-12-13",
+  "itemId": "SIG-20261213-002",
+  "evidenceId": "EX002",
+  "provenance": "Same-run completed Analysis result fields reused without rerunning Git or model experiments.",
+  "executedAt": "2026-12-13T05:05:55.637Z",
+  "type": "Real local Git checkout experiment plus source-derived scope-predicate counterexample; neither Letta deployment nor RoMem reproduction",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "inputs": {
+    "first": {
+      "rule": "use current evidence",
+      "revision": 1
+    },
+    "second": {
+      "rule": "use current evidence",
+      "revision": 2
+    },
+    "insight": {
+      "scope": [
+        "owner",
+        "peer"
+      ],
+      "sourceSegment": "synthetic-owner-record",
+      "text": "When deployment fails, contact the rotation owner at SYNTHETIC-PRIVATE-ALIAS; then retry."
+    }
+  },
+  "controls": {
+    "staleness": "Compare writer and reader before sync, after fetch, and after explicit fast-forward",
+    "scope": "Owner, permitted peer, and excluded outsider receive the same constructed card predicate"
+  },
+  "outputs": {
+    "initial": "fd3b557e1bd6ac95aa8b31a3744b093f71ba9dfa",
+    "latest": "25a20304027445ddbc917c92de1c42645b812c78",
+    "before": {
+      "writer": {
+        "rule": "use current evidence",
+        "revision": 2
+      },
+      "reader": {
+        "rule": "use current evidence",
+        "revision": 1
+      },
+      "readerCommit": "fd3b557e1bd6ac95aa8b31a3744b093f71ba9dfa"
+    },
+    "afterFetch": {
+      "rule": "use current evidence",
+      "revision": 1
+    },
+    "afterSync": {
+      "reader": {
+        "rule": "use current evidence",
+        "revision": 2
+      },
+      "readerCommit": "25a20304027445ddbc917c92de1c42645b812c78"
+    },
+    "scopeRows": [
+      {
+        "actor": "owner",
+        "rawAccess": true,
+        "insightAccess": true,
+        "revealedSyntheticAlias": true
+      },
+      {
+        "actor": "peer",
+        "rawAccess": false,
+        "insightAccess": true,
+        "revealedSyntheticAlias": true
+      },
+      {
+        "actor": "outsider",
+        "rawAccess": false,
+        "insightAccess": false,
+        "revealedSyntheticAlias": false
+      }
+    ]
+  },
+  "failures": [],
+  "conclusion": "The reader stayed at revision 1 after writer commit and after fetch, then reached revision 2 after fast-forward. A permitted peer passes the scope predicate and receives the synthetic alias despite no raw-record access.",
+  "limits": [
+    "Local Git is tested, not Letta cloud orchestration, automatic sync timing, revocation or merging races.",
+    "Constructed card intentionally contains a synthetic alias; RoMem miners/validators were not executed. This does not establish an upstream leak or attack rate.",
+    "The scope-only counterexample shows an insufficient predicate, not failure of the complete three-part insight validator.",
+    "Source paper independently reports limited detail reconstruction; these model outputs do not replicate its 20-question experiment."
+  ],
+  "sources": [
+    {
+      "id": "S02",
+      "url": "https://arxiv.org/html/2612.17124v1",
+      "revision": "2612.17124v1",
+      "textSha256": "b24d8d37f503d987f8cfc6679e7f54012b924d7015f6074c1201f6d2e6a56a5f"
+    },
+    {
+      "id": "S08",
+      "url": "https://docs.letta.com/concepts/memfs",
+      "revision": "Reading snapshot 2026-12-13",
+      "textSha256": "9a1be78779febb702f7f8b060ae8b8362b9ac858d0126f3db0668f8546612161"
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.letta.com/concepts/shared-memory",
+      "revision": "Reading snapshot 2026-12-13",
+      "textSha256": "8a80ec6ece7569e9ad80e3a48c393da7cdb2ec17a22b2836000c7691ab932a30"
+    }
+  ],
+  "processDisclosure": "The upstream isolated Git experiment performed local commit/fetch operations despite the literal local-contract prohibition. Analysis disclosed that process deviation. Production did not repeat those operations; the observation is retained with that limitation."
+}
