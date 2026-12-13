@@ -4,7 +4,7 @@
   "schedulerVersion": "6.0",
   "startDate": "2026-10-27",
   "snapshotDate": "2026-12-13",
-  "publishedAt": "2026-12-13T07:22:42.109Z",
+  "publishedAt": "2026-12-13T09:00:02.308Z",
   "timezone": "Asia/Shanghai",
   "label": "Public Snapshot",
   "notice": "Not a live control plane",
@@ -13,10 +13,10 @@
     "queue": "Completed",
     "reading": "Completed",
     "analysis": "Completed",
-    "production": "Blocked",
+    "production": "Waiting",
     "publication": "Waiting",
     "weekly": "Waiting",
-    "deadline-check": "Waiting",
+    "deadline-check": "Completed",
     "scorecard": "Waiting"
   },
   "latestPublishedOutputs": [],
@@ -250,16 +250,16 @@
       "todayDaily": {
         "runtimeFamily": "daily",
         "date": "2026-12-13",
-        "status": "Blocked",
+        "status": "Waiting",
         "taskStatus": {
           "discovery": "Completed",
           "queue": "Completed",
           "reading": "Completed",
           "analysis": "Completed",
-          "production": "Blocked",
+          "production": "Waiting",
           "publication": "Waiting",
           "weekly": "Waiting",
-          "deadline-check": "Waiting",
+          "deadline-check": "Completed",
           "scorecard": "Waiting"
         },
         "results": {
@@ -374,13 +374,13 @@
           },
           "production": {
             "task": "production",
-            "status": "Blocked",
+            "status": "Waiting",
             "input": "按已验证的本地任务依赖执行。",
             "input_zh": "按已验证的本地任务依赖执行。",
-            "workResult": "内容生产与正式题图: Blocked",
-            "workResult_zh": "内容生产与正式题图：本地执行或验证未通过，未计作完成。",
-            "output": "本地执行或验证未通过，未计作完成。",
-            "output_zh": "本地执行或验证未通过，未计作完成。",
+            "workResult": "内容生产与正式题图: Waiting",
+            "workResult_zh": "内容生产与正式题图：等待计划时间或前置阶段完成。",
+            "output": "等待计划时间或前置阶段完成。",
+            "output_zh": "等待计划时间或前置阶段完成。",
             "next": "Follow the local schedule.",
             "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
             "metrics": [
@@ -392,7 +392,33 @@
               {
                 "label": "actual-end",
                 "label_zh": "实际结束",
-                "value": "15:22:41"
+                "value": "—"
+              }
+            ],
+            "artifacts": [],
+            "evidence": []
+          },
+          "deadline-check": {
+            "task": "deadline-check",
+            "status": "Completed",
+            "input": "按已验证的本地任务依赖执行。",
+            "input_zh": "按已验证的本地任务依赖执行。",
+            "workResult": "超时检查与恢复: Completed",
+            "workResult_zh": "超时检查与恢复：本地结果已通过验证。",
+            "output": "本地结果已通过验证。",
+            "output_zh": "本地结果已通过验证。",
+            "next": "Follow the local schedule.",
+            "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+            "metrics": [
+              {
+                "label": "actual-start",
+                "label_zh": "实际开始",
+                "value": "17:00:01"
+              },
+              {
+                "label": "actual-end",
+                "label_zh": "实际结束",
+                "value": "17:00:02"
               }
             ],
             "artifacts": [],
@@ -407,16 +433,16 @@
         "daily": {
           "runtimeFamily": "daily",
           "date": "2026-12-13",
-          "status": "Blocked",
+          "status": "Waiting",
           "taskStatus": {
             "discovery": "Completed",
             "queue": "Completed",
             "reading": "Completed",
             "analysis": "Completed",
-            "production": "Blocked",
+            "production": "Waiting",
             "publication": "Waiting",
             "weekly": "Waiting",
-            "deadline-check": "Waiting",
+            "deadline-check": "Completed",
             "scorecard": "Waiting"
           },
           "results": {
@@ -531,13 +557,13 @@
             },
             "production": {
               "task": "production",
-              "status": "Blocked",
+              "status": "Waiting",
               "input": "按已验证的本地任务依赖执行。",
               "input_zh": "按已验证的本地任务依赖执行。",
-              "workResult": "内容生产与正式题图: Blocked",
-              "workResult_zh": "内容生产与正式题图：本地执行或验证未通过，未计作完成。",
-              "output": "本地执行或验证未通过，未计作完成。",
-              "output_zh": "本地执行或验证未通过，未计作完成。",
+              "workResult": "内容生产与正式题图: Waiting",
+              "workResult_zh": "内容生产与正式题图：等待计划时间或前置阶段完成。",
+              "output": "等待计划时间或前置阶段完成。",
+              "output_zh": "等待计划时间或前置阶段完成。",
               "next": "Follow the local schedule.",
               "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
               "metrics": [
@@ -549,7 +575,33 @@
                 {
                   "label": "actual-end",
                   "label_zh": "实际结束",
-                  "value": "15:22:41"
+                  "value": "—"
+                }
+              ],
+              "artifacts": [],
+              "evidence": []
+            },
+            "deadline-check": {
+              "task": "deadline-check",
+              "status": "Completed",
+              "input": "按已验证的本地任务依赖执行。",
+              "input_zh": "按已验证的本地任务依赖执行。",
+              "workResult": "超时检查与恢复: Completed",
+              "workResult_zh": "超时检查与恢复：本地结果已通过验证。",
+              "output": "本地结果已通过验证。",
+              "output_zh": "本地结果已通过验证。",
+              "next": "Follow the local schedule.",
+              "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+              "metrics": [
+                {
+                  "label": "actual-start",
+                  "label_zh": "实际开始",
+                  "value": "17:00:01"
+                },
+                {
+                  "label": "actual-end",
+                  "label_zh": "实际结束",
+                  "value": "17:00:02"
                 }
               ],
               "artifacts": [],
@@ -566,16 +618,16 @@
           {
             "runtimeFamily": "daily",
             "date": "2026-12-13",
-            "status": "Blocked",
+            "status": "Waiting",
             "taskStatus": {
               "discovery": "Completed",
               "queue": "Completed",
               "reading": "Completed",
               "analysis": "Completed",
-              "production": "Blocked",
+              "production": "Waiting",
               "publication": "Waiting",
               "weekly": "Waiting",
-              "deadline-check": "Waiting",
+              "deadline-check": "Completed",
               "scorecard": "Waiting"
             },
             "results": {
@@ -690,13 +742,13 @@
               },
               "production": {
                 "task": "production",
-                "status": "Blocked",
+                "status": "Waiting",
                 "input": "按已验证的本地任务依赖执行。",
                 "input_zh": "按已验证的本地任务依赖执行。",
-                "workResult": "内容生产与正式题图: Blocked",
-                "workResult_zh": "内容生产与正式题图：本地执行或验证未通过，未计作完成。",
-                "output": "本地执行或验证未通过，未计作完成。",
-                "output_zh": "本地执行或验证未通过，未计作完成。",
+                "workResult": "内容生产与正式题图: Waiting",
+                "workResult_zh": "内容生产与正式题图：等待计划时间或前置阶段完成。",
+                "output": "等待计划时间或前置阶段完成。",
+                "output_zh": "等待计划时间或前置阶段完成。",
                 "next": "Follow the local schedule.",
                 "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
                 "metrics": [
@@ -708,7 +760,33 @@
                   {
                     "label": "actual-end",
                     "label_zh": "实际结束",
-                    "value": "15:22:41"
+                    "value": "—"
+                  }
+                ],
+                "artifacts": [],
+                "evidence": []
+              },
+              "deadline-check": {
+                "task": "deadline-check",
+                "status": "Completed",
+                "input": "按已验证的本地任务依赖执行。",
+                "input_zh": "按已验证的本地任务依赖执行。",
+                "workResult": "超时检查与恢复: Completed",
+                "workResult_zh": "超时检查与恢复：本地结果已通过验证。",
+                "output": "本地结果已通过验证。",
+                "output_zh": "本地结果已通过验证。",
+                "next": "Follow the local schedule.",
+                "next_zh": "后续阶段按原计划时间及前置验证结果执行。",
+                "metrics": [
+                  {
+                    "label": "actual-start",
+                    "label_zh": "实际开始",
+                    "value": "17:00:01"
+                  },
+                  {
+                    "label": "actual-end",
+                    "label_zh": "实际结束",
+                    "value": "17:00:02"
                   }
                 ],
                 "artifacts": [],
