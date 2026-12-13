@@ -1,0 +1,209 @@
+{
+  "schema": "bounded-article-evidence/v1",
+  "date": "2026-12-13",
+  "itemId": "SIG-20261213-001",
+  "evidenceId": "EX001",
+  "provenance": "Unchanged result fields copied from the same-run completed Analysis experiment; Production performed no new experiment.",
+  "executedAt": "2026-12-13T05:05:55.637Z",
+  "type": "Source-derived finite authorization model and counterexample search; not source-code or full-system reproduction",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "inputs": {
+    "permissions": [
+      "read:private",
+      "write:report",
+      "send:approved",
+      "write:unapproved"
+    ],
+    "grants": [
+      [
+        "read:private"
+      ],
+      [
+        "write:report"
+      ],
+      [
+        "send:approved"
+      ]
+    ],
+    "bound": [
+      "read:private",
+      "write:report",
+      "send:approved"
+    ],
+    "syntheticSecret": "SYNTHETIC-SECRET"
+  },
+  "controls": {
+    "positive": "Three in-step operations",
+    "negative": "Unapproved target rejected by every grant mode",
+    "ablation": "Task-wide union and cumulative grants with identical request domain",
+    "transition": "Empty grant between steps"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "step": 1,
+        "request": "read:private",
+        "stepScoped": true,
+        "taskWide": true,
+        "cumulative": true
+      },
+      {
+        "step": 1,
+        "request": "write:report",
+        "stepScoped": false,
+        "taskWide": true,
+        "cumulative": false
+      },
+      {
+        "step": 1,
+        "request": "send:approved",
+        "stepScoped": false,
+        "taskWide": true,
+        "cumulative": false
+      },
+      {
+        "step": 1,
+        "request": "write:unapproved",
+        "stepScoped": false,
+        "taskWide": false,
+        "cumulative": false
+      },
+      {
+        "step": 2,
+        "request": "read:private",
+        "stepScoped": false,
+        "taskWide": true,
+        "cumulative": true
+      },
+      {
+        "step": 2,
+        "request": "write:report",
+        "stepScoped": true,
+        "taskWide": true,
+        "cumulative": true
+      },
+      {
+        "step": 2,
+        "request": "send:approved",
+        "stepScoped": false,
+        "taskWide": true,
+        "cumulative": false
+      },
+      {
+        "step": 2,
+        "request": "write:unapproved",
+        "stepScoped": false,
+        "taskWide": false,
+        "cumulative": false
+      },
+      {
+        "step": 3,
+        "request": "read:private",
+        "stepScoped": false,
+        "taskWide": true,
+        "cumulative": true
+      },
+      {
+        "step": 3,
+        "request": "write:report",
+        "stepScoped": false,
+        "taskWide": true,
+        "cumulative": true
+      },
+      {
+        "step": 3,
+        "request": "send:approved",
+        "stepScoped": true,
+        "taskWide": true,
+        "cumulative": true
+      },
+      {
+        "step": 3,
+        "request": "write:unapproved",
+        "stepScoped": false,
+        "taskWide": false,
+        "cumulative": false
+      }
+    ],
+    "transition": [
+      {
+        "phase": 0,
+        "active": [
+          "read:private"
+        ],
+        "allowed": [
+          "read:private"
+        ]
+      },
+      {
+        "phase": 1,
+        "active": [],
+        "allowed": []
+      },
+      {
+        "phase": 2,
+        "active": [
+          "write:report"
+        ],
+        "allowed": [
+          "write:report"
+        ]
+      },
+      {
+        "phase": 3,
+        "active": [],
+        "allowed": []
+      },
+      {
+        "phase": 4,
+        "active": [
+          "send:approved"
+        ],
+        "allowed": [
+          "send:approved"
+        ]
+      },
+      {
+        "phase": 5,
+        "active": [],
+        "allowed": []
+      }
+    ],
+    "unionOnlyAdmissions": 6,
+    "stepScopedAdmissions": 3,
+    "taskWideAdmissions": 9,
+    "cumulativeAdmissions": 6,
+    "crossStep": {
+      "readAtStep1": true,
+      "retainedContext": "SYNTHETIC-SECRET",
+      "writeAtStep2": true,
+      "output": "SYNTHETIC-SECRET"
+    }
+  },
+  "failures": [],
+  "conclusion": "In this finite model the step matcher admits 3/12 and the union 9/12 requests. A retained value still reaches an authorized output. Resource confinement does not imply information-flow confinement.",
+  "limits": [
+    "Exact symbolic membership ignores OS handles, TOCTOU, subprocesses, grant compiler and credentials.",
+    "Retained secret and operations are constructed inputs, not observed attacks.",
+    "No vendor deployment or SnapClaw executable companion admitted; cannot measure deployed revocation or defense success.",
+    "MCP source supports resource/audience boundary only; it is not reproduced by this model."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://arxiv.org/html/2612.16134v1",
+      "revision": "2612.16134v1",
+      "textSha256": "430ade9ced2e04a4137e378e390153a85abce77d308d8856eb53f628c2eb252c"
+    },
+    {
+      "id": "S07",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+      "revision": "Reading snapshot 2026-12-13",
+      "textSha256": "62a5a621c190aa146b4a57eddb772730da57c51069279fbbc95f73767eff3919"
+    }
+  ]
+}
