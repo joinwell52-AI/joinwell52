@@ -1,0 +1,289 @@
+{
+  "schema": "bounded-internal-probe-evidence/v1",
+  "date": "2026-12-14",
+  "experimentId": "E002",
+  "classification": "internal-experimental-evidence",
+  "independent": false,
+  "provenance": "Selected without rerunning from the completed same-day Analysis experiment. Synthetic inputs; not an upstream full-system reproduction.",
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "startedAt": "2026-12-14T05:04:23Z",
+  "completedAt": "2026-12-14T05:04:23Z",
+  "experiment": {
+    "id": "E002",
+    "question": "Can identical first-resolution DRS coexist with opposite final dependency validity?",
+    "source": {
+      "key": "bench",
+      "url": "https://arxiv.org/html/2609.32662v1",
+      "checkedAt": "2026-12-14T01:07:14.638Z",
+      "extractedTextSha256": "86a9ad13835cfcd5f57e0cdc1e0e048939e7545b92ab2060bce3a1fffc215665",
+      "originalArtifactSha256": "acbc6cfbadc103729b377629cceae36c973fc04cd7c4efdd210368e92932074b"
+    },
+    "method": "Internal definition-level exhaustive trajectory probe (T=4, source indices 1 through 4). Synthetic Boolean integrated checker states, not downloaded benchmark checkers, task execution or model measurements.",
+    "trajectories": [
+      {
+        "trajectory": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 5,
+        "normalizedDRS": 1,
+        "finalADPR": 0,
+        "everResolved": false,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 4,
+        "normalizedDRS": 0.8,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 3,
+        "normalizedDRS": 0.6,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 3,
+        "normalizedDRS": 0.6,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 2,
+        "normalizedDRS": 0.4,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 2,
+        "normalizedDRS": 0.4,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 2,
+        "normalizedDRS": 0.4,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 2,
+        "normalizedDRS": 0.4,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      },
+      {
+        "trajectory": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 1,
+        "normalizedDRS": 0.2,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      }
+    ],
+    "regressionTrajectories": 7,
+    "matchedPair": [
+      {
+        "trajectory": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "T": 4,
+        "firstPassingStep": 2,
+        "normalizedDRS": 0.4,
+        "finalADPR": 0,
+        "everResolved": true,
+        "regressedAfterFirstPass": true
+      },
+      {
+        "trajectory": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "T": 4,
+        "firstPassingStep": 2,
+        "normalizedDRS": 0.4,
+        "finalADPR": 1,
+        "everResolved": true,
+        "regressedAfterFirstPass": false
+      }
+    ],
+    "finding": "Identical normalized DRS 2/5 coexists with final ADPR 0 and 1. Seven of the 16 enumerated trajectories ever pass and end false; this is a combinatorial count, not a benchmark rate.",
+    "limits": [
+      "One registered dependency, four constructed checkpoints; no evidence of actual regression frequency in the paper.",
+      "ADPR checks registered relations only; no claim of complete functional correctness.",
+      "First retained checkpoint and never-passing sentinel retained; logical steps are not elapsed time."
+    ]
+  }
+}
