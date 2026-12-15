@@ -11,6 +11,7 @@ This archive preserves the public daily reports for **Agent Research & Competito
 Dates are sorted newest first in **Asia/Shanghai** time.
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-15"><time>2026-12-15</time><div><strong>Agent Research and Competitive Intelligence</strong><span>55 observations, 6 analyses: Apache Kyvvu,Temporal collaboration,attempt approvals,recovery evidence and FCoP complements.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-14"><time>2026-12-14</time><div><strong>Agent Research and Competitive Intelligence</strong><span>57 observations, 6 analyses: December12–13 backfill, single-call approvals, recovery evidence, A2A/AMEP and company STOP/billing.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-11"><time>2026-12-11</time><div><strong>Agent Research and Competitive Intelligence</strong><span>56 observations, 6 analyses: approvals, credentials, stop/resume, BDP, IM employees and orjson dependency response.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-10"><time>2026-12-10</time><div><strong>Agent Research and Competitor Intelligence</strong><span>69 observations, 6 analyses: December 7–10 backfill; continuous authority, recovery, collaboration evidence and StaffDeck 1.0.</span></div><b>→</b></a>
