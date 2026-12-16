@@ -11,6 +11,7 @@ outline: false
 日期按 **Asia/Shanghai** 倒序排列。点击日期进入当天完整报告与原始公开来源。
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-16"><time>2026-12-16</time><div><strong>Agent 核心研究与竞品动态</strong><span>50组观察、6组分析：A2A未知结果、MCP事件、凭证边界与数字员工恢复。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-15"><time>2026-12-15</time><div><strong>Agent 核心研究与竞品动态</strong><span>55组观察、6组分析：Kyvvu Apache、Temporal协作、单次审批、恢复证据与FCoP互补协议。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-14"><time>2026-12-14</time><div><strong>Agent 核心研究与竞品动态</strong><span>57组观察、6组分析：补查12—13日；单次审批、证据恢复、A2A/AMEP与企业停止、订阅计费。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-11"><time>2026-12-11</time><div><strong>Agent 核心研究与竞品动态</strong><span>56组观察、6组分析：审批与凭证、停止与恢复、BDP协议对照、IM数字员工及orjson依赖事件。</span></div><b>→</b></a>
