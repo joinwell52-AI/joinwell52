@@ -1,0 +1,145 @@
+{
+  "schema": "article-recovery-probe/v1",
+  "date": "2026-12-16",
+  "source": "Same-date Analysis EXP-002; selected verbatim experiment and environment, no rerun in Production",
+  "environment": {
+    "python": "3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "dependencies": "Python standard library only"
+  },
+  "experiment": {
+    "id": "EXP-002",
+    "status": "Completed",
+    "kind": "source-derived isolated function probe",
+    "sourceVersion": {
+      "sha256": "25542daa16e954e5a2e20d112b2043339f83818ea5ed5b1e9ed521ca33885730",
+      "originalUrl": "https://raw.githubusercontent.com/camel-ai/camel/master/camel/societies/workforce/workforce.py",
+      "commit": "unresolved; content-addressed same-run snapshot only",
+      "function": "_apply_recovery_strategy",
+      "lines": [
+        1828,
+        2030
+      ],
+      "extractedSha256": "a4ae49ed7925274c1b329abcd280db90f2d3f31fcadbf94a2803cb84d5f09117"
+    },
+    "cases": [
+      {
+        "name": "same twice",
+        "responses": [
+          "old",
+          "old"
+        ],
+        "children": 2,
+        "strategy": "reassign",
+        "selectorCalls": 2,
+        "posts": [
+          {
+            "taskId": "T1",
+            "worker": "old"
+          }
+        ],
+        "assignees": {
+          "T1": "old"
+        },
+        "taskContent": "bounded probe\n\nNote: Previous worker old had quality issues. Needs different approach.",
+        "return": false,
+        "error": null
+      },
+      {
+        "name": "second differs",
+        "responses": [
+          "old",
+          "new"
+        ],
+        "children": 2,
+        "strategy": "reassign",
+        "selectorCalls": 2,
+        "posts": [
+          {
+            "taskId": "T1",
+            "worker": "new"
+          }
+        ],
+        "assignees": {
+          "T1": "new"
+        },
+        "taskContent": "bounded probe\n\nNote: Previous worker old had quality issues. Needs different approach.",
+        "return": false,
+        "error": null
+      },
+      {
+        "name": "first differs",
+        "responses": [
+          "new"
+        ],
+        "children": 2,
+        "strategy": "reassign",
+        "selectorCalls": 1,
+        "posts": [
+          {
+            "taskId": "T1",
+            "worker": "new"
+          }
+        ],
+        "assignees": {
+          "T1": "new"
+        },
+        "taskContent": "bounded probe",
+        "return": false,
+        "error": null
+      },
+      {
+        "name": "single child",
+        "responses": [
+          "old"
+        ],
+        "children": 1,
+        "strategy": "reassign",
+        "selectorCalls": 1,
+        "posts": [
+          {
+            "taskId": "T1",
+            "worker": "old"
+          }
+        ],
+        "assignees": {
+          "T1": "old"
+        },
+        "taskContent": "bounded probe",
+        "return": false,
+        "error": null
+      },
+      {
+        "name": "retry control",
+        "responses": [],
+        "children": 2,
+        "strategy": "retry",
+        "selectorCalls": 0,
+        "posts": [
+          {
+            "taskId": "T1",
+            "worker": "old"
+          }
+        ],
+        "assignees": {},
+        "taskContent": "bounded probe",
+        "return": false,
+        "error": null
+      },
+      {
+        "name": "exception control",
+        "responses": [],
+        "children": 2,
+        "strategy": "reassign",
+        "selectorCalls": 1,
+        "posts": [],
+        "assignees": {},
+        "taskContent": "bounded probe",
+        "return": null,
+        "error": "RuntimeError: injected selector failure"
+      }
+    ],
+    "interpretation": "Under the explicit same-worker collaborator response twice, the actual isolated method posts to old and returns False. Different-worker controls route to new. Selector exceptions propagate. This disproves a method-local unconditional different-worker postcondition, not whole-system recovery efficacy.",
+    "limits": "Source-derived isolated function probe, not CAMEL installation, live coordinator behavior or full-system reproduction. Snapshot bytes pinned by SHA-256; commit unresolved in Reading."
+  }
+}
