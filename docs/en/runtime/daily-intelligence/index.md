@@ -11,6 +11,7 @@ This archive preserves the public daily reports for **Agent Research & Competito
 Dates are sorted newest first in **Asia/Shanghai** time.
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-17"><time>2026-12-17</time><div><strong>Agent research and competitive intelligence</strong><span>35 observations,6 analyses: recovery proofs,Code Mode,MCP Apps and evaluation coverage.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-16"><time>2026-12-16</time><div><strong>Agent research and competitive intelligence</strong><span>50 observations,6 analyses: A2A unknowns,MCP events,credential boundaries and employee recovery.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-15"><time>2026-12-15</time><div><strong>Agent Research and Competitive Intelligence</strong><span>55 observations, 6 analyses: Apache Kyvvu,Temporal collaboration,attempt approvals,recovery evidence and FCoP complements.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-14"><time>2026-12-14</time><div><strong>Agent Research and Competitive Intelligence</strong><span>57 observations, 6 analyses: December12–13 backfill, single-call approvals, recovery evidence, A2A/AMEP and company STOP/billing.</span></div><b>→</b></a>
