@@ -11,6 +11,7 @@ edition: "research-center"
 language: "en"
 lifecycle: "Published"
 publication_authorized: true
+pageClass: "wxbr-field-guide"
 lang: "en"
 ---
 
@@ -44,13 +45,13 @@ For a first connection or an additional account, follow the QR code example. If 
 
 In the “我的笔记” (My Notes) conversation, enter “连接到微信，新的个人” (Connect to WeChat, new personal connection). The assistant offers a link to open the QR authorization page and waits for phone authorization.
 
-[![Desktop recording: opening a personal WeChat connection from My Notes.](/assets/weixin-bridge-field-guide/connect-from-thread.png)](/assets/weixin-bridge-field-guide/connect-from-thread.png)
+[![Desktop recording: opening a personal WeChat connection from My Notes.](/assets/weixin-bridge-field-guide/display/connect-from-thread.png)](/assets/weixin-bridge-field-guide/connect-from-thread.png)
 
 *Desktop recording: opening a personal WeChat connection from My Notes.*
 
 Open the authorization page on the computer, scan it with the WeChat account you want to connect, and confirm on your phone. Scan the code shown on your own computer.
 
-[![New-account authorization page. The example code is for illustration.](/assets/weixin-bridge-field-guide/authorize-qr.png)](/assets/weixin-bridge-field-guide/authorize-qr.png)
+[![New-account authorization page. The example code is for illustration.](/assets/weixin-bridge-field-guide/display/authorize-qr.png)](/assets/weixin-bridge-field-guide/authorize-qr.png)
 
 *New-account authorization page. The example code is for illustration.*
 
@@ -60,7 +61,7 @@ In the target conversation, enter “连接到微信” (Connect to WeChat). In 
 
 Check the account’s display name and status, then tell the assistant which line and account to use. The example selects “个人线路，用老朱同志” (personal line, use the account named Lao Zhu). Choose your own account from the list.
 
-[![Desktop recording: choosing an online account and a personal line.](/assets/weixin-bridge-field-guide/select-online-account.png)](/assets/weixin-bridge-field-guide/select-online-account.png)
+[![Desktop recording: choosing an online account and a personal line.](/assets/weixin-bridge-field-guide/display/select-online-account.png)](/assets/weixin-bridge-field-guide/select-online-account.png)
 
 *Desktop recording: choosing an online account and a personal line.*
 
@@ -68,7 +69,7 @@ Check the account’s display name and status, then tell the assistant which lin
 
 After authorizing or selecting the account, follow the prompts to register the personal line. Check the account, chat and status. The screenshot shows the current Codex chat as registered and online.
 
-[![Desktop: confirming that the personal line is online.](/assets/weixin-bridge-field-guide/registered-line.png)](/assets/weixin-bridge-field-guide/registered-line.png)
+[![Desktop: confirming that the personal line is online.](/assets/weixin-bridge-field-guide/display/registered-line.png)](/assets/weixin-bridge-field-guide/registered-line.png)
 
 *Desktop: confirming that the personal line is online.*
 
@@ -80,7 +81,7 @@ Open the authorized Weixin Bridge conversation in ClawBot. For your first connec
 
 In a second demonstration with an authorized account, line 2, “电子表格” (Spreadsheets), was selected. To return to line 4, “日常动态” (Daily Updates), send `选4`. Wait for the switch confirmation before sending “你好”. Use the numbers shown in your own list.
 
-[![WeChat: switching from Spreadsheets to Daily Updates.](/assets/weixin-bridge-field-guide/switch-line.png)](/assets/weixin-bridge-field-guide/switch-line.png)
+[![WeChat: switching from Spreadsheets to Daily Updates.](/assets/weixin-bridge-field-guide/display/switch-line.png)](/assets/weixin-bridge-field-guide/switch-line.png)
 
 *WeChat: switching from Spreadsheets to Daily Updates.*
 
@@ -88,11 +89,11 @@ In a second demonstration with an authorized account, line 2, “电子表格”
 
 The Daily Updates conversation on the computer produced a reply, and WeChat received the same content. “小桥正在处理” means the bridge is still working. Wait for the complete answer to verify the round trip.
 
-[![Desktop: the original conversation produced a reply.](/assets/weixin-bridge-field-guide/desktop-reply.png)](/assets/weixin-bridge-field-guide/desktop-reply.png)
+[![Desktop: the original conversation produced a reply.](/assets/weixin-bridge-field-guide/display/desktop-reply.png)](/assets/weixin-bridge-field-guide/desktop-reply.png)
 
 *Desktop: the original conversation produced a reply.*
 
-[![WeChat: the same line returned the complete answer.](/assets/weixin-bridge-field-guide/wechat-reply.png)](/assets/weixin-bridge-field-guide/wechat-reply.png)
+[![WeChat: the same line returned the complete answer.](/assets/weixin-bridge-field-guide/display/wechat-reply.png)](/assets/weixin-bridge-field-guide/wechat-reply.png)
 
 *WeChat: the same line returned the complete answer.*
 
@@ -104,7 +105,7 @@ The screenshots show excerpts from two actual connection flows. Scan only a code
 
 Once connected, send the quoted commands directly in the bridge conversation. Send “成员” (Members) to list who is in the room, including AI assistants in a collaboration room.
 
-[![WeChat recording: the Weixin Bridge command guide.](/assets/weixin-bridge-field-guide/command-guide.png)](/assets/weixin-bridge-field-guide/command-guide.png)
+[![WeChat recording: the Weixin Bridge command guide.](/assets/weixin-bridge-field-guide/display/command-guide.png)](/assets/weixin-bridge-field-guide/command-guide.png)
 
 *WeChat recording: the Weixin Bridge command guide.*
 
@@ -131,7 +132,7 @@ Send an attachment to your personal line and say “保存到我的文件” (Sa
 
 Put personal drafts in your own folder. An administrator can separately authorize a read-only folder for team policies, templates and product documents. Before rolling it out, use two test accounts to check what each account can see.
 
-[![Personal folders: illustration above, test-account screenshot below.](/assets/weixin-bridge-field-guide/personal-files.jpg)](/assets/weixin-bridge-field-guide/personal-files.jpg)
+[![Personal folders: illustration above, test-account screenshot below.](/assets/weixin-bridge-field-guide/display/personal-files.jpg)](/assets/weixin-bridge-field-guide/personal-files.jpg)
 
 *Personal folders: illustration above, test-account screenshot below.*
 
@@ -143,7 +144,7 @@ One WeChat account can connect to multiple authorized chats. Send “线路” a
 
 I suggest naming the lines after the work itself, such as Writing, Document Review or Software Development. In a few weeks you are more likely to remember where you revised the draft than which model you selected.
 
-[![Workbench: three example lines, with Product Review selected.](/assets/weixin-bridge-field-guide/workspace-lines.jpg)](/assets/weixin-bridge-field-guide/workspace-lines.jpg)
+[![Workbench: three example lines, with Product Review selected.](/assets/weixin-bridge-field-guide/display/workspace-lines.jpg)](/assets/weixin-bridge-field-guide/workspace-lines.jpg)
 
 *Workbench: three example lines, with Product Review selected.*
 
@@ -157,7 +158,7 @@ The first approach surfaces different views. The second is better suited to prod
 
 Collaboration rooms are separate rooms in ClawBot. An existing native WeChat group cannot be used directly as one. A mention determines who answers, while the other room members can still see the conversation.
 
-[![Collaboration room with example names for the test members and assistants.](/assets/weixin-bridge-field-guide/collaboration-room.jpg)](/assets/weixin-bridge-field-guide/collaboration-room.jpg)
+[![Collaboration room with example names for the test members and assistants.](/assets/weixin-bridge-field-guide/display/collaboration-room.jpg)](/assets/weixin-bridge-field-guide/collaboration-room.jpg)
 
 *Collaboration room with example names for the test members and assistants.*
 
@@ -165,7 +166,7 @@ Collaboration rooms are separate rooms in ClawBot. An existing native WeChat gro
 
 Send “AI能力” in the room to see which assistants are available and which tools and models they use. The screenshot lists four assistants and their models first, then shows capabilities such as image recognition, spreadsheet analysis, returning files and group prompts.
 
-[![WeChat recording: the assistants and capabilities in the current room.](/assets/weixin-bridge-field-guide/assistant-capabilities.png)](/assets/weixin-bridge-field-guide/assistant-capabilities.png)
+[![WeChat recording: the assistants and capabilities in the current room.](/assets/weixin-bridge-field-guide/display/assistant-capabilities.png)](/assets/weixin-bridge-field-guide/assistant-capabilities.png)
 
 *WeChat recording: the assistants and capabilities in the current room.*
 
@@ -175,7 +176,7 @@ Send “AI能力详情” for examples and command formats. Available capabiliti
 
 When you request “@协作”, WeChat first displays the division of work. In this example, Xiaoqiao coordinated and synthesized, Zhuzhu proposed a plan, Xiake AI checked risks and assumptions, and Yan Xiaom independently checked facts and figures and offered an alternative.
 
-[![WeChat recording: work assignments above and the results of the status command below.](/assets/weixin-bridge-field-guide/collaboration-status.png)](/assets/weixin-bridge-field-guide/collaboration-status.png)
+[![WeChat recording: work assignments above and the results of the status command below.](/assets/weixin-bridge-field-guide/display/collaboration-status.png)](/assets/weixin-bridge-field-guide/collaboration-status.png)
 
 *WeChat recording: work assignments above and the results of the status command below.*
 
@@ -191,7 +192,7 @@ The check found a detail that could change the conclusion. Nanjing’s published
 
 The final article gave branches four things to look for: stable rental renewals, payments coming in normally, profit per vehicle, and records of orders lost because no vehicle was available. The calculator also specified using a factor of 1 for actual payouts.
 
-[![Final ride-hailing report displayed in a 390-pixel-wide browser.](/assets/weixin-bridge-field-guide/collaboration-result.jpg)](/assets/weixin-bridge-field-guide/collaboration-result.jpg)
+[![Final ride-hailing report displayed in a 390-pixel-wide browser.](/assets/weixin-bridge-field-guide/display/collaboration-result.jpg)](/assets/weixin-bridge-field-guide/collaboration-result.jpg)
 
 *Final ride-hailing report displayed in a 390-pixel-wide browser.*
 
@@ -227,17 +228,17 @@ I like this because it gives later work consistent inputs. First check that the 
 
 ### After changing “First Draft” to “Revised Draft”
 
-[![Before submission: the project name is Weixin Bridge Trial, First Draft.](/assets/weixin-bridge-field-guide/jipage-before.png)](/assets/weixin-bridge-field-guide/jipage-before.png)
+[![Before submission: the project name is Weixin Bridge Trial, First Draft.](/assets/weixin-bridge-field-guide/display/jipage-before.png)](/assets/weixin-bridge-field-guide/jipage-before.png)
 
 *Before submission: the project name is Weixin Bridge Trial, First Draft.*
 
-[![After submission: the confirmation page shows Weixin Bridge Trial, Revised Draft.](/assets/weixin-bridge-field-guide/jipage-after.png)](/assets/weixin-bridge-field-guide/jipage-after.png)
+[![After submission: the confirmation page shows Weixin Bridge Trial, Revised Draft.](/assets/weixin-bridge-field-guide/display/jipage-after.png)](/assets/weixin-bridge-field-guide/jipage-after.png)
 
 *After submission: the confirmation page shows Weixin Bridge Trial, Revised Draft.*
 
 **View the original Jipage overview**
 
-[![Jipage feature illustration and screenshots before and after submission.](/assets/weixin-bridge-field-guide/jipage-overview.jpg)](/assets/weixin-bridge-field-guide/jipage-overview.jpg)
+[![Jipage feature illustration and screenshots before and after submission.](/assets/weixin-bridge-field-guide/display/jipage-overview.jpg)](/assets/weixin-bridge-field-guide/jipage-overview.jpg)
 
 *Jipage feature illustration and screenshots before and after submission.*
 
@@ -253,7 +254,7 @@ The form instructions also suggest a follow-up: after saving, return to the same
 
 The screenshots below come from the phone and link to the enlarged originals. The example link’s access code is hidden.
 
-[![WeChat: the Business Register link and notes on what to enter.](/assets/weixin-bridge-field-guide/business-form-message.png)](/assets/weixin-bridge-field-guide/business-form-message.png)
+[![WeChat: the Business Register link and notes on what to enter.](/assets/weixin-bridge-field-guide/display/business-form-message.png)](/assets/weixin-bridge-field-guide/business-form-message.png)
 
 *WeChat: the Business Register link and notes on what to enter.*
 
@@ -261,11 +262,11 @@ The screenshots below come from the phone and link to the enlarged originals. Th
 
 Enter the registration date, customer name and phone number, then choose the type and status. The link at the top opens the list of earlier records.
 
-[![Top of the form: customer information and status.](/assets/weixin-bridge-field-guide/business-form-header.png)](/assets/weixin-bridge-field-guide/business-form-header.png)
+[![Top of the form: customer information and status.](/assets/weixin-bridge-field-guide/display/business-form-header.png)](/assets/weixin-bridge-field-guide/business-form-header.png)
 
 *Top of the form: customer information and status.*
 
-[![Bottom of the form: add items, enter notes and save.](/assets/weixin-bridge-field-guide/business-form-lines.png)](/assets/weixin-bridge-field-guide/business-form-lines.png)
+[![Bottom of the form: add items, enter notes and save.](/assets/weixin-bridge-field-guide/display/business-form-lines.png)](/assets/weixin-bridge-field-guide/business-form-lines.png)
 
 *Bottom of the form: add items, enter notes and save.*
 
@@ -307,13 +308,13 @@ A fixed domain provides a stable address. The computer and services still have t
 
 Organizations can define roles, responsibilities, tools, permissions, procedures, deliverables and acceptance criteria, then assemble a digital workforce for their own processes.
 
-[![CodeFlowMu v3.1.26 task window. Open the full-size screenshot to see the WeChat controls.](/assets/weixin-bridge-field-guide/codeflowmu-full.png)](/assets/weixin-bridge-field-guide/codeflowmu-full.png)
+[![CodeFlowMu v3.1.26 task window. Open the full-size screenshot to see the WeChat controls.](/assets/weixin-bridge-field-guide/display/codeflowmu-full.png)](/assets/weixin-bridge-field-guide/codeflowmu-full.png)
 
 *CodeFlowMu v3.1.26 task window. Open the full-size screenshot to see the WeChat controls.*
 
 **Enlarged detail: the WeChat panel at the top right**
 
-[![Select an account, add a binding, view the latest turn, or refresh the list.](/assets/weixin-bridge-field-guide/codeflowmu-panel-detail.png)](/assets/weixin-bridge-field-guide/codeflowmu-panel-detail.png)
+[![Select an account, add a binding, view the latest turn, or refresh the list.](/assets/weixin-bridge-field-guide/display/codeflowmu-panel-detail.png)](/assets/weixin-bridge-field-guide/codeflowmu-panel-detail.png)
 
 *Select an account, add a binding, view the latest turn, or refresh the list.*
 
@@ -332,3 +333,26 @@ Organizations can define roles, responsibilities, tools, permissions, procedures
 [CodeFlowMu task integration guide](https://github.com/joinwell52-AI/weixin-bridge/blob/HEAD/docs/codeflowmu-host.md)
 
 Updated December 18, 2026. Interface screenshots are from actual use, with test data in some examples. The cover and illustrations in the composite images were AI-generated.
+
+<style>
+.wxbr-field-guide .vp-doc p:has(> a > img), .wxbr-field-guide .vp-doc p:has(> img) {
+  margin: 1.5rem auto .55rem;
+  text-align: center;
+}
+.wxbr-field-guide .vp-doc p:has(> a > img) + p:has(> em:only-child) {
+  margin: 0 auto 1.6rem;
+  text-align: center;
+  font-size: .87rem;
+  color: var(--vp-c-text-2);
+}
+.wxbr-field-guide .vp-doc img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  outline: 1px solid var(--vp-c-divider);
+}
+.wxbr-field-guide .vp-doc p > img[src*="/assets/covers/"] {
+  width: min(100%, 760px);
+}
+</style>

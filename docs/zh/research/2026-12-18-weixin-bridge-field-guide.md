@@ -11,6 +11,7 @@ edition: "research-center"
 language: "zh-CN"
 lifecycle: "Published"
 publication_authorized: true
+pageClass: "wxbr-field-guide"
 lang: "zh-CN"
 ---
 
@@ -44,13 +45,13 @@ lang: "zh-CN"
 
 在「我的笔记」对话里输入「连接到微信，新的个人」。AI 给出「打开微信扫码授权页面」的入口，等待手机授权。
 
-[![在同一段 AI 对话中，从「我的笔记」到创建个人微信连接，等待扫码授权](/assets/weixin-bridge-field-guide/connect-from-thread.png)](/assets/weixin-bridge-field-guide/connect-from-thread.png)
+[![在同一段 AI 对话中，从「我的笔记」到创建个人微信连接，等待扫码授权](/assets/weixin-bridge-field-guide/display/connect-from-thread.png)](/assets/weixin-bridge-field-guide/connect-from-thread.png)
 
 *电脑端实录 · 从「我的笔记」到发起个人微信连接，点击图片可放大*
 
 在电脑上打开授权页面，用要接入的微信扫一扫，再在手机上确认。请扫描自己电脑上的二维码。
 
-[![新账号的扫码页实录 · 示例码请勿扫描](/assets/weixin-bridge-field-guide/authorize-qr.png)](/assets/weixin-bridge-field-guide/authorize-qr.png)
+[![新账号的扫码页实录 · 示例码请勿扫描](/assets/weixin-bridge-field-guide/display/authorize-qr.png)](/assets/weixin-bridge-field-guide/authorize-qr.png)
 
 *新账号的扫码页实录 · 示例码请勿扫描*
 
@@ -60,7 +61,7 @@ lang: "zh-CN"
 
 核对账号称呼和状态，再告诉 AI 要用哪条线路、哪个账号。图中选择的是「个人线路，用老朱同志」。实际操作时，换成列表里自己的账号称呼即可。
 
-[![电脑端列出三个在线微信账号，用户选择个人线路及对应账号](/assets/weixin-bridge-field-guide/select-online-account.png)](/assets/weixin-bridge-field-guide/select-online-account.png)
+[![电脑端列出三个在线微信账号，用户选择个人线路及对应账号](/assets/weixin-bridge-field-guide/display/select-online-account.png)](/assets/weixin-bridge-field-guide/select-online-account.png)
 
 *电脑端实录 · 选择已有在线账号，指定个人线路*
 
@@ -68,7 +69,7 @@ lang: "zh-CN"
 
 完成授权或选好已有账号后，按提示完成个人线路登记。核对显示的账号、聊天和状态。下图显示「当前 Codex 聊天」和「已注册 / 在线」。
 
-[![电脑端 · 确认个人聊天线路在线](/assets/weixin-bridge-field-guide/registered-line.png)](/assets/weixin-bridge-field-guide/registered-line.png)
+[![电脑端 · 确认个人聊天线路在线](/assets/weixin-bridge-field-guide/display/registered-line.png)](/assets/weixin-bridge-field-guide/registered-line.png)
 
 *电脑端 · 确认个人聊天线路在线*
 
@@ -80,7 +81,7 @@ lang: "zh-CN"
 
 另一组已授权账号的演示中，原来选中的是第 2 项「电子表格」。要回到第 4 项「日常动态」，就在微信回复 `选4`。等到「已切换到」的提示，再发「你好」。你的列表顺序可能不同，按实际编号选择。
 
-[![微信端 · 从「电子表格」切到「日常动态」](/assets/weixin-bridge-field-guide/switch-line.png)](/assets/weixin-bridge-field-guide/switch-line.png)
+[![微信端 · 从「电子表格」切到「日常动态」](/assets/weixin-bridge-field-guide/display/switch-line.png)](/assets/weixin-bridge-field-guide/switch-line.png)
 
 *微信端 · 从「电子表格」切到「日常动态」*
 
@@ -88,11 +89,11 @@ lang: "zh-CN"
 
 电脑上的「日常动态」对话出现了回复，微信里也收到了相同的内容。看到「小桥正在处理」时还要再等一下，等到完整答复出现，才算验证了这次往返。
 
-[![电脑端 · 原对话生成了回复](/assets/weixin-bridge-field-guide/desktop-reply.png)](/assets/weixin-bridge-field-guide/desktop-reply.png)
+[![电脑端 · 原对话生成了回复](/assets/weixin-bridge-field-guide/display/desktop-reply.png)](/assets/weixin-bridge-field-guide/desktop-reply.png)
 
 *电脑端 · 原对话生成了回复*
 
-[![微信端 · 同一条线路返回完整答复](/assets/weixin-bridge-field-guide/wechat-reply.png)](/assets/weixin-bridge-field-guide/wechat-reply.png)
+[![微信端 · 同一条线路返回完整答复](/assets/weixin-bridge-field-guide/display/wechat-reply.png)](/assets/weixin-bridge-field-guide/wechat-reply.png)
 
 *微信端 · 同一条线路返回完整答复*
 
@@ -104,7 +105,7 @@ lang: "zh-CN"
 
 接通后，在微信桥会话里直接发送引号里的文字即可。例如，想知道谁在这个房间里，发「成员」就能查看成员名单，在群聊中还能看到 AI 助手。
 
-[![微信桥使用说明，包含常用入口、切换线路、群聊提问、群里看图和读文件、新建群聊](/assets/weixin-bridge-field-guide/command-guide.png)](/assets/weixin-bridge-field-guide/command-guide.png)
+[![微信桥使用说明，包含常用入口、切换线路、群聊提问、群里看图和读文件、新建群聊](/assets/weixin-bridge-field-guide/display/command-guide.png)](/assets/weixin-bridge-field-guide/command-guide.png)
 
 *微信端实录 · 微信桥使用说明，点击图片可放大*
 
@@ -134,7 +135,7 @@ lang: "zh-CN"
 
 个人草稿放在自己的文件夹。对于团队共用的制度、模板和产品说明，管理员可以另外授权只读文件夹，成员按权限查看和下载。团队上线前，建议用两个测试账号互相核对文件可见范围。
 
-[![个人文件夹 · 上半幅为示意图，下半幅为测试账号截图](/assets/weixin-bridge-field-guide/personal-files.jpg)](/assets/weixin-bridge-field-guide/personal-files.jpg)
+[![个人文件夹 · 上半幅为示意图，下半幅为测试账号截图](/assets/weixin-bridge-field-guide/display/personal-files.jpg)](/assets/weixin-bridge-field-guide/personal-files.jpg)
 
 *个人文件夹 · 上半幅为示意图，下半幅为测试账号截图*
 
@@ -146,7 +147,7 @@ lang: "zh-CN"
 
 我的建议是按工作内容命名，比如「写作」「资料核对」「软件开发」。几周之后，你更容易想起上次在哪里改稿，未必记得当时选了哪个模型。
 
-[![工作台 · 三条示例线路，当前选中「产品评测」](/assets/weixin-bridge-field-guide/workspace-lines.jpg)](/assets/weixin-bridge-field-guide/workspace-lines.jpg)
+[![工作台 · 三条示例线路，当前选中「产品评测」](/assets/weixin-bridge-field-guide/display/workspace-lines.jpg)](/assets/weixin-bridge-field-guide/workspace-lines.jpg)
 
 *工作台 · 三条示例线路，当前选中「产品评测」*
 
@@ -160,7 +161,7 @@ lang: "zh-CN"
 
 要注意两点。群聊通过 ClawBot 中的独立房间实现，不能直接把现有原生微信群当成协作房间。群里点名只决定谁回答，房间里的其他成员也能看到内容。
 
-[![协作房间 · 测试成员与助手使用示例名称](/assets/weixin-bridge-field-guide/collaboration-room.jpg)](/assets/weixin-bridge-field-guide/collaboration-room.jpg)
+[![协作房间 · 测试成员与助手使用示例名称](/assets/weixin-bridge-field-guide/display/collaboration-room.jpg)](/assets/weixin-bridge-field-guide/collaboration-room.jpg)
 
 *协作房间 · 测试成员与助手使用示例名称*
 
@@ -168,7 +169,7 @@ lang: "zh-CN"
 
 在协作房间里发「AI能力」，就能看到群里有哪些助手、各自接入了什么工具和模型。下图中，四位助手的名字和模型列在最上方，往下还能看到图片识别、表格分析、文件回传等功能，以及群聊提问方式。
 
-[![微信端发送 AI能力 后，显示四位助手、对应的宿主与模型、AI 功能、微信桥功能和群聊用法](/assets/weixin-bridge-field-guide/assistant-capabilities.png)](/assets/weixin-bridge-field-guide/assistant-capabilities.png)
+[![微信端发送 AI能力 后，显示四位助手、对应的宿主与模型、AI 功能、微信桥功能和群聊用法](/assets/weixin-bridge-field-guide/display/assistant-capabilities.png)](/assets/weixin-bridge-field-guide/assistant-capabilities.png)
 
 *微信端实录 · 发送「AI能力」查看当前房间的助手和功能*
 
@@ -178,7 +179,7 @@ lang: "zh-CN"
 
 用「@协作」提出任务，微信里会先显示分工。这次由小桥主持并汇总，朱朱助手提出方案，侠客ai检查风险和前提，严小M独立核对事实与数字，并给出备选方案。
 
-[![微信协作开始时列出四位助手的分工，发送协作状态后显示处理中、已提交和队列等待](/assets/weixin-bridge-field-guide/collaboration-status.png)](/assets/weixin-bridge-field-guide/collaboration-status.png)
+[![微信协作开始时列出四位助手的分工，发送协作状态后显示处理中、已提交和队列等待](/assets/weixin-bridge-field-guide/display/collaboration-status.png)](/assets/weixin-bridge-field-guide/collaboration-status.png)
 
 *微信端实录 · 上方是任务分工，下方是发送「协作状态」后看到的进度*
 
@@ -194,7 +195,7 @@ lang: "zh-CN"
 
 最后，文章给门店留下四个判断条件——续租稳定、回款正常、单车盈利，还有因缺车而丢单的记录。计算器也写明，用到账金额时把系数设为 1。
 
-[![协作成品 · 网约车报告在 390 像素宽的浏览器中的实际页面](/assets/weixin-bridge-field-guide/collaboration-result.jpg)](/assets/weixin-bridge-field-guide/collaboration-result.jpg)
+[![协作成品 · 网约车报告在 390 像素宽的浏览器中的实际页面](/assets/weixin-bridge-field-guide/display/collaboration-result.jpg)](/assets/weixin-bridge-field-guide/collaboration-result.jpg)
 
 *协作成品 · 网约车报告在 390 像素宽的浏览器中的实际页面*
 
@@ -230,17 +231,17 @@ lang: "zh-CN"
 
 ### 把「初稿」改为「修订稿」之后
 
-[![提交前 · 项目名为「微信桥体验初稿」](/assets/weixin-bridge-field-guide/jipage-before.png)](/assets/weixin-bridge-field-guide/jipage-before.png)
+[![提交前 · 项目名为「微信桥体验初稿」](/assets/weixin-bridge-field-guide/display/jipage-before.png)](/assets/weixin-bridge-field-guide/jipage-before.png)
 
 *提交前 · 项目名为「微信桥体验初稿」*
 
-[![提交后 · 确认页面显示「微信桥体验修订稿」](/assets/weixin-bridge-field-guide/jipage-after.png)](/assets/weixin-bridge-field-guide/jipage-after.png)
+[![提交后 · 确认页面显示「微信桥体验修订稿」](/assets/weixin-bridge-field-guide/display/jipage-after.png)](/assets/weixin-bridge-field-guide/jipage-after.png)
 
 *提交后 · 确认页面显示「微信桥体验修订稿」*
 
 **查看原版即页长图**
 
-[![即页 · 功能示意与提交前后截图合辑](/assets/weixin-bridge-field-guide/jipage-overview.jpg)](/assets/weixin-bridge-field-guide/jipage-overview.jpg)
+[![即页 · 功能示意与提交前后截图合辑](/assets/weixin-bridge-field-guide/display/jipage-overview.jpg)](/assets/weixin-bridge-field-guide/jipage-overview.jpg)
 
 *即页 · 功能示意与提交前后截图合辑*
 
@@ -256,7 +257,7 @@ lang: "zh-CN"
 
 下方展示的是手机实录，图片可点开放大。示例链接的访问码已隐藏。
 
-[![微信会话 · 业务登记表入口和填写说明](/assets/weixin-bridge-field-guide/business-form-message.png)](/assets/weixin-bridge-field-guide/business-form-message.png)
+[![微信会话 · 业务登记表入口和填写说明](/assets/weixin-bridge-field-guide/display/business-form-message.png)](/assets/weixin-bridge-field-guide/business-form-message.png)
 
 *微信会话 · 业务登记表入口和填写说明*
 
@@ -264,11 +265,11 @@ lang: "zh-CN"
 
 打开表单，先填写登记日期、客户姓名和联系电话，再选择业务类型和办理状态。要查之前的业务，可以从页面顶部进入「查看记录列表」。
 
-[![表单上半页 · 登记客户信息和办理状态](/assets/weixin-bridge-field-guide/business-form-header.png)](/assets/weixin-bridge-field-guide/business-form-header.png)
+[![表单上半页 · 登记客户信息和办理状态](/assets/weixin-bridge-field-guide/display/business-form-header.png)](/assets/weixin-bridge-field-guide/business-form-header.png)
 
 *表单上半页 · 登记客户信息和办理状态*
 
-[![表单下半页 · 增加明细、填写说明并保存](/assets/weixin-bridge-field-guide/business-form-lines.png)](/assets/weixin-bridge-field-guide/business-form-lines.png)
+[![表单下半页 · 增加明细、填写说明并保存](/assets/weixin-bridge-field-guide/display/business-form-lines.png)](/assets/weixin-bridge-field-guide/business-form-lines.png)
 
 *表单下半页 · 增加明细、填写说明并保存*
 
@@ -310,13 +311,13 @@ lang: "zh-CN"
 
 企业可以根据业务需要，为AI配置岗位、职责、工具和权限，制定工作流程、交付要求和验收标准，组建自己的数字员工团队。
 
-[![码流 CodeFlowMu V3.1.26 任务窗口，右上为微信账号选择、添加绑定和查看最近一轮的操作入口](/assets/weixin-bridge-field-guide/codeflowmu-full.png)](/assets/weixin-bridge-field-guide/codeflowmu-full.png)
+[![码流 CodeFlowMu V3.1.26 任务窗口，右上为微信账号选择、添加绑定和查看最近一轮的操作入口](/assets/weixin-bridge-field-guide/display/codeflowmu-full.png)](/assets/weixin-bridge-field-guide/codeflowmu-full.png)
 
 *码流 CodeFlowMu V3.1.26 · 任务窗口全景，点击查看原图*
 
 右上角「微信」面板 · 局部放大
 
-[![微信面板，选择账号、添加绑定、查看最近一轮、刷新名单](/assets/weixin-bridge-field-guide/codeflowmu-panel-detail.png)](/assets/weixin-bridge-field-guide/codeflowmu-panel-detail.png)
+[![微信面板，选择账号、添加绑定、查看最近一轮、刷新名单](/assets/weixin-bridge-field-guide/display/codeflowmu-panel-detail.png)](/assets/weixin-bridge-field-guide/codeflowmu-panel-detail.png)
 
 ### 在码流里组建团队，在微信里交办工作
 
@@ -333,3 +334,26 @@ lang: "zh-CN"
 [CodeFlowMu 任务接入指南 ↗](https://github.com/joinwell52-AI/weixin-bridge/blob/HEAD/docs/codeflowmu-host.md)
 
 2026 年 12 月 18 日更新。操作界面来自实录，部分使用测试数据。封面及合辑中的插画由 AI 生成。
+
+<style>
+.wxbr-field-guide .vp-doc p:has(> a > img), .wxbr-field-guide .vp-doc p:has(> img) {
+  margin: 1.5rem auto .55rem;
+  text-align: center;
+}
+.wxbr-field-guide .vp-doc p:has(> a > img) + p:has(> em:only-child) {
+  margin: 0 auto 1.6rem;
+  text-align: center;
+  font-size: .87rem;
+  color: var(--vp-c-text-2);
+}
+.wxbr-field-guide .vp-doc img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  outline: 1px solid var(--vp-c-divider);
+}
+.wxbr-field-guide .vp-doc p > img[src*="/assets/covers/"] {
+  width: min(100%, 760px);
+}
+</style>
