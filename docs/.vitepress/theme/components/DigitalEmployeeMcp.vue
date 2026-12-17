@@ -80,7 +80,8 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
         <a :href="`${codexmm}/releases/latest/download/CodexMM-Launcher-Setup.exe`">{{ zh ? '下载 Windows 安装包' : 'Download for Windows' }}</a>
         <a :href="zh ? `${codexmm}/blob/main/docs/guide.zh-CN.md` : codexmm">{{ zh ? '安装说明' : 'Installation guide' }}</a>
         <a :href="codexmm">{{ zh ? '开源仓库' : 'Source code' }}</a>
-        <a :href="zh ? 'https://joinwell52-ai.github.io/CodexMM/' : 'https://joinwell52-ai.github.io/CodexMM/en.html'">{{ zh ? '图文实测' : 'Illustrated field report' }}</a>
+        <!-- Same origin, separate Pages site. Let the browser bypass VitePress routing. -->
+        <a target="_self" :href="zh ? 'https://joinwell52-ai.github.io/CodexMM/' : 'https://joinwell52-ai.github.io/CodexMM/en.html'">{{ zh ? '图文实测' : 'Illustrated field report' }}</a>
       </div>
     </article>
   </section>
