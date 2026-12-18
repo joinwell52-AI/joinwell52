@@ -42,13 +42,13 @@ MCP 的全称是 **Model Context Protocol，模型上下文协议**。它给 AI 
 
 ## Claude、ChatGPT 和 Google Antigravity 是怎样用上电脑的？
 
-**Anthropic** 有两个相隔一个月的发布日期。2024 年 10 月 22 日，Claude 的电脑操作能力开放公测。模型可以根据屏幕画面决定下一步，由开发者接入的工具去操作界面。11 月 25 日，Anthropic 才公布 MCP。前一次解决了 AI 怎样使用眼前的软件，后一次让工具有了跨工作台复用的接法。今天的 Claude Cowork 已经能结合使用连接器、浏览器和桌面应用。[电脑操作公测](https://www.anthropic.com/news/3-5-models-and-computer-use) · [MCP 发布公告](https://www.anthropic.com/news/model-context-protocol) · [Cowork 说明](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)
+**Anthropic** 有两个相隔一个月的发布日期。2024 年 10 月 22 日，Claude 的电脑操作能力开放公测。模型可以根据屏幕画面决定下一步，由开发者接入的工具去操作界面。11 月 25 日，Anthropic 才公布 MCP。前一次解决了 AI 怎样使用眼前的软件，后一次让工具有了跨工作台复用的接法。今天的 Claude Cowork 已经能结合使用连接器、浏览器和桌面应用。[Cowork 说明](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)
 
-**OpenAI** 在 2025 年 1 月推出 Operator 预览版，让 AI 在自己的浏览器里访问网站、填写表单。5 月，开发者可以通过 Responses API 接入远程 MCP 服务。7 月推出的 ChatGPT agent 又有了一台能运行浏览器和终端的虚拟电脑。如今在支持电脑操作的 ChatGPT 桌面环境中，用户也可以授权它使用本机应用。同样一句“帮我打开这份文件”，要看文件是在 AI 的虚拟电脑里，还是在用户自己的电脑上。[Operator](https://openai.com/index/introducing-operator/) · [远程 MCP 支持](https://openai.com/index/new-tools-and-features-in-the-responses-api/) · [ChatGPT agent](https://openai.com/index/introducing-chatgpt-agent/) · [桌面端说明](https://learn.chatgpt.com/docs/computer-use)
+**OpenAI** 在 2025 年 1 月推出 Operator 预览版，让 AI 在自己的浏览器里访问网站、填写表单。5 月，开发者可以通过 Responses API 接入远程 MCP 服务。7 月推出的 ChatGPT agent 又有了一台能运行浏览器和终端的虚拟电脑。如今在支持电脑操作的 ChatGPT 桌面环境中，用户也可以授权它使用本机应用。同样一句“帮我打开这份文件”，要看文件是在 AI 的虚拟电脑里，还是在用户自己的电脑上。[桌面端说明](https://learn.chatgpt.com/docs/computer-use)
 
-**Google** 在 2025 年 5 月公布了 Gemini 开发工具包对 MCP 的支持，同年 11 月亮相的 Antigravity 已经能使用浏览器。至于它究竟用什么来操作网页，Google 的文档写得很具体。在 Antigravity 命令行版中，`/browser` 通过 **Chrome DevTools MCP** 操作本机 Chrome。个人账号的桌面应用则在逐步提供内置浏览器。[Gemini 开发工具包公告](https://developers.googleblog.com/google-ai-studio-native-code-generation-agentic-tools-upgrade/) · [Antigravity 首发公告](https://antigravity.google/blog/introducing-google-antigravity/) · [浏览器文档](https://antigravity.google/docs/browser/)
+**Google** 在 2025 年 5 月公布了 Gemini 开发工具包对 MCP 的支持，同年 11 月亮相的 Antigravity 已经能使用浏览器。至于它究竟用什么来操作网页，Google 的文档写得很具体。在 Antigravity 命令行版中，`/browser` 通过 **Chrome DevTools MCP** 操作本机 Chrome。个人账号的桌面应用则在逐步提供内置浏览器。[浏览器文档](https://antigravity.google/docs/browser/)
 
-最近多出来的是操作**原生桌面应用**的能力。2026 年 12 月 3 日，TestingCatalog 在 Antigravity 的 Insiders 预览版里，实际用它操作了 Mac 自带的“提醒事项”。这次实测能确认的是该预览版在 Mac 上做到了什么。Google 的浏览器文档说明了 Chrome 用的是哪种 MCP，桌面预览所用的底层驱动仍待公开说明。Cua 官方另有把 Cua Driver 作为 MCP 服务接入 Antigravity 的配置说明，用户可以用它给工作台增加桌面操作能力。[预览版实测](https://www.testingcatalog.com/google-prepares-computer-use-for-antigravity-on-macos/) · [Cua Driver 接入说明](https://cua.ai/docs/cua-driver/guides/gemini)
+最近多出来的是操作**原生桌面应用**的能力。2026 年 12 月 3 日，TestingCatalog 在 Antigravity 的 Insiders 预览版里，实际用它操作了 Mac 自带的“提醒事项”。这次实测能确认的是该预览版在 Mac 上做到了什么。Google 的浏览器文档说明了 Chrome 用的是哪种 MCP，桌面预览所用的底层驱动仍待公开说明。Cua 官方另有把 Cua Driver 作为 MCP 服务接入 Antigravity 的配置说明，用户可以用它给工作台增加桌面操作能力。
 
 ### 想用其他模型，也可以继续使用 Codex
 
