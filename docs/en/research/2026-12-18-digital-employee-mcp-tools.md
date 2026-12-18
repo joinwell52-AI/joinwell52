@@ -92,15 +92,15 @@ If supplier B sends a photo of the quote, an image-capable model may read it wit
 
 With the Windows client, browser and files connected, the AI can check contracts and compare prices. Yet a colleague assigned the work in WeChat, may need to correct the return time, and must scan a login QR code with a phone. There is another possible problem: four purchase forms may each be correct while collectively exceeding their shared budget. We encountered these four needs in different workflows and developed a general-purpose MCP tool for each. The same needs can arise in many industries.
 
-### Weixin Bridge: keeping a late reply attached to the right task
+### Weixin Bridge: connecting WeChat to AI
 
-An operator asks the AI to check A17, then remembers the contract number and sends another message on WeChat. Weixin Bridge connects an authorized WeChat conversation to a workspace so the operator can assign work, provide additional material and receive replies in the same place.
+Weixin Bridge connects WeChat to an AI workspace on the computer. From their phone, an operator can assign work to a digital employee, provide additional material, receive results and continue an existing conversation. For example, after asking the AI to check A17, they might remember the contract number and send it in the original WeChat conversation.
 
 We tested a delayed reply on a real phone. The WeChat conversation had switched from CodeFlowMu back to Codex when a message from the previous task arrived. On the phone it was still labeled “Task 16.” That little number matters to someone coordinating several vehicles. By the time one reply arrives, the operator may already be asking about another car. [Phone acceptance record](https://github.com/joinwell52-AI/weixin-bridge/blob/6a8b8e6b97d307e6b9d108ebdf646003ba883de6/docs/acceptance.md#L33-L35)
 
-### Instant Page: correcting just the one field that is wrong
+### Instant Page: turning natural language into visible tables and forms
 
-The driver said Friday at 5 p.m. at the west branch. Suppose the prefilled time is 07:00. The operator only needs to change 7 to 17. Instant Page can generate a confirmation form that Weixin Bridge delivers to the phone. The operator edits the time, keeps the west branch and submits. The AI can read the modified values. The same tool can present several quotes in a table for human review.
+Instant Page lets AI turn natural-language work requirements into visible, editable and submittable forms or result tables on demand. From the driver's message “Friday at 5 p.m., return to the west branch,” the AI can generate an extension confirmation form that Weixin Bridge delivers to the phone, with separate fields for time and branch. If the prefilled time is 07:00, the operator changes it to 17:00, keeps the west branch and submits. The AI can read the modified values. The same tool can present several quotes in a table for human review.
 
 In a real-phone acceptance check, we modified two fields and read both changed values back from the original binding. In the rental example, the confirmation form records the driver's requested extension. The new return time takes effect once the branch agrees and the rental system updates the contract. [Instant Page](https://github.com/joinwell52-AI/instant-page-mcp) · [Form acceptance record](https://github.com/joinwell52-AI/weixin-bridge/blob/6a8b8e6b97d307e6b9d108ebdf646003ba883de6/docs/acceptance.md#L79-L81)
 
