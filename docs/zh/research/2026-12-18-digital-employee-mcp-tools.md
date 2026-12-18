@@ -110,11 +110,11 @@ Windows-MCP、Playwright、Filesystem、Chrome DevTools 和 GitHub MCP 这五项
 
 怎样知道这一步做成了？在项目的电脑微信示例里，要看到电脑端重新出现会话列表。交给下一班的是一台已经能工作的值班机，验收自然要验到电脑这一头。[AQR 项目与设备说明](https://github.com/joinwell52-AI/AQR-D)
 
-### 界痕 BoundaryXP，四张单要放在一起看
+### 界痕 BoundaryXP，让任务文本更容易计算和比较
 
-换一件与续租无关的事。车队整备批了 5,000 元，轮胎报 1,800 元，保养报 1,600 元，内饰修复报 1,200 元，运输报 800 元。每张单都填得对，费用加起来却是 5,400 元。最后一位经办人只看得到自己那张 800 元的运输单，很难知道前面已经报了 4,600 元。
+界痕 BoundaryXP 的用途，是提高自然语言任务文本的可计算性与边界检查效率。它通过 7+1 方法，把任务里的要求和相互关系整理成带有原文依据、可以计算和比较的表示，以数学方法核对任务方案与约束之间的关系。遇到共享预算、设备占用、禁止动作或先后顺序等要求，就有了可以重复核对的计算依据。
 
-界痕用“7+1”整理原任务，把输入、交付、允许的动作、责任、资源、依据、完成条件和禁止事项说清，再用明确的约束检查拆分后的计划。如果四笔费用共用同一笔预算，它会算出超出的 400 元，并留下原文依据供人复核。如果材料没交代运输费算在哪笔预算下，就把这条缺失的信息指出来。添预算还是改方案，负责人有了数再定。[界痕中文介绍](https://github.com/joinwell52-AI/BoundaryXP/blob/main/README.zh-CN.md)
+换一件与续租无关的事。车队整备批了 5,000 元，轮胎报 1,800 元，保养报 1,600 元，内饰修复报 1,200 元，运输报 800 元。把任务文本中的资源上限和四个子任务的费用提取出来，如果它们共用同一笔预算，便可直接计算 **1,800 + 1,600 + 1,200 + 800 = 5,400 元，超出 400 元**。如果材料没交代运输费算在哪笔预算下，界痕就把这条缺失的信息指出来。通过同一套方法，数字员工可以检查各项任务要求及组合后的边界，并追溯计算依据。添预算还是改方案，负责人有了数再定。[界痕中文介绍](https://github.com/joinwell52-AI/BoundaryXP/blob/main/README.zh-CN.md)
 
 回到 A17。晚班结束时，如果续租还在等审批，合作车行也只报了价，交班表上写两行就够了。
 
@@ -143,7 +143,7 @@ Windows-MCP、Playwright、Filesystem、Chrome DevTools 和 GitHub MCP 这五项
 | 9. [微信桥 WXBR](https://github.com/joinwell52-AI/weixin-bridge) · [登记名 `weixin-bridge`](https://registry.modelcontextprotocol.io/?q=io.github.joinwell52-AI%2Fweixin-bridge) | 在微信里派活、补材料、收回复 | 补发合同编号，保留回复对应的任务。 |
 | 10. [即页 IPM](https://github.com/joinwell52-AI/instant-page-mcp) · [登记名 `instant-page-mcp`](https://registry.modelcontextprotocol.io/?q=io.github.joinwell52-AI%2Finstant-page-mcp) | 生成可提交的表单或可核对的结果页 | 改还车时间、确认门店，提交后读回最终值。 |
 | 11. [自动扫码助手 AQR](https://github.com/joinwell52-AI/AQR-D) · [登记名 `aqr`](https://registry.modelcontextprotocol.io/?q=io.github.joinwell52-AI%2Faqr) | 用已授权的安卓设备衔接扫码 | 值班机扫码登录后，核对电脑端是否恢复会话列表。 |
-| 12. [界痕 BoundaryXP（BXP）](https://github.com/joinwell52-AI/BoundaryXP/blob/main/README.zh-CN.md) · [登记名 `boundaryxp`](https://registry.modelcontextprotocol.io/?q=io.github.joinwell52-AI%2Fboundaryxp) | 核对多项安排是否共用并超出约束 | 把四项整备报价合计，与同一笔 5,000 元预算核对。 |
+| 12. [界痕 BoundaryXP（BXP）](https://github.com/joinwell52-AI/BoundaryXP/blob/main/README.zh-CN.md) · [登记名 `boundaryxp`](https://registry.modelcontextprotocol.io/?q=io.github.joinwell52-AI%2Fboundaryxp) | 将自然语言任务要求转成可计算、可比较的约束 | 把四项整备报价合计，与同一笔 5,000 元预算核对。 |
 
 给数字员工配工位，可以先挑一项每天都要做的工作，让它从接到需求走到记录交付。看看它能否从正确的系统取得资料，能否把需要确认的事项交给相应的人，最后能否留下下一班用得上的工作记录。把这趟工作跑通，才能知道这个岗位真正需要哪些工具，再把方法沉淀为可复用的岗位工作包。
 
