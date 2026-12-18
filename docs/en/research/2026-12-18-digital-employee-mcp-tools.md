@@ -24,7 +24,9 @@ lang: "en"
 
 Give a new colleague a Windows computer and the right accounts, and they can look up an order in business software or find a contract in a shared folder. A digital employee may explain every step perfectly. But if you still have to open each application and copy the order number for it, the work remains in your hands.
 
-**Model Context Protocol (MCP)** gives AI workspaces a shared way to connect to external tools. A database, knowledge base or search service can expose a service that several compatible workspaces can reuse. Which tools should we choose? Let's start with a Windows computer, see how an AI employee can use existing software, and find out what else it needs to finish a job.
+**Model Context Protocol (MCP)** gives AI workspaces a shared way to connect to external tools. A database, knowledge base or search service can expose a service that several compatible workspaces can reuse.
+
+Start with three practical questions. Which applications does the digital employee use every day? What must it deliver? How should it proceed when a person needs to confirm something? Starting with a Windows workstation, this article introduces twelve MCP tool candidates and illustrates what each can do through concrete examples.
 
 One job can take you through several applications. The original order lives in a Windows client, today's schedule is on a website, and the result needs to go into the Excel workbook tomorrow's shift will use. An older system may offer only a graphical interface. Another may expose an API that retrieves the record directly. What matters to the next shift is that the workbook contains results verified against the original order.
 
@@ -32,7 +34,7 @@ One job can take you through several applications. The original order lives in a
 
 One MCP service can offer several distinct capabilities. A file service might expose **tools** to list directories, read a file and save changes. It can also provide **resources**, such as a document at a known address, and **prompts**, such as a reusable checklist. Each service offers the capabilities relevant to its purpose.
 
-The model, the AI workspace and the tool service each have a part to play. The workspace's MCP client obtains a list of available tools, their descriptions and required parameters. The model chooses a tool to suit the task, the workspace sends a request under the applicable permissions, and the service returns a result or error. The protocol calls those operations `tools/list` and `tools/call`. This explains why a tool installed on your computer may be unavailable in the current conversation. Check whether the workspace is connected, whether the operation appears in its tool list, and whether the account has permission.
+The model, the AI workspace and the tool service each have a part to play. The workspace's MCP client obtains a list of available tools, their descriptions and required parameters. Ask it to check the status of order 1234, and the model can select a query tool and supply the order number. The workspace sends a request under the applicable permissions, and the service returns a record or error. The protocol calls those operations `tools/list` and `tools/call`. If a tool installed on your computer is unavailable in the current conversation, check the connection, tool list and account permissions.
 
 ![How an MCP request travels between the AI workspace, tool service and business system](/assets/digital-employee-mcp-tools-20261218/mcp-flow.en.png)
 
@@ -76,13 +78,13 @@ As of December 18, 2026, Cua lists Windows 10, 11 and Server, macOS 14 and later
 
 The contract may live in a web portal while the handover sheet sits in a shared directory. **Playwright MCP** can search the portal by contract number and navigate pages. **Filesystem MCP** can locate the handover sheet and read or write authorized files. For Excel cells and formulas, we can use OfficeCLI, described below. A workspace with appropriate native file access can use it directly. And if the rental system exposes an authorized API, a contract number may retrieve the record without navigating a page.
 
-**An empty list of replacement vehicles is particularly difficult to hand over.** If there really are no cars, the operator needs to phone a partner. If the west branch's query timed out, someone needs to investigate. CodeFlowMu is the digital employee workspace we are developing to organize role-based tasks, tools and work records. We keep Chrome DevTools MCP in it so that we can inspect whether the request went out and what error the server returned. If the same fault keeps occurring, technical colleagues can use GitHub MCP to find the issue and its fix. The branch still needs to repeat the query on its deployed version to establish that the problem is resolved.
+**An empty list of replacement vehicles is particularly difficult to hand over.** If there really are no cars, the operator needs to phone a partner. If the west branch's query timed out, someone needs to investigate. CodeFlowMu, the digital employee workspace we are developing, includes Chrome DevTools MCP so that we can inspect whether the request went out and what error the server returned. If the same fault keeps occurring, technical colleagues can use GitHub MCP to find the issue and its fix. The branch still needs to repeat the query on its deployed version to establish that the problem is resolved.
 
-We have installed Windows-MCP, Playwright, Filesystem, Chrome DevTools and GitHub MCP in CodeFlowMu. For a branch dispatcher, I would start with a single genuine delivery order and ask the AI to put the verified order number and time into the handover sheet. Running that job reveals whether the role needs desktop control, browser control or file access. The two debugging tools will be used more frequently by the technical colleagues maintaining the systems.
+We are developing CodeFlowMu as a general-purpose digital employee generator, enabling AI to take role-specific tasks, use tools, deliver work and leave records. We have installed Windows-MCP, Playwright, Filesystem, Chrome DevTools and GitHub MCP in our workspace. For a branch dispatcher, start with a single genuine delivery order and ask the AI to put the verified order number and time into the handover sheet. Running that job reveals whether the role needs desktop control, browser control or file access. The two debugging tools are particularly useful for the technical colleagues maintaining the systems.
 
 ### Which replacement vehicle quote is cheaper?
 
-Suppose we need a vehicle of the same class for three days. Supplier A charges ¥180 per day including pickup and delivery. Supplier B charges ¥160 per day plus a one-time ¥100 pickup and delivery fee. All other conditions are equal, including tax. B is ¥20 cheaper per day, but for three days A costs **¥540** and B **¥580**. At five days, both cost ¥900.
+Suppose we need a vehicle of the same class for three days. Supplier A charges ¥180 per day including pickup and delivery. Supplier B charges ¥160 per day plus a one-time ¥100 pickup and delivery fee. All other conditions are equal, including tax. Which quote would you choose? B is ¥20 cheaper per day, but for three days A costs **¥540** and B **¥580**. At five days, both cost ¥900.
 
 An Excel workbook with editable rental days is particularly useful here. OfficeCLI is a command-line tool for editing Word, Excel and PowerPoint files and includes an MCP server. Ask it to separate the daily rate, rental days and one-time charge, then add a total-price formula. Next time, a colleague can change one cell to compare the quotes.
 
@@ -92,6 +94,8 @@ If supplier B sends a photo of the quote, an image-capable model may read it wit
 
 With the Windows client, browser and files connected, the AI can check contracts and compare prices. Yet a colleague assigned the work in WeChat, may need to correct the return time, and must scan a login QR code with a phone. There is another possible problem: four purchase forms may each be correct while collectively exceeding their shared budget. We encountered these four needs in different workflows and developed a general-purpose MCP tool for each. The same needs can arise in many industries.
 
+![Official logos and capabilities of Weixin Bridge, Instant Page, AQR and BoundaryXP](/assets/digital-employee-mcp-tools-20261218/four-tools-logos.en.png)
+
 ### Weixin Bridge: connecting WeChat to AI
 
 Weixin Bridge connects WeChat to an AI workspace on the computer. From their phone, an operator can assign work to a digital employee, provide additional material, receive results and continue an existing conversation. For example, after asking the AI to check A17, they might remember the contract number and send it in the original WeChat conversation.
@@ -100,11 +104,11 @@ We tested a delayed reply on a real phone. The WeChat conversation had switched 
 
 ### Instant Page: turning natural language into visible tables and forms
 
-Instant Page lets AI turn natural-language work requirements into visible, editable and submittable forms or result tables on demand. From the driver's message “Friday at 5 p.m., return to the west branch,” the AI can generate an extension confirmation form that Weixin Bridge delivers to the phone, with separate fields for time and branch. If the prefilled time is 07:00, the operator changes it to 17:00, keeps the west branch and submits. The AI can read the modified values. The same tool can present several quotes in a table for human review.
+Instant Page lets AI turn natural-language work requirements into visible, editable and submittable forms or result tables on demand. The AI can choose fields, options and validation rules for each task. From the driver's message “Friday at 5 p.m., return to the west branch,” the AI can generate an extension confirmation form that Weixin Bridge delivers to the phone, with separate fields for time and branch. If the prefilled time is 07:00, the operator changes it to 17:00, keeps the west branch and submits. The AI can read the modified values. The same tool can present several quotes in a table for human review.
 
 In a real-phone acceptance check, we modified two fields and read both changed values back from the original binding. In the rental example, the confirmation form records the driver's requested extension. The new return time takes effect once the branch agrees and the rental system updates the contract.
 
-### AQR: connecting the computer to the authorized phone
+### AQR: letting a phone handle QR codes displayed on a computer
 
 The branch PC has signed out of WeChat and displays a QR code. A desktop tool can open the login screen, but the next step happens in the phone app. AQR addresses this cross-device step. In supported Windows environments, a compatible authorized Android phone connects over USB and scans the code according to its configuration. If the account owner needs to confirm a prompt, they do so personally.
 
@@ -112,11 +116,11 @@ How do we know it worked? The desktop WeChat example in the project checks for t
 
 ### BoundaryXP: making task descriptions easier to compute and compare
 
-BoundaryXP aims to make natural-language tasks more computationally tractable and improve the efficiency of boundary checks. Its 7+1 method organizes task requirements and their relationships into a computable, comparable representation with references to the original wording. Mathematical checks can then examine how proposed work relates to shared budgets, equipment occupancy, prohibited actions or event ordering.
+BoundaryXP aims to make natural-language tasks more computationally tractable and improve the efficiency of boundary checks. Its 7+1 method organizes inputs, deliverables, actions, responsibilities, resources, governing evidence, completion conditions and prohibitions into a linked representation with references to the original text. Budgets can be summed, file scopes compared as sets, and work sequences checked for cycles. These mathematical representations provide a repeatable way to compute and compare requirements for parent tasks and their subtasks.
 
 Consider a separate fleet maintenance job with a ¥5,000 budget. Tires cost ¥1,800, servicing ¥1,600, interior repairs ¥1,200 and transportation ¥800. Extract the resource limit and the four expenses from the task text. Assuming they share the same budget, the calculation is straightforward: **¥1,800 + ¥1,600 + ¥1,200 + ¥800 = ¥5,400, exceeding the limit by ¥400.** If the documents leave transportation's budget allocation unspecified, BoundaryXP identifies that missing information. Digital employees can use the same method to check individual requirements and combined task boundaries, and trace the basis for the calculation. An authorized person can then decide whether to change the budget or plan.
 
-Back to A17. If the extension is still awaiting approval and the partner has only quoted a price when the evening shift ends, two lines in the handover sheet will do.
+For example, a rental handover record can use two summary lines to describe what is known and what remains to be done, with the relevant contract, reservation and quote records attached.
 
 > A17 requests return to the west branch on Friday at 17:00. Original contract due tonight at 18:00. Extension pending confirmation.
 >
@@ -145,6 +149,6 @@ The following table is organized around the software used in daily work. Windows
 | 11. [AQR](https://github.com/joinwell52-AI/AQR-D) (`aqr`) | QR scanning with an authorized Android device | Check that the PC's conversation list returns after login. |
 | 12. [BoundaryXP (BXP)](https://github.com/joinwell52-AI/BoundaryXP) (`boundaryxp`) | Turn natural-language task requirements into computable, comparable constraints | Check all four maintenance quotes against the same ¥5,000 budget. |
 
-When setting up a digital employee's workstation, start with one everyday job and follow it from the incoming request to the handover record. Can the AI obtain information from the right systems, bring questions requiring confirmation to the right person, and leave records the next shift can actually use? A completed run tells you which tools this role needs and gives you a starting point for a reusable role-specific work package.
+When setting up a digital employee's workstation, start with one everyday job and follow it from the incoming request to the delivered work. Can the AI obtain information from the right systems, use tools to perform the actual operations required by the role, and bring questions requiring confirmation to the right person? Read back the files and business records it leaves to see whether the next shift can continue. By validating tasks, selecting tools and organizing the working method, we can turn an individual job into a reusable role-specific work package.
 
 Research repository: [joinwell52-AI/joinwell52](https://github.com/joinwell52-AI/joinwell52)
