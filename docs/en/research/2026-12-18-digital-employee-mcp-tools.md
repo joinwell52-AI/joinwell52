@@ -30,9 +30,9 @@ One job can take you through several applications. The original order lives in a
 
 ## What exactly are we connecting to AI?
 
-One MCP service can offer several distinct capabilities. A file service might expose **tools** to list directories, read a file and save changes. It can also provide **resources**, such as a document at a known address, and **prompts**, such as a reusable checklist. Each service offers the capabilities relevant to its purpose. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+One MCP service can offer several distinct capabilities. A file service might expose **tools** to list directories, read a file and save changes. It can also provide **resources**, such as a document at a known address, and **prompts**, such as a reusable checklist. Each service offers the capabilities relevant to its purpose.
 
-The model, the AI workspace and the tool service each have a part to play. The workspace's MCP client obtains a list of available tools, their descriptions and required parameters. The model chooses a tool to suit the task, the workspace sends a request under the applicable permissions, and the service returns a result or error. The protocol calls those operations `tools/list` and `tools/call`. This explains why a tool installed on your computer may be unavailable in the current conversation. Check whether the workspace is connected, whether the operation appears in its tool list, and whether the account has permission. [MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+The model, the AI workspace and the tool service each have a part to play. The workspace's MCP client obtains a list of available tools, their descriptions and required parameters. The model chooses a tool to suit the task, the workspace sends a request under the applicable permissions, and the service returns a result or error. The protocol calls those operations `tools/list` and `tools/call`. This explains why a tool installed on your computer may be unavailable in the current conversation. Check whether the workspace is connected, whether the operation appears in its tool list, and whether the account has permission.
 
 ![How an MCP request travels between the AI workspace, tool service and business system](/assets/digital-employee-mcp-tools-20261218/mcp-flow.en.png)
 
@@ -60,7 +60,7 @@ On December 17, we connected DeepSeek V4.1 Flash through CodexMM and exported an
 
 Start with the **official MCP Registry**. It catalogs servers, their registered names, publishers, versions and installation sources. Common package types include JavaScript's npm, Python's PyPI, .NET's NuGet, Rust's Cargo, OCI container images, and MCPB bundles for compatible clients. [MCP Registry](https://registry.modelcontextprotocol.io/) · [Supported package types](https://modelcontextprotocol.io/registry/package-types)
 
-Some services require no local installation. A configuration using `stdio` typically tells the workspace to launch a local program and communicate over standard input and output. A remote MCP server generally provides a URL and an authorization process, commonly using **Streamable HTTP**. Find out whether the tool runs locally or remotely, what operating system it requires, and which account it needs. [Local and remote architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Remote servers](https://modelcontextprotocol.io/registry/remote-servers)
+Some services require no local installation. A configuration using `stdio` typically tells the workspace to launch a local program and communicate over standard input and output. A remote MCP server generally provides a URL and an authorization process, commonly using **Streamable HTTP**. Find out whether the tool runs locally or remotely, what operating system it requires, and which account it needs. [Remote servers](https://modelcontextprotocol.io/registry/remote-servers)
 
 ## Setting up a Windows workstation for a rental branch
 
