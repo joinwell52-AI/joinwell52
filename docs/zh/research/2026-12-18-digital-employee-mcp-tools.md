@@ -50,6 +50,12 @@ MCP 的全称是 **Model Context Protocol，模型上下文协议**。它给 AI 
 
 最近多出来的是操作**原生桌面应用**的能力。2026 年 12 月 3 日，TestingCatalog 在 Antigravity 的 Insiders 预览版里，实际用它操作了 Mac 自带的“提醒事项”。这次实测能确认的是该预览版在 Mac 上做到了什么。Google 的浏览器文档说明了 Chrome 用的是哪种 MCP，桌面预览所用的底层驱动仍待公开说明。Cua 官方另有把 Cua Driver 作为 MCP 服务接入 Antigravity 的配置说明，用户可以用它给工作台增加桌面操作能力。[预览版实测](https://www.testingcatalog.com/google-prepares-computer-use-for-antigravity-on-macos/) · [Cua Driver 接入说明](https://cua.ai/docs/cua-driver/guides/gemini)
 
+### 想用其他模型，也可以继续使用 Codex
+
+给数字员工选工作台时，还可以一并考虑模型的来源。我们开发的开源 **CodexMM（Codex 多模型启动器）** 能把 DeepSeek、豆包等第三方模型以及本地模型接进电脑上已经安装的 Codex，在原生面板中选择模型。模型根据任务决定下一步做什么，Codex 提供电脑操作、文件访问和工具接入能力，MCP 服务则提供具体的外部操作。
+
+12 月 17 日，我们用 CodexMM 接入 DeepSeek V4.1 Flash，在 Windows 上实际导出并核对了 994 条车辆档案。该任务使用 Codex 自带的 Computer Use 操作网页。岗位如果还需要查询专用业务接口、编辑文件或通过微信收发任务，就可以根据工作需要继续接入相应 MCP 工具。[CodexMM 开源项目](https://github.com/joinwell52-AI/CodexMM) · [安装与办公实测](https://joinwell52-ai.github.io/joinwell52/zh/research/2026-12-17-codexmm-field-report)
+
 ## 去哪里找，拿什么来装？
 
 找工具，可以先查 **MCP 官方目录**。它很像一份项目索引，条目里记着服务的登记名、发布者、版本和安装来源。常见的两类是 JavaScript 生态的 **npm** 包和 Python 生态的 **PyPI** 包。此外还有 .NET 的 **NuGet**、Rust 的 **Cargo**、可用 Docker 等容器工具运行的 **OCI 镜像**，以及兼容客户端能安装的 **MCPB 扩展包**。[MCP 官方目录](https://registry.modelcontextprotocol.io/) · [支持的包类型](https://modelcontextprotocol.io/registry/package-types)

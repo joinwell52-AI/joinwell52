@@ -50,6 +50,12 @@ Tools can work together. A program may expose its own MCP server while acting as
 
 Native desktop application control has expanded as well. On December 3, 2026, TestingCatalog demonstrated Antigravity's Insiders preview operating the Mac Reminders application. That demonstration establishes what the preview did on a Mac. The underlying desktop driver remains to be publicly documented. Cua separately provides instructions for connecting Cua Driver to Antigravity as an MCP service, which offers another way to add native desktop control. [Preview demonstration](https://www.testingcatalog.com/google-prepares-computer-use-for-antigravity-on-macos/) · [Cua Driver integration](https://cua.ai/docs/cua-driver/guides/gemini)
 
+### You can also choose a different model inside Codex
+
+When choosing a digital employee's workspace, consider where its model comes from. **CodexMM (Codex Multi-Model Launcher)** is our open-source desktop launcher that connects third-party models such as DeepSeek and Doubao, as well as local models, to an installed Codex application. You can choose the model in its native panel. The model decides the next action, Codex provides computer operation, file access and tool integration, and MCP servers expose specific external operations.
+
+On December 17, we connected DeepSeek V4.1 Flash through CodexMM and exported and checked 994 vehicle records on Windows. The task used Codex's built-in computer use to operate the web portal. A role that also needs business-specific APIs, document editing or WeChat task exchange can connect the relevant MCP tools as needed. [CodexMM open-source project](https://github.com/joinwell52-AI/CodexMM) · [Setup and office workflow demonstration](https://joinwell52-ai.github.io/joinwell52/en/research/2026-12-17-codexmm-field-report)
+
 ## Where do you find and install a tool?
 
 Start with the **official MCP Registry**. It catalogs servers, their registered names, publishers, versions and installation sources. Common package types include JavaScript's npm, Python's PyPI, .NET's NuGet, Rust's Cargo, OCI container images, and MCPB bundles for compatible clients. [MCP Registry](https://registry.modelcontextprotocol.io/) · [Supported package types](https://modelcontextprotocol.io/registry/package-types)
