@@ -1,0 +1,52 @@
+{
+  "version": "0.8.0",
+  "visit": {
+    "tools": [
+      "describe_page_context",
+      "open_work_package",
+      "get_work_package_record",
+      "generate_interaction_page",
+      "get_interaction_page",
+      "get_interaction_result"
+    ],
+    "before_state": "open",
+    "submitted_http": 303,
+    "invalid_http": 400,
+    "receipt": {
+      "state": "submitted",
+      "submission": {
+        "action": "visits.request_slot",
+        "reference": "record-visit",
+        "values": {
+          "visit-date": "2026-12-15",
+          "visit-time": "14:00–15:00",
+          "visit-count": 3,
+          "visit-note": "请安排一名产品讲解员"
+        }
+      }
+    }
+  },
+  "approval": {
+    "tools": [
+      "describe_page_context",
+      "open_work_package",
+      "get_work_package_record",
+      "generate_interaction_page",
+      "get_interaction_page",
+      "get_interaction_result"
+    ],
+    "before_state": "open",
+    "submitted_http": 303,
+    "invalid_http": null,
+    "receipt": {
+      "state": "submitted",
+      "submission": {
+        "action": "decide_approval",
+        "reference": "reject_order",
+        "values": {
+          "comment": "请补充扩展坞的第二份报价"
+        }
+      }
+    }
+  }
+}
