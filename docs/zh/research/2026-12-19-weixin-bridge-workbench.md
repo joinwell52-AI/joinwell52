@@ -55,7 +55,7 @@ import { withBase } from 'vitepress'
 <p>出门前要让电脑保持开机、联网，别让它自动休眠。Codex 和微信桥都得正常运行。要在手机上打开工作台，还需要配置好转发服务。</p>
 <p><strong>那台电脑就是我的 AI 工作站，微信就是随身的工作台。</strong></p>
 <aside><b>实测附件</b><p>下面是两项工作的实际成果，可以直接查看或下载。</p>
-<nav><a :href="withBase('/assets/wxbr-models-1219/prices.xlsx')" download="国产AI模型API价格对比表.xlsx">下载价格对比表 · Excel</a><a :href="withBase('/assets/wxbr-models-1219/report.html')">在线阅读《国产 AI 大模型发展现状调查报告》</a><a :href="withBase('/assets/wxbr-models-1219/report.md')" download="国产AI大模型发展现状调查报告.md">下载调查报告 · Markdown</a></nav>
+<nav><a :href="withBase('/assets/wxbr-models-1219/prices.xlsx')" download="国产AI模型API价格对比表.xlsx">下载价格对比表 · Excel</a><a target="_self" :href="withBase('/assets/wxbr-models-1219/report.html')">在线阅读《国产 AI 大模型发展现状调查报告》</a><a :href="withBase('/assets/wxbr-models-1219/report.md')" download="国产AI大模型发展现状调查报告.md">下载调查报告 · Markdown</a></nav>
 <small>资料截至 2026 年 12 月 19 日，AI 整理的价格和模型信息未逐项复核。</small></aside>
 <p><a href="https://github.com/joinwell52-AI/weixin-bridge">微信桥开源仓库与安装说明</a></p>
 <figure style="max-width:156px"><img :src="withBase('/assets/wxbr-models-1219/qr.png')" alt="微信桥仓库二维码"></figure>
