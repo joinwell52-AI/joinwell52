@@ -22,10 +22,8 @@ import { withBase } from 'vitepress'
 </script>
 
 <div class="wx19">
-<header><small>观察笔记　 /　 微信桥 02</small>
-<h1>打开微信，我有了一个随身 AI 工作台</h1>
-<p>出门前，我在电脑上安排了两件事。一段对话里，让 AI 写一份国产大模型发展现状调查报告。另一段对话里，让它把各家的 API 价格整理成一张 Excel 表。</p>
-<p>两边都开始做了，我就出了门。</p></header>
+<div><h1 aria-label="打开微信，我有了一个随身 AI 工作台" style="margin:0"><img :src="withBase('/assets/wxbr-models-1219/cover.png')" alt="打开微信，我有了一个随身 AI 工作台" width="1600" height="900" style="height:auto" fetchpriority="high"></h1><p>出门前，我在电脑上安排了两件事。一段对话里，让 AI 写一份国产大模型发展现状调查报告。另一段对话里，让它把各家的 API 价格整理成一张 Excel 表。</p>
+<p>两边都开始做了，我就出了门。</p></div>
 <p>我做的微信桥是个开源 MCP 工具，把个人微信和电脑上运行的 AI 助手连起来。电脑上接入的每段对话，在微信里就是一条「线路」。</p>
 <div class="intro"><div><h2>到了地方，先打开工作台</h2>
 <p>我拿出手机，打开微信，给微信桥发了三个字：「工作台」。点开回复里的链接，电脑上那几段对话都列了出来。</p>
