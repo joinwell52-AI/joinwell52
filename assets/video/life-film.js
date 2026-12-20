@@ -93,6 +93,8 @@ function mount(){
     play()
   }
   old.after(card)
+  old.parentElement.style.display='flex'
+  old.parentElement.style.flexDirection='column'
   old.style.order='1'
   if(location.hash==='#life-film')card.scrollIntoView({block:'center'})
 }
