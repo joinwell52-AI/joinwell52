@@ -15,9 +15,19 @@ Watch a product demo, download the research papers, or try CodeFlowMu. Research 
 <a id="product-overview"></a>
 
 <details open>
-<summary>Watch the product overview (12-second teaser / 60-second film)</summary>
+<summary>Watch both CodeFlowMu films</summary>
 
-## CodeFlowMu product overview
+## 01 · Make Time for Life in the Age of AI
+
+**[▶ Watch the 60-second film on GitHub Pages](https://joinwell52-ai.github.io/joinwell52/en/#life-film)** · Mandarin audio
+
+<p align="center">
+  <a href="https://joinwell52-ai.github.io/joinwell52/en/#life-film">
+    <img src="./docs/public/assets/video/codeflowmu-life-zh.jpg" alt="A father keeps his dinner promise while a digital employee finishes the daily report" width="920">
+  </a>
+</p>
+
+## 02 · CodeFlowMu product overview
 
 **[▶ Watch on YouTube](https://youtu.be/s2lgDIRygR8) · [▶ Watch on X](https://x.com/joinwell52/status/2092165371545682421/video/1)**
 

@@ -189,6 +189,11 @@ const noteRating = (url: string) => editorialRating(url, props.lang)
 const lastPublished = computed(() => latestArticle[props.lang])
 let researchRotation: ReturnType<typeof setInterval> | undefined
 const videoDialogOpen = ref(false)
+const isLifeFilm = ref(false)
+const lifePoster = '/assets/video/codeflowmu-life-zh.jpg'
+const filmTitle = computed(() => isLifeFilm.value
+  ? (zh.value ? 'AI 时代，把时间留给生活' : 'In the age of AI, make time for life')
+  : (zh.value ? '多 AI 真实协作' : 'Real multi-agent collaboration'))
 const teaserVideo = ref<HTMLVideoElement>()
 const teaserSrc = ref('')
 const fullVideo = ref<HTMLVideoElement>()
@@ -218,7 +223,9 @@ const enableDesktopTeaser = async () => {
   teaserObserver.observe(video)
 }
 
-const openFullVideo = async () => {
+const openFullVideo = async (life = false) => {
+  isLifeFilm.value = life
+  teaserVideo.value?.pause()
   videoDialogOpen.value = true
   await nextTick()
   fullVideo.value?.play().catch(() => undefined)
@@ -227,6 +234,7 @@ const openFullVideo = async () => {
 const closeFullVideo = () => {
   fullVideo.value?.pause()
   videoDialogOpen.value = false
+  if (teaserSrc.value) teaserVideo.value?.play().catch(() => undefined)
 }
 
 const handleVideoKeydown = (event: KeyboardEvent) => {
@@ -313,10 +321,21 @@ onBeforeUnmount(() => {
         </div>
 
         <button
+          class="rc-hero-video rc-life-film"
+          id="life-film"
+          type="button"
+          :aria-label="zh ? '播放《AI 时代，把时间留给生活》 · 60 秒' : 'Play Make Time for Life · 60 seconds'"
+          @click="openFullVideo(true)"
+        >
+          <img :src="link(lifePoster)" width="1920" height="800" alt="">
+          <span class="rc-life-cta"><span aria-hidden="true">▶</span> {{ zh ? '播放影片 · 60 秒' : 'Play film · 60s' }}</span>
+        </button>
+
+        <button
           class="rc-hero-video"
           type="button"
           :aria-label="zh ? '播放 CodeFlowMu 60 秒正式产品介绍' : 'Play the 60-second CodeFlowMu product introduction'"
-          @click="openFullVideo"
+          @click="openFullVideo(false)"
         >
           <video
             ref="teaserVideo"
@@ -346,25 +365,27 @@ onBeforeUnmount(() => {
       class="rc-video-modal"
       role="dialog"
       aria-modal="true"
-      :aria-label="zh ? 'CodeFlowMu 正式产品介绍' : 'CodeFlowMu product introduction'"
+      :aria-label="filmTitle"
       @click.self="closeFullVideo"
     >
       <div class="rc-video-modal__panel">
         <header>
-          <div><span>CODEFLOWMU · PRODUCT DEMO</span><strong>{{ zh ? '多 AI 真实协作 · 60 秒' : 'Real multi-agent collaboration · 60 seconds' }}</strong></div>
+          <div><span>CODEFLOWMU · {{ isLifeFilm ? 'FILM' : 'PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ zh ? '60 秒' : '60 seconds' }}</strong></div>
           <button type="button" :aria-label="zh ? '关闭视频' : 'Close video'" @click="closeFullVideo">×</button>
         </header>
         <video
           ref="fullVideo"
+          :class="{ 'rc-life-player': isLifeFilm }"
           controls
           playsinline
           preload="metadata"
-          :poster="link('/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
+          :poster="link(isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
         >
-          <source :src="link('/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
+          <source :src="link(isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
         </video>
         <footer>
-          <span>{{ zh ? '手机发起 · PM 拆解 · 多角色并行 · 人类终审' : 'Mobile intake · PM decomposition · Parallel roles · Human final approval' }}</span>
+          <span v-if="isLifeFilm">{{ zh ? '码流，我们都需要的数字员工生产机。' : 'CodeFlowMu · Build your digital workforce' }}</span>
+          <span v-else>{{ zh ? '手机发起 · PM 拆解 · 多角色并行 · 人类终审' : 'Mobile intake · PM decomposition · Parallel roles · Human final approval' }}</span>
           <a href="https://github.com/joinwell52-AI/CodeflowMu-Distribution">{{ zh ? 'CodeFlowMu 应用与下载' : 'CodeFlowMu app & downloads' }} ↗</a>
         </footer>
       </div>
@@ -567,6 +588,12 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.rc-hero-video.rc-life-film { flex: none; min-height: 0; aspect-ratio: 12 / 5; }
+.rc-life-film img { display: block; width: 100%; height: auto; }
+.rc-life-cta { position: absolute; right: 4%; bottom: 8%; display: flex; align-items: center; gap: .7em; border: 1px solid #ffe9bb88; background: #100d0ce6; color: #fff4de; border-radius: 2em; padding: .7em 1.25em; font-size: clamp(10px, 1.1vw, 15px); font-weight: 650; }
+.rc-life-cta span { color: #ffd599; }
+.rc-life-film:hover .rc-life-cta { border-color: #ffd599; }
+.rc-video-modal__panel > video.rc-life-player { aspect-ratio: 12 / 5; }
 :global(.portal-v5-page .VPContent) { padding-top: 0 !important; }
 :global(.portal-v5-page .VPHome) { max-width: none; padding-bottom: 0; }
 :global(.portal-v5-page .VPHomeHero), :global(.portal-v5-page .VPFeatures) { display: none; }

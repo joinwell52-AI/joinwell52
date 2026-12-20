@@ -1,4 +1,16 @@
 import { defineConfig } from 'vitepress'
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+// Reassemble the byte-exact master before VitePress copies public assets.
+const film = Buffer.concat(['00', '01', '02', '03'].map(part =>
+  readFileSync(resolve(import.meta.dirname, '../../media/codeflowmu-life/life.part' + part))
+))
+if (createHash('sha256').update(film).digest('hex') !== 'c25d9cb28258baf338b313bce1b8cf16dfb016402898c6047613aa124251705a') {
+  throw new Error('CodeFlowMu film integrity check failed')
+}
+writeFileSync(resolve(import.meta.dirname, '../public/assets/video/codeflowmu-life-zh.mp4'), film)
 
 const enSidebar = {
   '/en/runtime/': [{ text: 'Research Runtime Center V5.0', items: [

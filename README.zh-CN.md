@@ -15,9 +15,19 @@
 <a id="product-overview"></a>
 
 <details open>
-<summary>观看产品介绍（12 秒预告 / 60 秒完整版）</summary>
+<summary>观看 CodeFlowMu 品牌片与产品演示</summary>
 
-## CodeFlowMu 产品介绍
+## 01 · AI 时代，把时间留给生活
+
+**[▶ 在 GitHub Pages 观看 60 秒品牌片](https://joinwell52-ai.github.io/joinwell52/zh/#life-film)**
+
+<p align="center">
+  <a href="https://joinwell52-ai.github.io/joinwell52/zh/#life-film">
+    <img src="./docs/public/assets/video/codeflowmu-life-zh.jpg" alt="数字员工完成了日报，爸爸如约回家陪女儿吃晚饭" width="920">
+  </a>
+</p>
+
+## 02 · CodeFlowMu 产品介绍
 
 **[▶ 在 YouTube 观看](https://youtu.be/s2lgDIRygR8) · [▶ 在 X 观看](https://x.com/joinwell52/status/2092165371545682421/video/1)**
 
