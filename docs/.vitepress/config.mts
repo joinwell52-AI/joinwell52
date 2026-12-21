@@ -4,10 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 // Reassemble the byte-exact master before VitePress copies public assets.
-const film = Buffer.concat(['00', '01', '02', '03'].map(part =>
+const film = Buffer.concat(['00', '01', '02', '03', '04'].map(part =>
   readFileSync(resolve(import.meta.dirname, '../../media/codeflowmu-life/life.part' + part))
 ))
-if (createHash('sha256').update(film).digest('hex') !== 'c25d9cb28258baf338b313bce1b8cf16dfb016402898c6047613aa124251705a') {
+if (createHash('sha256').update(film).digest('hex') !== 'bdc7ca63c733baedda4e035a8a2afaaeb95a22f5affab360352a4ff91ce8d163') {
   throw new Error('CodeFlowMu film integrity check failed')
 }
 writeFileSync(resolve(import.meta.dirname, '../public/assets/video/codeflowmu-life-zh.mp4'), film)
