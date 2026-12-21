@@ -376,7 +376,7 @@ onBeforeUnmount(() => {
     >
       <div class="rc-video-modal__panel" :class="{ 'wxbr-panel': film === 'wxbr' }">
         <header>
-          <div><span>{{ film === 'wxbr' ? 'WXBR · FILM' : shortFilm === 'ipm' ? 'Instant Page MCP · FILM' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
+          <div><span>{{ film === 'wxbr' ? 'WXBR · FILM' : shortFilm === 'ipm' ? '即页 · Instant Page MCP（IPM）' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
           <button type="button" :aria-label="zh ? '关闭视频' : 'Close video'" @click="closeFullVideo">×</button>
         </header>
         <video

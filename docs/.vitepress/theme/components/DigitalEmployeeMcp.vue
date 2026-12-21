@@ -43,7 +43,7 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
       </article>
 
       <article id="instant-page-mcp" class="mcp-card">
-        <h4>{{ zh ? '即页' : 'Instant Page MCP' }} <span>· {{ zh ? 'Instant Page MCP' : 'IPM' }}</span></h4>
+        <h4>即页 <span>· Instant Page MCP（IPM）</span></h4>
         <p>{{ zh ? '按任务生成登记、查询或核对页，可展示企业 Logo、名称和品牌色。提交后，宿主读回经校验的结果。' : 'Generate forms and review pages with your company logo, name and colors. The host reads back validated submissions.' }}</p>
         <div class="mcp-links">
           <a :href="zh ? 'https://github.com/joinwell52-AI/instant-page-mcp#readme' : 'https://github.com/joinwell52-AI/instant-page-mcp/blob/main/README.en.md'">{{ zh ? '项目与安装' : 'Project & setup' }}</a>
