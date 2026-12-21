@@ -1,0 +1,29 @@
+{
+  "toolNames": [
+    "describe_page_context",
+    "open_work_package",
+    "get_work_package_record",
+    "generate_interaction_page",
+    "get_interaction_page",
+    "get_interaction_result"
+  ],
+  "requestReplaySamePage": true,
+  "onCreation": [
+    "capabilities/*/scope.json",
+    "contexts/*/*/open.html",
+    "contexts/*/*/page.json"
+  ],
+  "afterSubmit": [
+    "contexts/*/*/answer/answer.json",
+    "contexts/*/*/answer/submitted.html"
+  ],
+  "predefinedRegistration": [
+    "work-package-records/*/*.json"
+  ],
+  "readback": {
+    "plate": "示例001",
+    "branch": "城南店",
+    "intake-date": "2026-12-21",
+    "mileage": 18
+  }
+}

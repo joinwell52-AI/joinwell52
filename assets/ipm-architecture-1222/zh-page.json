@@ -1,0 +1,88 @@
+{
+  "request_id": "81fe8faf-ade4-41b1-b9a2-7e18c7ce767b",
+  "specification": {
+    "title": "首页验收单",
+    "purpose": "逐项核对，标出还要改的地方。",
+    "appearance": {
+      "theme": "default",
+      "layout": "wide",
+      "locale": "zh-CN",
+      "accent_color": "#125747",
+      "brand_name": "即页  /  Instant Page MCP"
+    },
+    "blocks": [
+      {
+        "kind": "input",
+        "field_ref": "checks"
+      }
+    ],
+    "fields": [
+      {
+        "ref": "checks",
+        "label": "检查事项",
+        "type": "table",
+        "required": true,
+        "allow_add_remove": false,
+        "initial_rows": 4,
+        "min_rows": 4,
+        "columns": [
+          {
+            "ref": "item",
+            "type": "text",
+            "label": "要求",
+            "readonly": true,
+            "required": true
+          },
+          {
+            "ref": "status",
+            "label": "核对结果",
+            "type": "select",
+            "options": [
+              "待核对",
+              "通过",
+              "需修改"
+            ],
+            "required": true,
+            "highlight": true
+          },
+          {
+            "ref": "notes",
+            "label": "备注",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "initial_values": {
+      "checks": [
+        {
+          "row_id": "item-0",
+          "item": "封面保留 Logo，去掉白色问答框",
+          "status": "待核对"
+        },
+        {
+          "row_id": "item-1",
+          "item": "同时显示「即页」和 Instant Page MCP",
+          "status": "待核对"
+        },
+        {
+          "row_id": "item-2",
+          "item": "突出「只定义工作」",
+          "status": "待核对"
+        },
+        {
+          "row_id": "item-3",
+          "item": "点击封面能播放视频",
+          "status": "待核对"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "submit_response",
+        "reference": "check",
+        "label": "提交结果"
+      }
+    ]
+  }
+}
