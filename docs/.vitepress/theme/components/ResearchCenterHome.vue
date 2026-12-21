@@ -189,11 +189,13 @@ const noteRating = (url: string) => editorialRating(url, props.lang)
 const lastPublished = computed(() => latestArticle[props.lang])
 let researchRotation: ReturnType<typeof setInterval> | undefined
 const videoDialogOpen = ref(false)
-const film = ref<'life' | 'demo' | 'codexmm'>('demo')
+type Film = 'life' | 'demo' | 'codexmm' | 'ipm'
+const film = ref<Film>('demo')
 const isLifeFilm = computed(() => film.value === 'life')
-const isMM = computed(() => film.value === 'codexmm')
+const shortFilm = computed(() => film.value === 'codexmm' || film.value === 'ipm' ? film.value : null)
 const lifePoster = '/assets/video/codeflowmu-life-zh.jpg'
-const filmTitle = computed(() => isMM.value ? (zh.value ? '新同事' : 'The New Colleague') : isLifeFilm.value
+const filmTitle = computed(() => film.value === 'ipm' ? (zh.value ? '这么快？' : 'Already?')
+  : film.value === 'codexmm' ? (zh.value ? '新同事' : 'The New Colleague') : isLifeFilm.value
   ? (zh.value ? 'AI 时代，把时间留给生活' : 'In the age of AI, make time for life')
   : (zh.value ? '多 AI 真实协作' : 'Real multi-agent collaboration'))
 const teaserVideo = ref<HTMLVideoElement>()
@@ -225,7 +227,7 @@ const enableDesktopTeaser = async () => {
   teaserObserver.observe(video)
 }
 
-const openFullVideo = async (selection: 'life' | 'demo' | 'codexmm') => {
+const openFullVideo = async (selection: Film) => {
   film.value = selection
   teaserVideo.value?.pause()
   videoDialogOpen.value = true
@@ -372,7 +374,7 @@ onBeforeUnmount(() => {
     >
       <div class="rc-video-modal__panel">
         <header>
-          <div><span>{{ isMM ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ isMM ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
+          <div><span>{{ shortFilm === 'ipm' ? 'Instant Page MCP · FILM' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
           <button type="button" :aria-label="zh ? '关闭视频' : 'Close video'" @click="closeFullVideo">×</button>
         </header>
         <video
@@ -381,13 +383,14 @@ onBeforeUnmount(() => {
           controls
           playsinline
           preload="metadata"
-          :poster="link(isMM ? '/assets/video/codexmm.jpg' : isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
+          :poster="link(shortFilm ? '/assets/video/' + shortFilm + '.jpg' : isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
         >
-          <source :src="link(isMM ? '/assets/video/codexmm.mp4' : isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
+          <source :src="link(shortFilm ? '/assets/video/' + shortFilm + '.mp4' : isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
         </video>
-        <footer v-if="isMM">
+        <footer v-if="shortFilm">
           <span>{{ zh ? '普通话对白 · 中英双语字幕' : 'Mandarin audio · Chinese and English subtitles' }}</span>
-          <a href="https://github.com/joinwell52-AI/CodexMM">{{ zh ? 'CodexMM 项目与下载' : 'CodexMM & downloads' }} ↗</a>
+          <a v-if="shortFilm === 'ipm'" :href="link('/' + props.lang + '/research/2026-12-22-instant-page-mcp-architecture')" @click="closeFullVideo">{{ zh ? '阅读即页图文详解' : 'Read the Instant Page article' }} →</a>
+          <a v-else href="https://github.com/joinwell52-AI/CodexMM">{{ zh ? 'CodexMM 项目与下载' : 'CodexMM & downloads' }} ↗</a>
         </footer>
         <footer v-else>
           <span v-if="isLifeFilm">{{ zh ? '码流，我们都需要的数字员工生产机。' : 'CodeFlowMu · Build your digital workforce' }}</span>
@@ -431,7 +434,7 @@ onBeforeUnmount(() => {
             </div>
           </a>
         </div>
-        <DigitalEmployeeMcp :lang="props.lang" @play-codexmm="openFullVideo('codexmm')" />
+        <DigitalEmployeeMcp :lang="props.lang" @play-film="openFullVideo" />
       </div>
     </section>
 

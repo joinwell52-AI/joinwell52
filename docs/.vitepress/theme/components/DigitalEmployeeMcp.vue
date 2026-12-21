@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
-const emit = defineEmits<{ (event: 'play-codexmm'): void }>()
+const emit = defineEmits<{ (event: 'play-film', film: 'codexmm' | 'ipm'): void }>()
 
 const props = defineProps<{ lang: 'en' | 'zh' }>()
 const zh = computed(() => props.lang === 'zh')
@@ -42,13 +42,18 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
         </div>
       </article>
 
-      <article class="mcp-card">
+      <article id="instant-page-mcp" class="mcp-card">
         <h4>{{ zh ? '即页' : 'Instant Page MCP' }} <span>· {{ zh ? 'Instant Page MCP' : 'IPM' }}</span></h4>
-        <p>{{ zh ? '为当前任务生成登记、查询选择或可编辑的核对页。人提交后，宿主读回经校验的结果。' : 'Generate a task-specific registration, selection, or editable review page. The host reads back the validated submission.' }}</p>
+        <p>{{ zh ? '按任务生成登记、查询或核对页，可展示企业 Logo、名称和品牌色。提交后，宿主读回经校验的结果。' : 'Generate forms and review pages with your company logo, name and colors. The host reads back validated submissions.' }}</p>
         <div class="mcp-links">
           <a :href="zh ? 'https://github.com/joinwell52-AI/instant-page-mcp#readme' : 'https://github.com/joinwell52-AI/instant-page-mcp/blob/main/README.en.md'">{{ zh ? '项目与安装' : 'Project & setup' }}</a>
           <a href="https://www.npmjs.com/package/instant-page-mcp">instant-page-mcp</a>
+          <a :href="withBase('/' + props.lang + '/research/2026-12-22-instant-page-mcp-architecture')">{{ zh ? '图文详解 · 从对话到表单' : 'Read how a chat becomes a form' }}</a>
         </div>
+        <button type="button" class="mm-film" aria-haspopup="dialog" @click="emit('play-film', 'ipm')">
+          <img :src="withBase('/assets/video/ipm.jpg')" alt="" loading="lazy" width="1672" height="941">
+          <span>▶ {{ zh ? '播放《这么快？》 · 20 秒' : 'Play Already? · 20s' }}</span>
+        </button>
       </article>
 
       <article class="mcp-card">
@@ -85,7 +90,7 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
         <!-- Same origin, separate Pages site. Let the browser bypass VitePress routing. -->
         <a target="_self" :href="zh ? 'https://joinwell52-ai.github.io/CodexMM/' : 'https://joinwell52-ai.github.io/CodexMM/en.html'">{{ zh ? '图文实测' : 'Illustrated field report' }}</a>
       </div>
-      <button type="button" class="mm-film" aria-haspopup="dialog" @click="emit('play-codexmm')">
+      <button type="button" class="mm-film" aria-haspopup="dialog" @click="emit('play-film', 'codexmm')">
         <img :src="withBase('/assets/video/codexmm.jpg')" alt="" loading="lazy" width="1672" height="941">
         <span>▶ {{ zh ? '播放《新同事》 · 20 秒' : 'Play The New Colleague · 20s' }}</span>
       </button>
@@ -109,6 +114,7 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
 .mcp-links a { color: var(--rc-signal); font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .mcp-tools .mcp-example { margin-top: 16px; }
 .mcp-example strong { display: block; }
+#instant-page-mcp { scroll-margin-top: 84px; }
 .codexmm-companion { margin-top: 16px; scroll-margin-top: 84px; }
 .mm-film { display: block; width: min(100%, 580px); margin-top: 18px; text-align: left; cursor: pointer; }
 .mm-film img { display: block; width: 100%; height: auto; border-radius: 12px; }
