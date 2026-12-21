@@ -6,17 +6,17 @@ let cache
 async function loadFilm(status) {
   if (cache) return cache
   let loaded = 0
-  const parts = await Promise.all(['00','01','02','03'].map(async n => {
-    const res = await fetch(new URL('life.part' + n, base))
+  const parts = await Promise.all(['00','01','02','03','04'].map(async n => {
+    const res = await fetch(new URL('v42.part' + n, base))
     if (!res.ok) throw Error('HTTP ' + res.status)
     const part = await res.arrayBuffer()
     loaded += part.byteLength
-    status.textContent = (zh ? '正在加载 ' : 'Loading ') + Math.round(loaded/34631170*100) + '%'
+    status.textContent = (zh ? '正在加载 ' : 'Loading ') + Math.round(loaded/49517908*100) + '%'
     return part
   }))
   const movie = new Blob(parts, {type:'video/mp4'})
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await movie.arrayBuffer()))
-  if (Array.from(hash, b=>b.toString(16).padStart(2,'0')).join('') !== 'c25d9cb28258baf338b313bce1b8cf16dfb016402898c6047613aa124251705a') throw Error('Integrity')
+  if (Array.from(hash, b=>b.toString(16).padStart(2,'0')).join('') !== 'bdc7ca63c733baedda4e035a8a2afaaeb95a22f5affab360352a4ff91ce8d163') throw Error('Integrity')
   cache = URL.createObjectURL(movie)
   return cache
 }
