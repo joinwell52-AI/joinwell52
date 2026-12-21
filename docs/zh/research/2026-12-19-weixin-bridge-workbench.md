@@ -1,7 +1,7 @@
 ---
 title: "打开微信，我有了一个随身 AI 工作台"
 description: "离开电脑后，在微信桥工作台查看电脑上的 AI 对话，切换线路，接着处理手头的工作。"
-cover: "/assets/wxbr-models-1219/cover.png"
+cover: "/assets/wxbr-models-1219/cover-workbench.jpg"
 date: "2026-12-19"
 published_date: "2026-12-20"
 edition: "research-center"
@@ -22,7 +22,8 @@ import { withBase } from 'vitepress'
 </script>
 
 <div class="wx19">
-<div><h1 aria-label="打开微信，我有了一个随身 AI 工作台" style="margin:0"><img :src="withBase('/assets/wxbr-models-1219/cover.png')" alt="打开微信，我有了一个随身 AI 工作台" width="1600" height="900" style="height:auto" fetchpriority="high"></h1><p>出门前，我在电脑上安排了两件事。一段对话里，让 AI 写一份国产大模型发展现状调查报告。另一段对话里，让它把各家的 API 价格整理成一张 Excel 表。</p>
+<a class="locale" :href="withBase('/en/research/2026-12-19-weixin-bridge-workbench')">Read in English →</a>
+<div><h1>打开微信，我有了一个随身 AI 工作台</h1><img :src="withBase('/assets/wxbr-models-1219/cover-workbench.jpg')" alt="微信桥，你的 AI 工作台" width="1600" height="900" style="height:auto" fetchpriority="high"><p>出门前，我在电脑上安排了两件事。一段对话里，让 AI 写一份国产大模型发展现状调查报告。另一段对话里，让它把各家的 API 价格整理成一张 Excel 表。</p>
 <p>两边都开始做了，我就出了门。</p></div>
 <p>我做的微信桥是个开源 MCP 工具，把个人微信和电脑上运行的 AI 助手连起来。电脑上接入的每段对话，在微信里就是一条「线路」。</p>
 <div class="intro"><div><h2>到了地方，先打开工作台</h2>
@@ -61,4 +62,7 @@ import { withBase } from 'vitepress'
 
 <style>
 .wx19{margin:auto;max-width:790px;padding:22px;color:#193936;background:#fafcfb;font:17px/1.85 system-ui,sans-serif;overflow-wrap:anywhere}.wx19 h1,.wx19 h2,.wx19 h3{line-height:1.4}.wx19 h1{font-size:30px}.wx19 h2{margin-top:45px;font-size:23px}.wx19 h3{font-size:19px}.wx19 a{color:#006957}.wx19 small,.wx19 figcaption{color:#54706a;font-size:14px}.wx19 aside,.wx19 section,.wx19 blockquote{margin:16px 0;background:#eaf5ef;padding:16px 20px;border-radius:14px}.wx19 img{width:100%;display:block;border-radius:12px}.wx19 figure{margin:24px auto}.wx19 figcaption{text-align:center;padding-top:8px}.wx19 section{background:white;border:1px solid #ceded9}.wx19 section small{display:block;margin-top:8px}.wx19 nav a{display:block;padding:6px 0}.wx19 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.wx19 .pair figure{margin:10px auto}.wx19 summary{color:#065c47;cursor:pointer;padding:12px;background:#e8f4ef;border-radius:12px}.wx19 figcaption{line-height:1.55}.wx19 figure img{border:1px solid #dbe5df}@media(max-width:650px){.wx19 .pair{grid-template-columns:1fr}.wx19{padding:15px}.wx19 h1{font-size:27px}}.wx19 header{padding:26px 24px 12px;background:#0c473c;color:white;border-radius:18px}.wx19 header small{color:#adf1c6;letter-spacing:2px}.wx19 header h1{margin:10px 0;text-wrap:balance}.wx19 header p{color:#e2f6ef}.wx19 .intro{display:grid;grid-template-columns:1fr 295px;gap:34px;align-items:center;margin:22px 0}.wx19 .intro figure{margin:0 auto}.wx19 .pair figure{max-width:375px}.wx19 strong{color:#055d49}.wx19 figcaption{text-align:left}.wx19 details{margin:20px 0}.wx19 summary{font-weight:600}.wx19 aside nav a{border-bottom:1px solid #ccdfd8;padding:10px 0}.wx19 aside small{display:block;margin-top:12px}@media(max-width:660px){.wx19 .intro{display:block}.wx19 header{padding:20px 18px 8px}.wx19 header h1{font-size:25px}.wx19 h2{font-size:21px;margin-top:32px}}.wx19{padding-top:52px}.wx19 p{margin:1em 0}.wx19 a{text-decoration:underline}.wx19 h2{font-weight:650}.wx19 header h1{font-weight:700}.wx19 summary{font-weight:600}
+.wx19 .locale{display:block;text-align:right;margin-bottom:12px;font-weight:600}
+.wx19 h1{font-size:clamp(25px,4.6vw,36px);font-weight:700;line-height:1.25;margin:0 0 20px;letter-spacing:-.025em;text-wrap:balance}
+.wx19 h1+img{display:block;margin-bottom:22px}
 </style>
