@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { withBase } from 'vitepress'
+const emit = defineEmits<{ (event: 'play-codexmm'): void }>()
 
 const props = defineProps<{ lang: 'en' | 'zh' }>()
 const zh = computed(() => props.lang === 'zh')
@@ -83,6 +85,10 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
         <!-- Same origin, separate Pages site. Let the browser bypass VitePress routing. -->
         <a target="_self" :href="zh ? 'https://joinwell52-ai.github.io/CodexMM/' : 'https://joinwell52-ai.github.io/CodexMM/en.html'">{{ zh ? '图文实测' : 'Illustrated field report' }}</a>
       </div>
+      <button type="button" class="mm-film" aria-haspopup="dialog" @click="emit('play-codexmm')">
+        <img :src="withBase('/assets/video/codexmm.jpg')" alt="" loading="lazy" width="1672" height="941">
+        <span>▶ {{ zh ? '播放《新同事》 · 20 秒' : 'Play The New Colleague · 20s' }}</span>
+      </button>
     </article>
   </section>
 </template>
@@ -104,6 +110,9 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
 .mcp-tools .mcp-example { margin-top: 16px; }
 .mcp-example strong { display: block; }
 .codexmm-companion { margin-top: 16px; scroll-margin-top: 84px; }
+.mm-film { display: block; width: min(100%, 580px); margin-top: 18px; text-align: left; cursor: pointer; }
+.mm-film img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.mm-film span { display: block; margin-top: 8px; color: var(--vp-c-brand-1); font-weight: 600; }
 
 @media (max-width: 699px) {
   .mcp-grid, .mcp-feature { grid-template-columns: minmax(0, 1fr); }

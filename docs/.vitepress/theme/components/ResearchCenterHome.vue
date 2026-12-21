@@ -189,9 +189,11 @@ const noteRating = (url: string) => editorialRating(url, props.lang)
 const lastPublished = computed(() => latestArticle[props.lang])
 let researchRotation: ReturnType<typeof setInterval> | undefined
 const videoDialogOpen = ref(false)
-const isLifeFilm = ref(false)
+const film = ref<'life' | 'demo' | 'codexmm'>('demo')
+const isLifeFilm = computed(() => film.value === 'life')
+const isMM = computed(() => film.value === 'codexmm')
 const lifePoster = '/assets/video/codeflowmu-life-zh.jpg'
-const filmTitle = computed(() => isLifeFilm.value
+const filmTitle = computed(() => isMM.value ? (zh.value ? '新同事' : 'The New Colleague') : isLifeFilm.value
   ? (zh.value ? 'AI 时代，把时间留给生活' : 'In the age of AI, make time for life')
   : (zh.value ? '多 AI 真实协作' : 'Real multi-agent collaboration'))
 const teaserVideo = ref<HTMLVideoElement>()
@@ -223,8 +225,8 @@ const enableDesktopTeaser = async () => {
   teaserObserver.observe(video)
 }
 
-const openFullVideo = async (life = false) => {
-  isLifeFilm.value = life
+const openFullVideo = async (selection: 'life' | 'demo' | 'codexmm') => {
+  film.value = selection
   teaserVideo.value?.pause()
   videoDialogOpen.value = true
   await nextTick()
@@ -325,7 +327,7 @@ onBeforeUnmount(() => {
           id="life-film"
           type="button"
           :aria-label="zh ? '播放《AI 时代，把时间留给生活》 · 60 秒' : 'Play Make Time for Life · 60 seconds'"
-          @click="openFullVideo(true)"
+          @click="openFullVideo('life')"
         >
           <img :src="link(lifePoster)" width="1920" height="800" alt="">
           <span class="rc-life-cta"><span aria-hidden="true">▶</span> {{ zh ? '播放影片 · 60 秒' : 'Play film · 60s' }}</span>
@@ -335,7 +337,7 @@ onBeforeUnmount(() => {
           class="rc-hero-video"
           type="button"
           :aria-label="zh ? '播放 CodeFlowMu 60 秒正式产品介绍' : 'Play the 60-second CodeFlowMu product introduction'"
-          @click="openFullVideo(false)"
+          @click="openFullVideo('demo')"
         >
           <video
             ref="teaserVideo"
@@ -370,7 +372,7 @@ onBeforeUnmount(() => {
     >
       <div class="rc-video-modal__panel">
         <header>
-          <div><span>CODEFLOWMU · {{ isLifeFilm ? 'FILM' : 'PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ zh ? '60 秒' : '60 seconds' }}</strong></div>
+          <div><span>{{ isMM ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ isMM ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
           <button type="button" :aria-label="zh ? '关闭视频' : 'Close video'" @click="closeFullVideo">×</button>
         </header>
         <video
@@ -379,11 +381,15 @@ onBeforeUnmount(() => {
           controls
           playsinline
           preload="metadata"
-          :poster="link(isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
+          :poster="link(isMM ? '/assets/video/codexmm.jpg' : isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
         >
-          <source :src="link(isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
+          <source :src="link(isMM ? '/assets/video/codexmm.mp4' : isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
         </video>
-        <footer>
+        <footer v-if="isMM">
+          <span>{{ zh ? '普通话对白 · 中英双语字幕' : 'Mandarin audio · Chinese and English subtitles' }}</span>
+          <a href="https://github.com/joinwell52-AI/CodexMM">{{ zh ? 'CodexMM 项目与下载' : 'CodexMM & downloads' }} ↗</a>
+        </footer>
+        <footer v-else>
           <span v-if="isLifeFilm">{{ zh ? '码流，我们都需要的数字员工生产机。' : 'CodeFlowMu · Build your digital workforce' }}</span>
           <span v-else>{{ zh ? '手机发起 · PM 拆解 · 多角色并行 · 人类终审' : 'Mobile intake · PM decomposition · Parallel roles · Human final approval' }}</span>
           <a href="https://github.com/joinwell52-AI/CodeflowMu-Distribution">{{ zh ? 'CodeFlowMu 应用与下载' : 'CodeFlowMu app & downloads' }} ↗</a>
@@ -425,7 +431,7 @@ onBeforeUnmount(() => {
             </div>
           </a>
         </div>
-        <DigitalEmployeeMcp :lang="props.lang" />
+        <DigitalEmployeeMcp :lang="props.lang" @play-codexmm="openFullVideo('codexmm')" />
       </div>
     </section>
 
