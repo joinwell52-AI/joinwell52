@@ -1,0 +1,88 @@
+{
+  "request_id": "cac491e5-f8a6-4b8e-8334-df0c51a45e26",
+  "specification": {
+    "title": "Homepage review",
+    "purpose": "Check each item and note any changes.",
+    "appearance": {
+      "theme": "default",
+      "layout": "wide",
+      "locale": "en",
+      "accent_color": "#125747",
+      "brand_name": "即页  /  Instant Page MCP"
+    },
+    "blocks": [
+      {
+        "kind": "input",
+        "field_ref": "checks"
+      }
+    ],
+    "fields": [
+      {
+        "ref": "checks",
+        "label": "Checklist",
+        "type": "table",
+        "required": true,
+        "allow_add_remove": false,
+        "initial_rows": 4,
+        "min_rows": 4,
+        "columns": [
+          {
+            "ref": "item",
+            "type": "text",
+            "label": "Requirement",
+            "readonly": true,
+            "required": true
+          },
+          {
+            "ref": "status",
+            "label": "Result",
+            "type": "select",
+            "options": [
+              "Pending",
+              "Pass",
+              "Revise"
+            ],
+            "required": true,
+            "highlight": true
+          },
+          {
+            "ref": "notes",
+            "label": "Notes",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "initial_values": {
+      "checks": [
+        {
+          "row_id": "item-0",
+          "item": "Keep the logo and remove the white box",
+          "status": "Pending"
+        },
+        {
+          "row_id": "item-1",
+          "item": "Show both 即页 and Instant Page MCP",
+          "status": "Pending"
+        },
+        {
+          "row_id": "item-2",
+          "item": "Emphasize the main message",
+          "status": "Pending"
+        },
+        {
+          "row_id": "item-3",
+          "item": "Check that the cover opens the video",
+          "status": "Pending"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "submit_response",
+        "reference": "check",
+        "label": "Submit review"
+      }
+    ]
+  }
+}
