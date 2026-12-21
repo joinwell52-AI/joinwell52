@@ -189,12 +189,14 @@ const noteRating = (url: string) => editorialRating(url, props.lang)
 const lastPublished = computed(() => latestArticle[props.lang])
 let researchRotation: ReturnType<typeof setInterval> | undefined
 const videoDialogOpen = ref(false)
-type Film = 'life' | 'demo' | 'codexmm' | 'ipm'
+type Film = 'life' | 'demo' | 'codexmm' | 'ipm' | 'wxbr'
 const film = ref<Film>('demo')
 const isLifeFilm = computed(() => film.value === 'life')
 const shortFilm = computed(() => film.value === 'codexmm' || film.value === 'ipm' ? film.value : null)
 const lifePoster = '/assets/video/codeflowmu-life-zh.jpg'
-const filmTitle = computed(() => film.value === 'ipm' ? (zh.value ? '这么快？' : 'Already?')
+const wxbrMedia = 'https://joinwell52-ai.github.io/weixin-bridge/weixin-bridge-workbench'
+const filmTitle = computed(() => film.value === 'wxbr' ? (zh.value ? '微信桥，你的 AI 工作台！' : 'Your AI Workbench in WeChat')
+  : film.value === 'ipm' ? (zh.value ? '这么快？' : 'Already?')
   : film.value === 'codexmm' ? (zh.value ? '新同事' : 'The New Colleague') : isLifeFilm.value
   ? (zh.value ? 'AI 时代，把时间留给生活' : 'In the age of AI, make time for life')
   : (zh.value ? '多 AI 真实协作' : 'Real multi-agent collaboration'))
@@ -372,9 +374,9 @@ onBeforeUnmount(() => {
       :aria-label="filmTitle"
       @click.self="closeFullVideo"
     >
-      <div class="rc-video-modal__panel">
+      <div class="rc-video-modal__panel" :class="{ 'wxbr-panel': film === 'wxbr' }">
         <header>
-          <div><span>{{ shortFilm === 'ipm' ? 'Instant Page MCP · FILM' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
+          <div><span>{{ film === 'wxbr' ? 'WXBR · FILM' : shortFilm === 'ipm' ? 'Instant Page MCP · FILM' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
           <button type="button" :aria-label="zh ? '关闭视频' : 'Close video'" @click="closeFullVideo">×</button>
         </header>
         <video
@@ -383,11 +385,15 @@ onBeforeUnmount(() => {
           controls
           playsinline
           preload="metadata"
-          :poster="link(shortFilm ? '/assets/video/' + shortFilm + '.jpg' : isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
+          :poster="film === 'wxbr' ? wxbrMedia + '.jpg' : link(shortFilm ? '/assets/video/' + shortFilm + '.jpg' : isLifeFilm ? lifePoster : '/assets/video/codeflowmu-product-intro-zh-poster.jpg')"
         >
-          <source :src="link(shortFilm ? '/assets/video/' + shortFilm + '.mp4' : isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
+          <source :src="film === 'wxbr' ? wxbrMedia + '.mp4' : link(shortFilm ? '/assets/video/' + shortFilm + '.mp4' : isLifeFilm ? '/assets/video/codeflowmu-life-zh.mp4' : '/assets/video/codeflowmu-product-intro-zh.mp4')" type="video/mp4">
         </video>
-        <footer v-if="shortFilm">
+        <footer v-if="film === 'wxbr'">
+          <span>{{ zh ? '普通话配音 · 中文字幕' : 'Mandarin audio · Chinese subtitles' }}</span>
+          <a :href="link('/' + props.lang + '/research/2026-12-19-weixin-bridge-workbench')" @click="closeFullVideo">{{ zh ? '阅读微信桥图文实测' : 'Read the Weixin Bridge field test' }} →</a>
+        </footer>
+        <footer v-else-if="shortFilm">
           <span>{{ zh ? '普通话对白 · 中英双语字幕' : 'Mandarin audio · Chinese and English subtitles' }}</span>
           <a v-if="shortFilm === 'ipm'" :href="link('/' + props.lang + '/research/2026-12-22-instant-page-mcp-architecture')" @click="closeFullVideo">{{ zh ? '阅读即页图文详解' : 'Read the Instant Page article' }} →</a>
           <a v-else href="https://github.com/joinwell52-AI/CodexMM">{{ zh ? 'CodexMM 项目与下载' : 'CodexMM & downloads' }} ↗</a>
@@ -731,6 +737,9 @@ onBeforeUnmount(() => {
 .rc-video-modal__panel > header strong { color: #d9e5f5; font-size: 13px; }
 .rc-video-modal__panel > header button { display: grid; width: 38px; height: 38px; padding: 0; place-items: center; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 50%; cursor: pointer; font-size: 25px; line-height: 1; }
 .rc-video-modal__panel > video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 16px; }
+.rc-video-modal__panel.wxbr-panel { width: min(480px, 100%); }
+.wxbr-panel > header div { flex-wrap: wrap; gap: 4px 12px; }
+.rc-video-modal__panel.wxbr-panel > video { aspect-ratio: 9 / 16; max-height: 68dvh; object-fit: contain; }
 .rc-video-modal__panel > footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 8px 3px; color: #9fb0c9; font-size: 11px; }
 .rc-video-modal__panel > footer a { color: #80e2f1 !important; font-weight: 760; }
 .rc-ledger { position: relative; min-height: 442px; color: #fff; background: linear-gradient(145deg, rgba(22,31,63,.9), rgba(9,17,38,.92)); border: 1px solid rgba(255,255,255,.12); padding: 26px; box-shadow: 18px 18px 0 rgba(0,0,0,.34); }

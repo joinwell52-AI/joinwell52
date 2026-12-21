@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
-const emit = defineEmits<{ (event: 'play-film', film: 'codexmm' | 'ipm'): void }>()
+const emit = defineEmits<{ (event: 'play-film', film: 'codexmm' | 'ipm' | 'wxbr'): void }>()
 
 const props = defineProps<{ lang: 'en' | 'zh' }>()
 const zh = computed(() => props.lang === 'zh')
@@ -67,13 +67,18 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
         </div>
       </article>
 
-      <article class="mcp-card">
+      <article id="weixin-bridge" class="mcp-card">
         <h4>{{ zh ? '微信桥' : 'Weixin Bridge' }} <span>· WXBR</span></h4>
         <p>{{ zh ? '通用 MCP，把普通微信接到 Codex、Cursor CLI 和其他兼容的 AI 宿主。也可续聊已授权的 CodeFlowMu 任务，收发文字、附件和页面链接。' : 'A general-purpose MCP for connecting personal WeChat to Codex, Cursor CLI, and other compatible AI hosts. It also supports authorized CodeFlowMu task chats, with texts, files, and page links.' }}</p>
         <div class="mcp-links">
           <a :href="zh ? 'https://github.com/joinwell52-AI/weixin-bridge' : 'https://github.com/joinwell52-AI/weixin-bridge/blob/main/README.en.md'">{{ zh ? '项目与安装' : 'Project & setup' }}</a>
           <a href="https://www.npmjs.com/package/weixin-bridge-mcp">weixin-bridge-mcp</a>
+          <a :href="withBase('/' + props.lang + '/research/2026-12-19-weixin-bridge-workbench')">{{ zh ? '图文实测 · 随身 AI 工作台' : 'Field test · An AI workbench in WeChat' }}</a>
         </div>
+        <button type="button" class="mm-film wxbr-film" aria-haspopup="dialog" @click="emit('play-film', 'wxbr')">
+          <img src="https://joinwell52-ai.github.io/weixin-bridge/weixin-bridge-workbench.jpg" alt="" loading="lazy" width="720" height="1280">
+          <span>▶ {{ zh ? '播放《微信桥，你的 AI 工作台！》 · 60 秒' : 'Play Your AI Workbench in WeChat · 60s' }}</span>
+        </button>
       </article>
     </div>
 
@@ -118,6 +123,7 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
 .codexmm-companion { margin-top: 16px; scroll-margin-top: 84px; }
 .mm-film { display: block; width: min(100%, 580px); margin-top: 18px; text-align: left; cursor: pointer; }
 .mm-film img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.wxbr-film img { aspect-ratio: 16 / 9; object-fit: contain; background: #071b24; }
 .mm-film span { display: block; margin-top: 8px; color: var(--vp-c-brand-1); font-weight: 600; }
 
 @media (max-width: 699px) {
