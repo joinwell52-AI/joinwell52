@@ -11,6 +11,7 @@ outline: false
 日期按 **Asia/Shanghai** 倒序排列。点击日期进入当天完整报告与原始公开来源。
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-21"><time>2026-12-21</time><div><strong>Agent 核心研究与竞品动态</strong><span>17组观察、6组分析：CatchBench默认board纠错、批准恢复、失败预算与被动唤醒。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-20"><time>2026-12-20</time><div><strong>Agent 核心研究与竞品动态</strong><span>35组观察、6组分析：A2A批准恢复、跨入口权限、独立验收与模型证据；补查19日空档。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-18"><time>2026-12-18</time><div><strong>Agent 核心研究与竞品动态</strong><span>41组观察、6组分析：A1恢复实测、授权连续性、MCP扩展与数字员工交付。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-17"><time>2026-12-17</time><div><strong>Agent 核心研究与竞品动态</strong><span>35组观察、6组分析：证明驱动恢复、Code Mode、MCP Apps与评测覆盖。</span></div><b>→</b></a>
