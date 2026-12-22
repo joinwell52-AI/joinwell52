@@ -189,14 +189,15 @@ const noteRating = (url: string) => editorialRating(url, props.lang)
 const lastPublished = computed(() => latestArticle[props.lang])
 let researchRotation: ReturnType<typeof setInterval> | undefined
 const videoDialogOpen = ref(false)
-type Film = 'life' | 'demo' | 'codexmm' | 'ipm' | 'wxbr'
+type Film = 'life' | 'demo' | 'codexmm' | 'ipm' | 'aqr' | 'wxbr'
 const film = ref<Film>('demo')
 const isLifeFilm = computed(() => film.value === 'life')
-const shortFilm = computed(() => film.value === 'codexmm' || film.value === 'ipm' ? film.value : null)
+const shortFilm = computed(() => film.value === 'codexmm' || film.value === 'ipm' || film.value === 'aqr' ? film.value : null)
 const lifePoster = '/assets/video/codeflowmu-life-zh.jpg'
 const wxbrMedia = 'https://joinwell52-ai.github.io/weixin-bridge/weixin-bridge-workbench'
 const filmTitle = computed(() => film.value === 'wxbr' ? (zh.value ? '微信桥，你的 AI 工作台！' : 'Your AI Workbench in WeChat')
   : film.value === 'ipm' ? (zh.value ? '这么快？' : 'Already?')
+  : film.value === 'aqr' ? (zh.value ? '又要扫码？' : 'Scan Again?')
   : film.value === 'codexmm' ? (zh.value ? '新同事' : 'The New Colleague') : isLifeFilm.value
   ? (zh.value ? 'AI 时代，把时间留给生活' : 'In the age of AI, make time for life')
   : (zh.value ? '多 AI 真实协作' : 'Real multi-agent collaboration'))
@@ -376,7 +377,7 @@ onBeforeUnmount(() => {
     >
       <div class="rc-video-modal__panel" :class="{ 'wxbr-panel': film === 'wxbr' }">
         <header>
-          <div><span>{{ film === 'wxbr' ? 'WXBR · FILM' : shortFilm === 'ipm' ? '即页 · Instant Page MCP（IPM）' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
+          <div><span>{{ film === 'wxbr' ? 'WXBR · FILM' : shortFilm === 'ipm' ? '即页 · Instant Page MCP（IPM）' : shortFilm === 'aqr' ? 'AQR · FILM' : shortFilm ? 'CodexMM · FILM' : isLifeFilm ? 'CODEFLOWMU · FILM' : 'CODEFLOWMU · PRODUCT DEMO' }}</span><strong>{{ filmTitle }} · {{ shortFilm ? 20 : 60 }} {{ zh ? '秒' : 'seconds' }}</strong></div>
           <button type="button" :aria-label="zh ? '关闭视频' : 'Close video'" @click="closeFullVideo">×</button>
         </header>
         <video
@@ -396,6 +397,7 @@ onBeforeUnmount(() => {
         <footer v-else-if="shortFilm">
           <span>{{ zh ? '普通话对白 · 中英双语字幕' : 'Mandarin audio · Chinese and English subtitles' }}</span>
           <a v-if="shortFilm === 'ipm'" :href="link('/' + props.lang + '/research/2026-12-22-instant-page-mcp-architecture')" @click="closeFullVideo">{{ zh ? '阅读即页图文详解' : 'Read the Instant Page article' }} →</a>
+          <a v-else-if="shortFilm === 'aqr'" href="https://github.com/joinwell52-AI/AQR-D">{{ zh ? 'AQR 项目与下载' : 'AQR & downloads' }} ↗</a>
           <a v-else href="https://github.com/joinwell52-AI/CodexMM">{{ zh ? 'CodexMM 项目与下载' : 'CodexMM & downloads' }} ↗</a>
         </footer>
         <footer v-else>

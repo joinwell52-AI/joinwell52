@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
-const emit = defineEmits<{ (event: 'play-film', film: 'codexmm' | 'ipm' | 'wxbr'): void }>()
+const emit = defineEmits<{ (event: 'play-film', film: 'codexmm' | 'ipm' | 'aqr' | 'wxbr'): void }>()
 
 const props = defineProps<{ lang: 'en' | 'zh' }>()
 const zh = computed(() => props.lang === 'zh')
@@ -65,6 +65,10 @@ const codexmm = 'https://github.com/joinwell52-AI/CodexMM'
           <a href="https://github.com/joinwell52-AI/AQR-D/releases">{{ zh ? 'Windows 下载' : 'Windows download' }}</a>
           <a href="https://joinwell52-ai.github.io/AQR-D/" target="_blank" rel="noopener">{{ zh ? '演示视频' : 'Demo video' }}</a>
         </div>
+        <button type="button" class="mm-film" aria-haspopup="dialog" @click="emit('play-film', 'aqr')">
+          <img :src="withBase('/assets/video/aqr.jpg')" alt="" loading="lazy" width="1280" height="720">
+          <span>▶ {{ zh ? '播放《又要扫码？》 · 20 秒' : 'Play Scan Again? · 20s' }}</span>
+        </button>
       </article>
 
       <article id="weixin-bridge" class="mcp-card">
