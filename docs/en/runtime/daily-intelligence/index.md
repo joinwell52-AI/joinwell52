@@ -11,6 +11,7 @@ This archive preserves the public daily reports for **Agent Research & Competito
 Dates are sorted newest first in **Asia/Shanghai** time.
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-24"><time>2026-12-24</time><div><strong>Agent Research and Product Intelligence</strong><span>44 observations, 8 analyses: persistent reasoning, durable approvals, message deduplication, concurrent roles and cross-user governance.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-23"><time>2026-12-23</time><div><strong>Agent research and competitive intelligence</strong><span>41 observations, 8 analyses: A2A lost-reply recovery, cancellation limits, Orca reverts, CatchBench licensing and employee governance.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-22"><time>2026-12-22</time><div><strong>Agent research and competitive intelligence</strong><span>43 observations,8 analyses:unconfirmed writes,A2A idempotency proposal,authority continuity and remote employee governance.</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-21"><time>2026-12-21</time><div><strong>Agent research and competitive intelligence</strong><span>18 observations,6 analyses:CatchBench board correction,approval recovery,retry budgets and passive wakeup.</span></div><b>→</b></a>

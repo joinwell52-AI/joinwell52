@@ -11,6 +11,7 @@ outline: false
 日期按 **Asia/Shanghai** 倒序排列。点击日期进入当天完整报告与原始公开来源。
 
 <div class="daily-intel-list">
+<a class="daily-intel-item" href="./2026-12-24"><time>2026-12-24</time><div><strong>Agent 核心研究与竞品动态</strong><span>44组观察、8组分析：持续推理、审批写稳、消息去重、并发岗位与跨用户治理。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-23"><time>2026-12-23</time><div><strong>Agent 核心研究与竞品动态</strong><span>41组观察、8组分析：A2A丢回执恢复、取消边界、Orca回退、CatchBench许可与数字员工治理。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-22"><time>2026-12-22</time><div><strong>Agent 核心研究与竞品动态</strong><span>43组观察、8组分析：未确认写入、A2A幂等提案、授权连续性与数字员工远程治理。</span></div><b>→</b></a>
 <a class="daily-intel-item" href="./2026-12-21"><time>2026-12-21</time><div><strong>Agent 核心研究与竞品动态</strong><span>18组观察、6组分析：CatchBench默认board纠错、批准恢复、失败预算与被动唤醒。</span></div><b>→</b></a>
