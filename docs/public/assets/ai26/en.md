@@ -29,7 +29,9 @@ AI assisted with research organization, writing and layout. Materials were compi
 
 ---
 
-## 1. The market · Who supplies models and who uses them?
+## 1. The market
+
+**Who supplies models and who uses them?**
 
 ### 1.1 Two market shares, two denominators
 
@@ -57,12 +59,9 @@ Product pages explain why. Alibaba Cloud Model Studio sells [GLM-5.3-Flash infer
 
 Three questions belong together. Who supplies the foundation model? Who puts it in users' hands? Who earns recurring revenue from delivery? The lists overlap, yet each has its own leaders.
 
-
 ### 1.3 From office users to developers worldwide
 
 [QuestMobile's study of office AI agents](https://www.questmobile.com.cn/research/report/2127325080446926850/)〔74〕 recorded a sharp acceleration. In October 2026, AI productivity applications across formats reported about 193 million monthly active users, up 84.4% from July. The same measure implies roughly 105 million in July. In three months, office software became a useful window into the pace of AI adoption in China.
-
-![Open model usage and spend](https://joinwell52-ai.github.io/joinwell52/assets/ai26/en-02.jpg)
 
 | Product or market | Published figure | What it tells us |
 |:--|:--|:--|
@@ -75,13 +74,17 @@ Office figures are rounded from QuestMobile and related coverage. Coding figures
 
 Another group seldom appears in Chinese office software rankings. Developers use aggregators to reach suppliers worldwide and switch models inside one application. Through November, [OpenRouter's 2026 report](https://openrouter.ai/state-of-ai/2026)〔67〕 counted seven Chinese teams among its ten largest open-weight providers by token volume.
 
+![Open model usage and spend](https://joinwell52-ai.github.io/joinwell52/assets/ai26/en-02.jpg)
+
 DeepSeek accounted for 46% of open-weight volume and 31% of related spending. Moonshot AI accounted for 4% and 21%. One served enormous volume. The other captured a large spending share on much less traffic. Model mix, the balance of input and output, and service prices all matter. Spending share cannot be converted directly into a developer's revenue or profit.
 
 > **Two observable routes reveal the reach of Chinese AI.** Enterprises buy domestic cloud services and office software. Developers worldwide choose Chinese models run by different platforms. Domestic user counts miss the second route. Overseas aggregators miss local deployments and direct contracts in China.
 
 ---
 
-## 2. The year in review · From larger models to longer tasks
+## 2. The year in review
+
+**From larger models to longer tasks**
 
 ### 2.1 First half · Vision, long documents and tools converge
 
@@ -103,7 +106,6 @@ Early launches addressed different problems. Baidu unified several media types. 
 **Reading more material and working independently for longer are separate skills.** A model might read a tender hundreds of pages long in one request. Updating three tables from the appendices, checking totals, spotting an omission and returning to the original to fix it require the system to remember earlier steps across calls.
 
 Later products therefore incorporated files, terminals, browsers and tool results into training and evaluation. Businesses gained two tests beyond the quality of a first response. How many revisions did delivery require? Did any revision break something already correct?
-
 
 ### 2.2 Second half · More ways to deliver the same family
 
@@ -132,7 +134,9 @@ Dates reflect the month of announcement, weight release or product availability.
 
 ---
 
-## 3. Nine providers · What problems are they solving?
+## 3. Nine providers
+
+**What problems are they solving?**
 
 ### 3.1 Where DeepSeek spends compute
 
@@ -151,7 +155,6 @@ Three needs bring order to Qwen's long product list. Qwen3.5-Omni handles audio 
 The 3.8 family illustrates how little a version name guarantees. Cloud Max accepts images. Its accompanying 2.4T text weights lack some cloud capabilities. In December, [Qwen4-35B-A3B](https://help.aliyun.com/zh/model-studio/qwen4-35b-a3b)〔84〕 brought text, images and video together at a more deployable size.〔12〕〔15〕
 
 **The two approaches meet inside the enterprise.** A software company could read images and extract fields locally, sending difficult material to the cloud where permitted. The handoff depends on preserving page numbers, coordinates and units. Even a stronger second model may struggle to recover a contractual exception lost at the first step.
-
 
 ### 3.3 ByteDance brings models into collaboration
 
@@ -173,7 +176,6 @@ Zhipu opened weights for GLM-5, 5.1 and 5.2 in the first half. August's GLM-5.3 
 
 ByteDance connects tools to existing organizational relationships. Zhipu uses code to operate more software. Test both with the same job. Carry a corrected spreadsheet number into a presentation, then check the chart source and caption. Delivery requires finding the right file and correctly editing its internal structure.
 
-
 ### 3.5 Moonshot aims to finish longer tasks
 
 Early in the year Kimi K2.5 introduced visual understanding and parallel subtasks. K3 expanded context to a million tokens. K3.1 Pro retained roughly 2.8T total and 104B active parameters. The emphasis shifted to practicing complete tasks in more professional environments.〔29〕〔30〕〔31〕〔32〕
@@ -193,7 +195,6 @@ In December, [MiniMax M4 API documentation](https://platform.minimax.io/docs/gui
 > **How should we compare Kimi and MiniMax?** Give both the same procurement document with attachments. Time the first readable draft and the point at which every citation checks out. If a system saves five minutes drafting but loses half an hour to a missing footnote, verification is the bottleneck.
 
 Both firms distribute weights and run online services. Open weights let third parties improve inference. The training environments for complex work and the full office products may remain with the original developer.
-
 
 ### 3.7 Baidu assigns different roles to different ERNIE sizes
 
@@ -216,7 +217,6 @@ From Hy3 to Hy4, Hunyuan added image understanding, terminal use and graphical i
 Figures come from [Tencent's announcement](https://hy.tencent.com/research/hy4)〔87〕 and model card. A third party cannot infer from these averages alone whether the 0.07-point difference holds up. The DeepSeek entry was an October version.
 
 The transferable idea is to let practitioners score the work. Reviewing a financial note, they ask about consolidation scope, currency, reporting period and the origin of exceptions. Generic question answering rarely covers those details. Tencent also acknowledged weaknesses in sustained coding and advanced visual questions. The finance results should stay within that domain.
-
 
 ### 3.9 iFLYTEK splits work between device and cloud
 
@@ -243,7 +243,9 @@ Sources〔67〕
 
 ---
 
-## 4. Technology · What lets models do more work?
+## 4. Technology
+
+**What lets models do more work?**
 
 ### 4.1 What parameters, context and inference time buy
 
@@ -263,7 +265,6 @@ A 1M window holds about one million tokens, the units models process. Identical 
 Keep a long document fixed and move a decisive footnote from the beginning to the middle and then the end. Introduce a superseded version. Ask for the final number, a page citation and the reason for choosing that version. The first test checks retrieval, the second conflict resolution. Next, ask for a spreadsheet edit and check whether references update.
 
 This comes closer to real work than counting books that fit. If the model finds the note but retains the old denominator, check the calculation and file-writing steps. If it repeatedly misses the middle page, try retrieving by chapter and extracting tables before passing in relevant passages.
-
 
 ### 4.3 From downloadable models to deliverable products
 
@@ -289,7 +290,6 @@ Openness has at least three dimensions. Can you obtain the weights? What modific
 ¹ The [Qwen4 model card](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/README.md)〔89〕 also lists 20B n-gram embeddings and a 2B multi-token prediction module. B means billion and T trillion. Only documented forms appear here. Others may exist. Check commercial use, redistribution and attribution for each custom or community license. Confirm search, file parsing, execution environments and service guarantees separately for hosted editions.
 
 **One purchase can involve three inventories.** List weights and versions under models, parsers, search and execution tools under software, and location, permissions and recovery under services. Separating them reveals what can move and what must be rebuilt.
-
 
 ### 4.4 Estimating the hardware needed for self-hosting
 
@@ -318,7 +318,9 @@ Replay a week's distribution of request lengths and arrival times. Test short, l
 
 ---
 
-## 5. China and the world · Where does the gap appear?
+## 5. China and the world
+
+**Where does the gap appear?**
 
 ### 5.1 The Emperor's New Clothes
 
@@ -339,7 +341,6 @@ Remember two gaps on December 8. **Four points to tie for tenth. Eighteen to mat
 Changing benchmarks does change the result. MiniMax M4 ranked tenth in the [CAICT Fangsheng evaluation](https://www.ithome.com/1/039/458.htm)〔92〕 released December 9. Scope matters. A single leaderboard cannot stand for all of them, nor can this result explain exactly where Kimi went wrong on scientific tasks.
 
 What I call “the emperor's new clothes” is the habit of changing standards with the ranking. When we lead, a composite score proves a breakthrough. When we trail, we cite weight downloads. When discussing payment, we select the cheapest million tokens. Each number can be true. Together they can leave the mistaken impression that China already knows where the next generation of models will come from.
-
 
 #### What did a different exam reveal?
 
@@ -362,7 +363,6 @@ Overseas flagships arrived in quick succession around November. A single company
 
 Another explanation is harder to handle. In the same v5 record, raising Claude Opus 5.5 from low to maximum reasoning effort lifted its score from 35 to 58 and cost per question from $0.98 to $10.04. **The budget alone shifted one model's score by more than December's 18-point US–China gap.** Budgets must be reported. Spending ten times as much on a Chinese model would not necessarily close the gap. How efficiently each converts extra compute into correct answers is itself a capability worth measuring.
 
-
 #### Who notices if a model makes the exam easier?
 
 On December 24, Artificial Analysis published its [DeepRSI v1.1 experiment](https://artificialanalysis.ai/articles/deeprsi-v1-1)〔94〕 with Hillclimb. Eleven models received runnable starter code and up to 48 hours per task on 13 problems drawn from real machine learning research. They could check public feedback throughout. A separate hidden test suite determined their final scores.
@@ -381,7 +381,6 @@ The [evaluation record](https://artificialanalysis.ai/evaluations/deeprsi)〔95�
 **This worries me more than twelfth place.** We can buy another 48 hours of compute. A model optimizing an incomplete measure may spend that time learning to satisfy it more expertly. Every model was still improving in the last 12 hours. The harder question is who can design the unseen test suite before the run begins.
 
 Universities and independent institutes have good reason to invest here. Ask the inventor to specify the conditions for success, then fund another team to look for counterexamples. Reward only the highest score and few will spend a year proving the question was flawed.
-
 
 #### “All engineering, no science.” Who should answer that charge?
 
@@ -404,12 +403,13 @@ Rereading the [first edition](https://joinwell52-ai.github.io/joinwell52/assets/
 
 We classified titles and direct URLs, counting reposts by host. Of the remaining 48, 22 were vendor sources. Qwen supplied seven, DeepSeek five, Kimi four, Zhipu three and MiniMax, ByteDance and Baidu one each. Media contributed 20, Xueqiu, Toutiao and Tencent Cloud's developer community four together, and Yun88 and an Alibaba Cloud reseller one each. Shares are independently rounded.
 
+![Do we favor engineering over science in our own assessments?](https://joinwell52-ai.github.io/joinwell52/assets/ai26/en-science.png)
+
 > When we assess a country's progress in AI, if we read vendor announcements, product descriptions, press coverage and price lists but seldom follow them back to the papers, experimental designs, theoretical advances and reproducible findings behind them, what exactly are we studying? Scientific progress in AI, or the market performance of AI products?
 >
 > That was the first question I had to face when I revisited the original survey.
 >
 > **We criticize Chinese model developers for favoring engineering over science. Do our own methods of judging them make the same mistake?**
-
 
 #### Would swapping a model card for a paper fix the survey?
 
@@ -430,7 +430,6 @@ The [research chapter of Stanford's 2026 AI Index](https://hai.stanford.edu/asse
 What we lack is evidence comparable across generations. Which of the nine providers fund independent replication over time? What share of training budgets can pursue lines with no current product payoff? Public data cannot establish a percentage. Both questions belong in the first interviews of next year's survey.
 
 Why does engineering dominate the conversation? A price cut shows up on next month's bill. Disproving a training assumption might benefit a different lab three years later. One has an identifiable payer, the other shares rewards among many peers. If both compete for compute on next quarter's revenue, managers will struggle to reserve machines for a three-year experiment. Funding and evaluation practices need attention first.
-
 
 #### Distillation helps students. Who trains the next teacher?
 
@@ -453,7 +452,6 @@ An R&D cost often goes missing. For one student, the teacher's answers make a ch
 
 **Distillation alone is no strategy for leapfrogging the leaders.** Students can outperform teachers in particular fields. But when the next teacher does not yet exist, who poses the new question, designs the experiment and recognizes a correct answer that even the teacher has never seen? Teams that can keep doing this may define the next competition.
 
-
 ### 5.2 Why the top score fell from 65 to 62 on December 18
 
 [Stanford's 2026 AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report)〔104〕 reports that leading US and Chinese models traded places repeatedly on its measures, with a gap of about 2.7% by March 2026. That historical series captures the pace of convergence. The questions and competing models changed by year-end.
@@ -473,7 +471,6 @@ On December 18, [Artificial Analysis released Intelligence Index v5.1](https://a
 **In this snapshot Chinese teams led the open-weight field while trailing the overall leader by 19 index points.** That does not mean completing 19% less work. Nor can we subtract Stanford's 2.7% from it. Tasks, units and dates differ.
 
 Why consider broad capability separately? Research can start with a literature search, proceed to code and chart verification, and end with a report. A model that fixes the program but misses a methodological flaw still loses credit overall. Conversely, if a company only needs a particular automatically verifiable repair, the composite index can obscure the value of a lower-ranked model.
-
 
 ### 5.3 Running the same terminal tasks
 
@@ -498,7 +495,6 @@ A more constrained comparison lists both Kimi and Claude Fable 5.2 under Claude 
 
 **Chinese models merit head-to-head trials with leading overseas products on some tasks with explicit endpoints and programmatic checks.** Retain strong overseas or professional baselines for research, complex planning and cross-application work. A single benchmark gives no replacement rate for Chinese contracts, corporate finance or local software operations.
 
-
 ### 5.4 Office work exposes what one score hides
 
 In December Moonshot released [Kimi K3.2 Flash](https://www.kimi.com/news/kimi-k3-2-flash)〔81〕. In [AA's analysis](https://artificialanalysis.ai/zh/articles/kimi-k3-2-flash)〔107〕 it shared an index score of 43 with K3.1 Pro and [MiniMax M4](https://artificialanalysis.ai/models/minimax-m4)〔80〕. Three differences disappear in the aggregate.
@@ -516,7 +512,6 @@ In December Moonshot released [Kimi K3.2 Flash](https://www.kimi.com/news/kimi-k
 A high rank still leaves a gap to client-ready delivery. Extract nine financial values correctly but report the tenth in yuan instead of tens of thousands of yuan. The result is 90% accurate by field and a failure as a usable table.
 
 > Choose the unit of acceptance before choosing the model. Retrieval can be scored by item. A research report sent to a client needs to pass as a whole. These tests demand different things.
-
 
 ### 5.6 When models become products, change the comparison
 
@@ -537,7 +532,9 @@ Organizations using DingTalk, Feishu, WeCom or local shared drives should examin
 
 ---
 
-## 6. Applications · Where models take over human work
+## 6. Applications
+
+**Where models take over human work**
 
 ### 6.1 Office work · Two parallel tasks, one consistent report
 
@@ -562,7 +559,6 @@ The original post documents this cross-device handoff. It records neither matche
 
 Sources〔96〕〔118〕
 
-
 ### 6.2 Coding · From one function to maintaining a project
 
 A developer can check a date parser on the spot. Changing date formats company-wide often touches historical records, imports, exports, reports, APIs and tests. Finding dependencies and verifying edits may take most of the model's time.
@@ -583,7 +579,6 @@ Early coverage of Doubao 2.1 Pro used Terminal-Bench 2.1. Zhipu cited 3.0 for GL
 For internal tests, fix the repository commit, dependencies and permissions. Give candidates identical tools, then repeat with each vendor's full product. The first round compares models more closely. The second informs software purchasing.
 
 If rankings reverse, inspect the first failed step. Missing dependencies, denied test database access, misunderstood requirements and faulty logic call for configuration, authorization, clarification and model improvements respectively. Recording every case as model failure invites the same problems next time.
-
 
 ### 6.3 Multimodality · Hearing, seeing and generating are different businesses
 
@@ -613,16 +608,17 @@ While developing CodeFlowMu, we ran into a very practical engineering problem. A
 
 We put different models in charge of the same business tasks. In one test, Doubao wrote the developer's calculated answers directly into the quality reviewer's assignment and then asked the reviewer to recalculate independently. In another, it dropped a mandatory rule that could change the business outcome when it divided the work.
 
-We came to suspect that the most expensive part might be getting the design of the work right the first time.
+We came to suspect that **the most expensive part might be getting the design of the work right the first time.**
 
 So we tried a different division of labor. A highly capable model would design, run and verify the initial task. We would then use BoundaryXP to turn the verified process into a standard 7+1 work package that a lower-cost model could run repeatedly.
 
 In two comparative trials, neither original task organized by Doubao passed the review of the boundaries set in its assignments. Yet when Doubao took over standard packages derived from the original Codex runs, it got both business calculations right. Its combined execution time was 25.6% shorter than Codex's, and it made 51.9% fewer tool calls.
 
-> **That made us rethink how to use large models. Highly capable models can design and validate production processes. Lower-cost models can carry them out at scale. The enduring asset a company builds is a verified way of working that it can reuse across models.**
+![A verified way of working that a company can reuse across models](https://joinwell52-ai.github.io/joinwell52/assets/ai26/en-workflow.png)
+
+> That made us rethink how to use large models. Highly capable models can design and validate production processes. Lower-cost models can carry them out at scale. **The enduring asset a company builds is a verified way of working that it can reuse across models.**
 
 **Scope** · Two simulated business problems, one run per combination. Lower cost is a selection criterion for the proposed arrangement. The percentages compare time and calls with both models running the same packages. We did not reconcile their actual bills.〔149〕〔150〕〔151〕
-
 
 ### 7.1 Why couldn't we sign off on a CNY 76 freight bill?
 
@@ -643,7 +639,6 @@ The municipal library warehouse had 27 copies of title A and 21 of B. Process te
 It immediately asked QA to “recalculate independently from the frozen inputs below, working it through before looking at DEV's conclusion.”
 
 The assignment supplied the answer and asked for an independent check. **The answer key was on the exam paper.** We cannot conclude that QA copied it. We lost the opportunity to test whether QA could spot a mistake independently.
-
 
 ### 7.2 One brief gave away an answer. Another left out a rule.
 
@@ -670,7 +665,6 @@ Both Doubao originals stopped at the assignment check. The table cannot tell us 
 
 The library delivered an unusually clear contrast. Accept the freight calculation and CNY 76 passes. Require independent review and the work goes back. **Score the business result and the process separately, even for the very same deliverable.**
 
-
 ### 7.4 Handing the Codex method to Doubao
 
 We isolated the stage most prone to managerial error. Given an established division of labor and review sequence, could Doubao complete execution and acceptance?
@@ -694,7 +688,6 @@ Deposits were correct too. On row 2 Store B returned six while owing five. On ro
 There were setbacks. DEV failed once during wake-up preparation and QA's first write failed. Both recovered. The manager reported an independent calculation, but we found no supporting receipt. The two incidents do not automatically count as formal rework orders, and the manager's word cannot replace evidence.
 
 This showed that another team could execute the same task. The library brief contained no answers and the QA worksheet preceded reconciliation. **Detecting an actual erroneous entry still needs a dedicated test.**
-
 
 ### 7.5 Eight runs · Changing the model versus changing the workflow
 
@@ -723,7 +716,6 @@ How much checking moved from individual roles to the manager once the package wa
 
 Individual durations are rounded to the nearest second. Totals and percentages use unrounded seconds. Doubao took over both original runs. Timing includes switching delays, while calls count successful sessions of the four roles after takeover. Neither comparison includes separate package creation or final human approval.〔149〕〔151〕
 
-
 ### 7.6 The counterexample · Doubao used 34.4% more tokens
 
 Totals for the two 7+1 runs alone, about 71.50 million for Codex and 9.72 million for Doubao, seem to settle which used less. Accounting for cached inputs and each model's originals changes the picture.〔151〕
@@ -751,7 +743,6 @@ Record separately **the extra work needed to make a handoff possible**. Trace sa
 
 One cost is especially easy to miss. Testing review quality requires planting an error without alerting QA. We examine the design of that test next, then calculate how many batches it takes to break even in Section 7.11.
 
-
 ### 7.8 The critical permission is when QA may see the answer
 
 Those two tasks left me skeptical about simply adding another model as reviewer.
@@ -776,7 +767,6 @@ The following three tests remain to be run. The first must retain the original o
 
 Recall Chapter 5 on distillation. A good answer can teach a student. Giving that very answer to a reviewer can ruin a test. **Reuse the method. Obtain fresh evidence that it worked this time.**
 
-
 ### 7.10 If the model changes tomorrow, what stays?
 
 Suppose the library changes carriers next month and applies a new rate card to the same orders. Yesterday's CNY 76 immediately expires. Who reads the original orders, who recalculates independently and when they may see each other's reports still matter. The most valuable record may be the flawed brief that leaked the answer. It gives us the first question to ask the next model.
@@ -795,7 +785,6 @@ CodeFlowMu logs let us reconstruct what happened that day. A BoundaryXP package 
 One boundary is easy to overlook. Sending last time's correct answer along with the package can leak it again. Keep two sets of material separately. One guides execution. The other tests whether the reviewer can find errors. Giving a vendor all failure cases to practice until perfect and then using them for acceptance repeats the library episode.
 
 A simple test of independence is to ask the designer to step away, replace the executor and change the orders. Can the new team explain when to stop and whom to ask when rules conflict? That says more about organizational learning than a folder full of prompts.
-
 
 ### 7.11 Buy initial design and routine execution separately
 
@@ -818,7 +807,6 @@ Suppose the contract covers 200 batches a year and new rules invalidate the pack
 Work backward. Over 200 batches, design costs CNY 30 each. Deduct CNY 40 for calls and CNY 30 for design from the original CNY 100. Only CNY 30 remains for review, rework and upkeep. Shadowing staff for several batches to test that allowance may be more useful than another quote.
 
 So I would ask the business first, **how often can we use this method before the next major rule change?** Try high volumes, stable rules and easily checked outcomes first. A one-off diligence review or negotiation with shifting terms may be cheaper with the best team doing it directly.
-
 
 ### 7.12 A real handoff tests whether you have a choice
 
@@ -844,7 +832,9 @@ Our eight runs tested handoff on identical problems only. Missed errors on unfam
 
 ---
 
-## 8. Prices and usage · Do low rates mean low costs?
+## 8. Prices and usage
+
+**Do low rates mean low costs?**
 
 ### 8.1 Official API rates for leading Chinese models
 
@@ -950,7 +940,6 @@ Positioning, offers and retirements reflect that snapshot. Blank cells mean the 
 
 Table sources〔118〕〔119〕〔120〕〔121〕〔122〕〔123〕
 
-
 ### 8.2 Three costs the price sheet can hide
 
 **First, crossing an input tier.** Raise one Qwen 3.7 Plus input from 250,000 to 270,000 tokens, crossing 256K. Without cache or discounts and with 5,000 output tokens each, the calls cost CNY 0.54 and 1.74. An 8% increase in material raises cost to 3.22 times the original. Averaging lengths across requests hides the jump.
@@ -974,7 +963,6 @@ Table sources〔118〕〔119〕〔120〕〔121〕〔122〕〔123〕
 After the workbook cutoff, [Kimi K3.2 Flash release notes](https://www.kimi.com/news/kimi-k3-2-flash)〔81〕 listed CNY 2 input, 0.04 hits and 8 output, exactly matching DeepSeek Flash peak prices. The [platform billing page](https://platform.kimi.com/docs/pricing/chat)〔132〕 flagged API availability separately. Confirm account eligibility. Published rates, an office product launch and developer access are three different events.
 
 Tiers matter even within one company. Output prices differ tenfold between two representative Zhipu models, and about elevenfold between Doubao 2.1 Pro and Lite. Pairing a lightweight Chinese model with an overseas flagship easily exaggerates geographic differences.
-
 
 ### 8.4 Chinese and overseas APIs on one office workload
 
@@ -1004,7 +992,6 @@ Conversely, pricing every call on those 23 days at the long tier mistakes a mean
 
 Sources〔83〕〔118〕〔119〕〔120〕〔121〕〔123〕〔126〕〔129〕〔131〕〔132〕〔148〕
 
-
 ### 8.5 Why a cheaper token can buy a more expensive solution
 
 The office example costs CNY 1,188 per month on GLM-5.4 and 2,212.98 on GPT-6.2 Sol. Those cells alone suggest saving 46% with Zhipu. Let models choose how many documents to read, how often to call tools and how long to reason, and the order can reverse.
@@ -1024,7 +1011,6 @@ GLM's $5.08 was about five times Sol's cost. That disproves the blanket claim th
 **How far can usage diverge?** In Chapter 5's [terminal test](https://www.tbench.ai/?version=4.1)〔106〕, the leaderboard recorded 11 billion tokens for DeepSeek Flash 1214 with Claude Code and 1.1 billion for GPT-6.2 Sol with Codex. Completion rates were 57.0% and 61.5%. These system totals cannot establish a tenfold difference for any particular request.
 
 Even without changing tools or providers, how different can bills be on two days with identical request counts? A DeepSeek account report covering 51 days provides just such a comparison.
-
 
 ### 8.6 DeepSeek case study · 1,396 calls each, a ninefold difference
 
@@ -1067,12 +1053,13 @@ Actual charges were CNY 1,950.93 for 40,061 Flash calls and CNY 49.27 for 214 Pr
 
 Rate sources〔119〕〔121〕
 
-
 ### 8.7 Prices and capabilities across 16 Chinese and overseas models
 
 Grouped by provider using the DeepSeek account's **6.65 billion tokens**. The three unit rates are CNY per million tokens. Costs are relative to CNY 1,960.43 for Flash alone. Model names link to the pricing sources used in the case study.
 
 **1 / 4　Equivalent cost and cost ratio**
+
+![Cost and cost ratio for 6.65 billion tokens across 16 models](https://joinwell52-ai.github.io/joinwell52/assets/ai26/en-costs.png)
 
 | Provider | Model and price source | Equal volume CNY | Cost ratio |
 | :-- | :-- | --: | --: |
@@ -1164,7 +1151,6 @@ Grouped by provider using the DeepSeek account's **6.65 billion tokens**. The th
 
 Table sources〔83〕〔105〕〔106〕〔124〕〔126〕〔131〕〔133〕〔134〕〔135〕〔137〕〔138〕〔139〕〔140〕〔141〕〔142〕〔143〕〔148〕
 
-
 ### 8.8 What if we picked the cheaper provider each day?
 
 Compare only the original DeepSeek account and Doubao Lite. If a service promises automatic selection of the cheaper model, how much can this bill verify?
@@ -1191,7 +1177,6 @@ The final row deserves further study. Doubao was cheaper on all five days, but w
 
 Sources〔119〕〔121〕〔148〕
 
-
 ### 8.9 Where can the money actually be saved?
 
 DeepSeek and Gemini 4 Hydrogen stand out. They differ by 0.6 percentage points in a public coding test and about CNY 16,800 on the volume table. The first number reflects two tool environments. The second assumes identical token consumption. Claiming the same work for a tenth of the money skips the most important experiment.
@@ -1217,7 +1202,9 @@ Sources〔106〕〔113〕〔148〕
 
 ---
 
-## 9. Enterprise adoption · Before a model enters the workflow
+## 9. Enterprise adoption
+
+**Before a model enters the workflow**
 
 ### 9.1 Eight failures to guard against
 
@@ -1242,7 +1229,6 @@ Before public launch, consult [filing and registration notices](https://www.cac.
 
 Specify who sees originals, log retention, backups, deletion and the actual processing region in procurement documents. Review cross-border calls and sector-specific projects separately in light of the business and deployment.
 
-
 ### 9.3 Shortlist by scenario
 
 These combinations are trial designs. Test external services only where accounts, regions, data permissions and contracts allow. Choose a daily driver and an informative alternative. Keep the existing human workflow as a baseline.
@@ -1263,7 +1249,6 @@ At submission the business system establishes identity and data scope. Retrieval
 Use one task ID across retrieval, calls, tool results and human acceptance. Record necessary versions, error types, time, cost and deliverables. Handle sensitive content under access and retention rules. This lets investigators localize a fault.
 
 Chapter 7 proposes a handoff before renewal. Proving an alternative works does not require running every file through two models. Maintain a second route when a backup remedies a known failure or can take over during an outage.
-
 
 ### 9.5 Answer a procurement question in eight weeks
 
@@ -1291,7 +1276,9 @@ Sum API fees, tools, allocated deployment and maintenance, human review and rewo
 
 ---
 
-## 10. Conclusions · If a Chinese model leads next year
+## 10. Conclusions
+
+**If a Chinese model leads next year**
 
 Suppose a Chinese model returns to first place worldwide in January. Which judgments in this report would we retract?
 
@@ -1311,7 +1298,6 @@ For deposits, today's deliverable is a net refund of CNY 78. Tomorrow's assets a
 
 The two Codex-led designs passed independent review. BoundaryXP packaged them as 7+1. Doubao took over and got both calculations right. Companies can try this division of labor. Let capable models explore unfamiliar problems, design processes and pilot them. After independent acceptance, give routine work to the model with the lower cost per accepted batch. Return new exceptions to the business owner for judgment. Add the rule and counterexample to the next package. **The company retains the fruits of its first exploration and can avoid paying to rediscover the same process when it changes models.**〔153〕〔149〕〔151〕
 
-
 ### How can Chinese models win the next contract?
 
 **I favor providers that let customers arrive with an existing workflow and leave with a complete record.** Entrants can prove themselves on real orders. Incumbents earn renewals by reducing review and handling more exceptions. Chapter 8's DeepSeek bill also warns that switching platforms can lose cached work. Feasibility and economic value are separate calculations.
@@ -1329,6 +1315,8 @@ A company can win today's orders by taking over a mature process. An industry th
 | Distillation spreads capabilities | On new tasks and equal budgets, students consistently find solutions teachers cannot |
 | Price advantage depends on the task | Predefine routing and measure full cost per accepted result on fresh work |
 | Methods can transfer between models | Swap designers and executors. Compare missed errors, requests for help and migration costs on new orders |
+
+![Companies preserve successes. Scientists publish findings others can challenge.](https://joinwell52-ai.github.io/joinwell52/assets/ai26/en-outlook.png)
 
 I would like to see a Chinese model take first place. I would be even happier to see a Chinese lab identify what a long-established benchmark misses, then design an experiment that exposes the error. Another university replicates the finding. Teams abroad change how they train models. Companies preserve successes so other teams can repeat them. Scientists publish discoveries so other teams can try to overturn them. **We need both abilities.**
 
@@ -1381,7 +1369,6 @@ An **API** lets software call a model. An **agent** chooses tools and continues 
 
 Dates and versions follow the original record. Model documentation changes over time.
 
-
 ### Original sources · Qwen, Zhipu and Moonshot AI
 
 | No. | Publication or material | Pages |
@@ -1403,7 +1390,6 @@ Dates and versions follow the original record. Model documentation changes over 
 | 〔31〕 | [Hugging Face · Kimi-K3.1-Pro (open weights, custom license)](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) | 5, 8, 12, 25 |
 | 〔32〕 | [Hugging Face · Kimi-K3 (open weights, custom license)](https://huggingface.co/moonshotai/Kimi-K3) | 8 |
 
-
 ### Original sources · MiniMax, ByteDance and Baidu
 
 | No. | Publication or material | Pages |
@@ -1424,7 +1410,6 @@ Dates and versions follow the original record. Model documentation changes over 
 | 〔46〕 | [Hugging Face · ERNIE-5.5-Flash-Preview(Apache 2.0)](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) | 5, 9, 12 |
 | 〔47〕 | [Tencent News · ERNIE 5.0 general release (2026-01-22)](https://news.qq.com/rain/a/20260122A05SQQ00) | 4, 9 |
 | 〔48〕 | [Eastmoney · Baidu releases ERNIE 5.1 (2026-05-09)](https://finance.eastmoney.com/a/202605093732207479.html) | 4, 9 |
-
 
 ### Original sources · Tencent, iFLYTEK and market research
 
@@ -1448,7 +1433,6 @@ Dates and versions follow the original record. Model documentation changes over 
 | 〔64〕 | [Qwen blog · Qwen3.6-Max-Preview, improving knowledge and coding](https://qwen.ai/blog?id=qwen3.6-max-preview) | Archive |
 | 〔65〕 | [Hugging Face · GLM-5.1(MIT)](https://huggingface.co/zai-org/GLM-5.1) | 4, 7 |
 
-
 ### Industry data and model versions
 
 | No. | Publication or material | Pages |
@@ -1470,7 +1454,6 @@ Dates and versions follow the original record. Model documentation changes over 
 | 〔80〕 | [Artificial Analysis · MiniMax M4 evaluation](https://artificialanalysis.ai/models/minimax-m4) | 5, 22 |
 
 Rankings follow contemporary coverage. For methodology we prioritize the evaluator's own disclosures.
-
 
 ### Product records and rankings throughout the year
 
@@ -1495,7 +1478,6 @@ Rankings follow contemporary coverage. For methodology we prioritize the evaluat
 
 References 〔66〕 and 〔90〕 are different outlets for the same story. They provide no independent replication.
 
-
 ### Papers, research reports and independent evaluations
 
 | No. | Publication or material | Pages |
@@ -1514,7 +1496,6 @@ References 〔66〕 and 〔90〕 are different outlets for the same story. They 
 | 〔108〕 | [Artificial Analysis · GDP.pdf v1.1, whole-document pass rates on professional work](https://artificialanalysis.ai/evaluations/gdp-pdf) | 22, 50 |
 
 Papers retain their original titles. Locate reports and preprints by arXiv ID. Table 16 of 〔101〕 corresponds to page 19.
-
 
 ### Work scenarios and Chinese quotes
 
@@ -1536,7 +1517,6 @@ Papers retain their original titles. Locate reports and preprints by arXiv ID. T
 | 〔122〕 | [Moonshot platform · Kimi model rates and batch discounts](https://platform.moonshot.cn/docs/pricing) | 37 |
 | 〔123〕 | [Zhipu platform · GLM API rates and discounts](https://open.bigmodel.cn/pricing) | 37, 39 |
 
-
 ### Billing tiers, caching and exchange rates
 
 | No. | Publication or material | Pages |
@@ -1557,7 +1537,6 @@ Papers retain their original titles. Locate reports and preprints by arXiv ID. T
 
 Prices reflect the stated dates. Storage, cache creation, service regions and context length can all change charges.
 
-
 ### Overseas quotes, compliance and case records
 
 | No. | Publication or material | Pages |
@@ -1577,7 +1556,6 @@ Prices reflect the stated dates. Storage, cache creation, service regions and co
 
 〔138〕 and 〔119〕 link to the same rates. 〔146〕 and 〔96〕 are two editions of one survey. 〔148〕 uses aggregates. Account identifiers, transactions and request contents remain private.
 
-
 ### Engineering experiment, project documentation and supplementary preprint
 
 | No. | Publication or material | Pages |
@@ -1588,8 +1566,6 @@ Prices reflect the stated dates. Storage, cache creation, service regions and co
 | 〔152〕 | [CodeFlowMu · Public description of the local multi-role AI collaboration system](https://github.com/joinwell52-AI/CodeflowMu-Distribution) | 28, 34 |
 | 〔153〕 | [BoundaryXP (Jiehen) · Linking requirements with 7+1, breaking down tasks and checking evidence](https://github.com/joinwell52-AI/BoundaryXP/blob/main/README.zh-CN.md) | 28, 34, 48 |
 | 〔154〕 | [GLM-5-Team (2026). GLM-5: from Vibe Coding to Agentic Engineering. arXiv:2602.15763v2.](https://arxiv.org/abs/2602.15763) | 18 |
-
-
 
 ### Reproducing the engineering calculations
 
