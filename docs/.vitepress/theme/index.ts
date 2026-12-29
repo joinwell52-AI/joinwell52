@@ -2,6 +2,7 @@ import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import { withBase } from 'vitepress'
+import { standaloneReports } from '../standaloneReports'
 import PortalHome from './components/PortalHome.vue'
 import ArticleCover from './components/ArticleCover.vue'
 import ArticleTableScroll from './components/ArticleTableScroll.vue'
@@ -278,6 +279,16 @@ export default {
     app.component('ResearchCenterHome', ResearchCenterHome)
 
     if (typeof window !== 'undefined') {
+      // In production these pages own the entire document, including its head.
+      if (import.meta.env.PROD) {
+        const reports = new Set([...standaloneReports.keys()].map(path => withBase('/' + path)))
+        router.onBeforeRouteChange = href => {
+          const url = new URL(href, window.location.href)
+          if (!reports.has(url.pathname.replace(/\.html$/, ''))) return
+          window.location.assign(url.href)
+          return false
+        }
+      }
       const apply = () => window.requestAnimationFrame(enhancePortal)
       window.setTimeout(apply, 0)
       window.setTimeout(apply, 160)

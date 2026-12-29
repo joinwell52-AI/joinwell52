@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { standaloneReports } from './standaloneReports'
 
 // Reassemble the byte-exact master before VitePress copies public assets.
 const film = Buffer.concat(['00', '01', '02', '03', '04'].map(part =>
@@ -113,6 +114,11 @@ export default defineConfig({
   description: 'Digital Employee Works — turning general-purpose AI into Digital Employees with positions, responsibilities, skills, workflows, and verifiable work results',
   base: '/joinwell52/',
   cleanUrls: true,
+  transformHtml(_html, _file, { page, siteConfig }) {
+    const edition = standaloneReports.get(page.replace(/\.md$/, ''))
+    if (!edition) return
+    return readFileSync(resolve(siteConfig.srcDir, 'public/assets', edition, 'report.html'), 'utf8')
+  },
   markdown: { math: true },
   // Evidence attachments are copied as static files. They are not VitePress pages.
   srcExclude: ['public/**'],
