@@ -1,0 +1,30 @@
+---
+title: "13 条微信线路，哪个 AI 还在忙？微信桥 0.3.12 把任务进度放到了一屏里"
+description: "在电脑上筛选个人和群聊任务，查找等待审批的对话。实测 MCP 自动重载，升级时保留原来的 Codex 连接。"
+cover: "/assets/wxbr-0312/zh.png"
+date: "2026-12-29"
+published_date: "2026-12-29"
+edition: "research-center"
+lifecycle: "Published"
+publication_authorized: true
+column: "digital-employee"
+category: "daily"
+article_type: "technical-analysis"
+language: "zh-CN"
+layout: "page"
+sidebar: false
+aside: false
+lang: "zh-CN"
+---
+
+<script setup>
+import { withBase } from "vitepress"
+</script>
+
+<article class="wxnote"><nav><b>观察笔记　/　10</b><a :href="withBase('/en/research/2026-12-29-weixin-bridge-task-monitor')">English →</a></nav><h1>13 条微信线路，哪个 AI 还在忙？微信桥 0.3.12 把任务进度放到了一屏里</h1><img :src="withBase('/assets/wxbr-0312/zh.png')" alt="电脑前的一组聊天气泡中，一条正在执行的对话亮起" width="1672" height="941" /><figure><a :href="withBase('/assets/wxbr-0312/overview.jpg')" target="_blank" rel="noopener"><img :src="withBase('/assets/wxbr-0312/overview.jpg')" alt="微信桥 0.3.12 任务监控总览" /></a><figcaption>图 1　20:15:10，电脑端实拍。13 条线路中，1 条正在执行，11 条空闲，1 条状态未知。</figcaption></figure><p class="first">截下这张图时，正在忙的那个 AI，就是在写你现在读的这篇文章。</p><p>我们在电脑上打开微信桥，把个人对话和群聊放在一起看。第一行的 Codex 已经忙了 1 分 38 秒。紧挨着它的「开心农场」群聊，状态是空闲。</p><p>要是只看微信，两边看起来都一样，谁也没发来新消息。</p><p>微信桥让你用微信接着和电脑上的 AI 聊天。每个接入的对话或群聊，都有一条自己的线路。只有一两条时，切过去问一句「做完了吗」很方便。等报表、资料检索和群里的协作同时开工，你最想知道的可能是<strong>哪件事在等我，哪件事我可以放心让它继续做？</strong></p><h2 data-no="01　/　任务监控">点一下「正在执行」，13 条就剩 1 条</h2><p>在电脑上对 AI 说「微信桥设置」，打开<strong>任务监控</strong>。点顶部的状态卡片，下面就只列出符合条件的对话。接了多个微信账号，还能按账号筛选。</p><figure><a :href="withBase('/assets/wxbr-0312/running.jpg')" target="_blank" rel="noopener"><img :src="withBase('/assets/wxbr-0312/running.jpg')" alt="按正在执行筛选后的微信桥任务监控" /></a><figcaption>图 2　20:16:31，同一轮任务已经执行了 2 分 59 秒。右侧还能看到最近一次确认状态的时间。</figcaption></figure><p>比如出门前只剩五分钟，我会先看「等待审批」和「需电脑确认」。前者提示有决定要做，可以去核对审批请求。后者提醒我，得趁还在电脑旁把事情处理好。</p><p>「排队中」表示任务还在等开工。「空闲」只说明当前没有任务在执行。至于「状态未知」，要看最近确认时间。AI 客户端没提供进度，或者上次确认已经太久，微信桥就会这样标记。</p><blockquote><strong>我们截图时就碰到了一次。</strong> 页面一度没读到可用数据，随后又显示出 13 条线路。看到「未知」时，先刷新、核对原对话，别急着把同一份任务再发一遍。</blockquote><h2 data-no="02　/　续聊诊断">AI 已经空闲，微信却没收到文件？</h2><p>「做完了」和「发到了」是两件事。往下看，实机上当天上午 9 点 20 分就有一条「回传异常」。要查那次消息发生了什么，可以从这里进入「续聊诊断」。</p><figure><a :href="withBase('/assets/wxbr-0312/log.jpg')" target="_blank" rel="noopener"><img :src="withBase('/assets/wxbr-0312/log.jpg')" alt="最近异常与本页状态提醒" /></a><figcaption>图 3　「最近异常」查看近 24 小时内最近 100 条续聊记录。页面提醒和微信通知分开设置。</figcaption></figure><p>如果你习惯把监控页放在第二块屏幕上，可以让它每 5 秒、10 秒或 30 秒刷新一次。打开「本页状态提醒」，对话进入待审批、需要电脑确认，或从执行转为空闲时，页面就会提醒你。</p><h2 data-no="03　/　MCP 自动重载">这次升级，我们特意没关 Codex</h2><p>以前遇到过一件挺扫兴的事。微信桥明明已经更新，Codex 的开关也亮着，回到原对话打开设置，却只得到一句 <code>Transport closed</code>。最后，还是得退出 Codex，再打开。</p><p>问题出在 Codex 调用微信桥工具的那条连接上。它用的是 MCP，一套让 AI 调用外部工具的协议。安装目录里的文件换新了，已经运行的程序可能还在用旧代码。直接把旧进程关掉，原对话的连接也跟着断了。</p><p>这次我们让负责连接的程序一直留在原处。更新时，它先检查新版工具清单，再把新请求交给新版。已经开始的调用交给旧版收尾，避免把刚发过的文件再发一遍。新版加载失败时，仍可沿用能工作的旧版。</p><p><strong>从开发版切到 0.3.12 正式版时，我们记下了三个进程的编号。</strong></p><table><thead><tr><th>本机实测</th><th>升级前</th><th>升级后</th></tr></thead><tbody><tr><td>Codex 服务</td><td>54568</td><td>54568</td></tr><tr><td>微信桥 MCP 启动器</td><td>5312</td><td>5312</td></tr><tr><td>微信桥后台</td><td>46912</td><td>14948</td></tr></tbody></table><p>只有微信桥后台换了进程。日志里出现了 <code>wxbr_mcp_reloaded 0.3.12</code>。我们留在原来的对话里，又查到了 3 个在线微信账号，还直接打开了新版设置页。你在文章开头看到的那张图，就是从这里截的。</p><blockquote><strong>第一次升级要留意</strong><br />如果你还在用旧启动器，升级后需要让 AI 客户端重新加载一次微信桥 MCP。此后在原安装目录更新，才可以自动切换。后台重启时新请求可能短暂等待。更换安装路径、替换启动器或恢复已经断开的连接，仍需在客户端重新加载。</blockquote><h2 data-no="04　/　现在试试">下一次，先别问 AI「还在吗」</h2><p>让它去整理一份资料，然后在电脑上打开「微信桥设置」里的「任务监控」，点一下「正在执行」。看着刚才交代的那件事出现在列表里，你就知道可以先去忙自己的了。</p><footer><a href="https://github.com/joinwell52-AI/weixin-bridge/releases/tag/v0.3.12">查看 0.3.12 发布说明</a>　·　<a href="https://github.com/joinwell52-AI/weixin-bridge/blob/v0.3.12/README.md">安装与使用指南</a>　·　<a href="https://www.npmjs.com/package/weixin-bridge-mcp/v/0.3.12">npm 正式包</a><p>截图与升级记录来自同一台 Windows 电脑。升级前使用已启用常驻启动器的 0.3.11-dev.4，升级后为 0.3.12。文中进程编号来自本次本机记录。</p></footer></article>
+
+<style scoped>
+h2{margin:50px 0 18px;font-size:clamp(23px,3.4vw,30px);line-height:1.45;letter-spacing:-.02em}h2:before{display:block;content:attr(data-no);font:700 13px/2.6 Consolas,monospace;color:#087c6f;letter-spacing:.12em}strong,a{color:var(--vp-c-brand-1)}figure{margin:30px 0}figure:first-child{margin-top:-55px}button{display:block;background:white;border:1px solid #dae6e3;border-radius:13px;padding:0;overflow:hidden;width:100%;cursor:zoom-in;box-shadow:0 9px 26px #1643380d}img{width:100%;display:block}figcaption,footer{font-size:14px;color:#5f7673;line-height:1.7;margin-top:12px}figcaption{text-align:center}p{margin:16px 0}.first{font-size:21px;font-weight:650;line-height:1.7}blockquote{color:#163735;background:#f1f8f6;padding:18px 24px;border-left:4px solid #168876;font-size:16px;margin:28px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:16px;font-variant-numeric:tabular-nums}td,th{color:#163735;padding:10px 12px;border-bottom:1px solid #dae6e3}th{color:#163735;background:#eff7f5;color:#315d54}td:nth-child(3){color:#00725d;font-weight:700}code{font-size:.88em;overflow-wrap:anywhere}footer{border-top:1px solid #dae6e3;padding-top:22px;margin-top:36px}a{text-underline-offset:4px}
+article{max-width:816px;margin:auto;padding:38px 24px 75px;font-size:18px;line-height:1.9;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;font-size:14px;color:var(--vp-c-brand-1)}h1{font-size:clamp(29px,4vw,44px);line-height:1.3;letter-spacing:-.025em;margin:25px 0}img{border-radius:12px;height:auto;width:100%}figure{margin:32px 0}figure img{border:1px solid #e1e9e7;cursor:zoom-in}figcaption,footer{color:var(--vp-c-text-2)}a{text-decoration:underline}strong,td:nth-child(3){color:var(--vp-c-brand-1)}blockquote strong{color:#065a47}code{font-size:.88em}table{display:table}h2{line-height:1.35}footer a{display:inline-block}
+@media(max-width:600px){article{padding:22px 17px;font-size:17px}figure{margin:22px -7px}.first{font-size:19px}td,th{font-size:14px;padding:8px 4px}}
+</style>
